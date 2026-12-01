@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Full Appliance & Point Types</title>
+  <title>Quantix Smart Home — Relevant Appliance Icons & Animations</title>
   <style>
     :root {
       --bg: #0b1017;
@@ -373,7 +373,6 @@
       overflow: hidden;
     }
 
-    /* Light / Garden Light / Roof Light ON Animation */
     .ch-card.type-light.is-on,
     .ch-card.type-garden_light.is-on,
     .ch-card.type-roof_light.is-on {
@@ -387,14 +386,12 @@
       50% { box-shadow: 0 0 14px rgba(250, 204, 21, 0.28); }
     }
 
-    /* Fan / Air Cooler ON Animation */
     .ch-card.type-fan.is-on,
     .ch-card.type-air_cooler.is-on {
       border-color: rgba(56, 189, 248, 0.72);
       background: linear-gradient(180deg, rgba(56, 189, 248, 0.17), var(--surface));
     }
 
-    /* RGB ON Animation */
     .ch-card.type-rgb.is-on {
       animation: rgbBorderCycle 3s linear infinite;
     }
@@ -406,7 +403,6 @@
       100% { border-color: rgba(255, 122, 0, 0.85); box-shadow: 0 0 12px rgba(255, 122, 0, 0.28); }
     }
 
-    /* Socket / Charger / Settop Box / Water Filter ON Animation */
     .ch-card.type-socket.is-on,
     .ch-card.type-charger.is-on,
     .ch-card.type-settop_box.is-on,
@@ -415,7 +411,6 @@
       background: linear-gradient(180deg, rgba(34, 197, 94, 0.16), var(--surface));
     }
 
-    /* Washing Machine / Mixer Grinder / Dishwasher ON Animation */
     .ch-card.type-washer.is-on,
     .ch-card.type-mixer_grinder.is-on,
     .ch-card.type-dishwasher.is-on {
@@ -430,7 +425,6 @@
       75% { transform: translateX(1.5px) rotate(0.6deg); }
     }
 
-    /* Heating Appliances: Induction, Microoven, OTG, Toaster, Egg Boiler, Electric Cooker, Room Heater, Air Fryer, Griller, Geyser */
     .ch-card.type-induction.is-on,
     .ch-card.type-microoven.is-on,
     .ch-card.type-otg.is-on,
@@ -451,7 +445,6 @@
       50% { box-shadow: 0 0 16px rgba(239, 68, 68, 0.36); }
     }
 
-    /* Calling Bell ON Animation */
     .ch-card.type-bell.is-on {
       border-color: rgba(251, 191, 36, 0.85);
       background: linear-gradient(180deg, rgba(251, 191, 36, 0.2), var(--surface));
@@ -464,7 +457,6 @@
       75% { transform: rotate(1.5deg); }
     }
 
-    /* Sound Box / Laptop / Computer / TV / AC / Curtain ON Animation */
     .ch-card.type-sound_box.is-on,
     .ch-card.type-laptop.is-on,
     .ch-card.type-computer.is-on,
@@ -494,58 +486,75 @@
       font-weight: 700;
     }
 
-    .type-anim-icon {
-      width: 22px;
-      height: 22px;
+    .type-icon-box {
+      width: 24px;
+      height: 24px;
       display: inline-grid;
       place-items: center;
-      border-radius: 6px;
+      border-radius: 7px;
       background: var(--surface-2);
-      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      flex-shrink: 0;
     }
 
-    .ch-card.type-fan.is-on .type-anim-icon,
-    .ch-card.type-washer.is-on .type-anim-icon,
-    .ch-card.type-mixer_grinder.is-on .type-anim-icon,
-    .ch-card.type-air_cooler.is-on .type-anim-icon {
-      animation: miniSpin 0.65s linear infinite;
+    .type-icon-box svg {
+      width: 15px;
+      height: 15px;
+      display: block;
     }
 
-    .ch-card.type-light.is-on .type-anim-icon,
-    .ch-card.type-garden_light.is-on .type-anim-icon,
-    .ch-card.type-roof_light.is-on .type-anim-icon,
-    .ch-card.type-induction.is-on .type-anim-icon,
-    .ch-card.type-microoven.is-on .type-anim-icon,
-    .ch-card.type-otg.is-on .type-anim-icon,
-    .ch-card.type-toaster.is-on .type-anim-icon,
-    .ch-card.type-egg_boiler.is-on .type-anim-icon,
-    .ch-card.type-electric_cooker.is-on .type-anim-icon,
-    .ch-card.type-room_heater.is-on .type-anim-icon,
-    .ch-card.type-air_fryer.is-on .type-anim-icon,
-    .ch-card.type-griller.is-on .type-anim-icon,
-    .ch-card.type-geyser.is-on .type-anim-icon {
+    .ch-card.type-fan.is-on .type-icon-box,
+    .ch-card.type-washer.is-on .type-icon-box,
+    .ch-card.type-mixer_grinder.is-on .type-icon-box,
+    .ch-card.type-air_cooler.is-on .type-icon-box {
+      color: #38bdf8;
+      animation: miniSpin 0.7s linear infinite;
+    }
+
+    .ch-card.type-light.is-on .type-icon-box,
+    .ch-card.type-garden_light.is-on .type-icon-box,
+    .ch-card.type-roof_light.is-on .type-icon-box {
+      color: #fde047;
       animation: bulbPop 1.1s ease-in-out infinite alternate;
     }
 
-    .ch-card.type-bell.is-on .type-anim-icon {
+    .ch-card.type-induction.is-on .type-icon-box,
+    .ch-card.type-microoven.is-on .type-icon-box,
+    .ch-card.type-otg.is-on .type-icon-box,
+    .ch-card.type-toaster.is-on .type-icon-box,
+    .ch-card.type-egg_boiler.is-on .type-icon-box,
+    .ch-card.type-electric_cooker.is-on .type-icon-box,
+    .ch-card.type-room_heater.is-on .type-icon-box,
+    .ch-card.type-air_fryer.is-on .type-icon-box,
+    .ch-card.type-griller.is-on .type-icon-box,
+    .ch-card.type-geyser.is-on .type-icon-box {
+      color: #fb923c;
+      animation: bulbPop 1.1s ease-in-out infinite alternate;
+    }
+
+    .ch-card.type-bell.is-on .type-icon-box {
+      color: #fbbf24;
       animation: bellIconSwing 0.35s ease-in-out infinite alternate;
     }
 
-    .ch-card.type-rgb.is-on .type-anim-icon {
+    .ch-card.type-rgb.is-on .type-icon-box {
+      color: #f472b6;
       animation: rgbBorderCycle 2s linear infinite;
     }
 
-    .ch-card.type-socket.is-on .type-anim-icon,
-    .ch-card.type-charger.is-on .type-anim-icon,
-    .ch-card.type-settop_box.is-on .type-anim-icon,
-    .ch-card.type-water_filter.is-on .type-anim-icon,
-    .ch-card.type-dishwasher.is-on .type-anim-icon,
-    .ch-card.type-sound_box.is-on .type-anim-icon,
-    .ch-card.type-laptop.is-on .type-anim-icon,
-    .ch-card.type-computer.is-on .type-anim-icon,
-    .ch-card.type-tv.is-on .type-anim-icon,
-    .ch-card.type-ac.is-on .type-anim-icon,
-    .ch-card.type-curtain.is-on .type-anim-icon {
+    .ch-card.type-socket.is-on .type-icon-box,
+    .ch-card.type-charger.is-on .type-icon-box,
+    .ch-card.type-settop_box.is-on .type-icon-box,
+    .ch-card.type-water_filter.is-on .type-icon-box,
+    .ch-card.type-dishwasher.is-on .type-icon-box,
+    .ch-card.type-sound_box.is-on .type-icon-box,
+    .ch-card.type-laptop.is-on .type-icon-box,
+    .ch-card.type-computer.is-on .type-icon-box,
+    .ch-card.type-tv.is-on .type-icon-box,
+    .ch-card.type-ac.is-on .type-icon-box,
+    .ch-card.type-curtain.is-on .type-icon-box {
+      color: #4ade80;
       animation: socketPulse 1.05s ease-in-out infinite;
     }
 
@@ -556,7 +565,7 @@
 
     @keyframes bulbPop {
       from { transform: scale(0.95); }
-      to { transform: scale(1.16); }
+      to { transform: scale(1.15); }
     }
 
     @keyframes bellIconSwing {
@@ -608,7 +617,7 @@
     }
 
     .type-select {
-      max-width: 118px;
+      max-width: 122px;
       height: 26px;
       border-radius: 7px;
       border: 1px solid var(--border);
@@ -1027,7 +1036,7 @@
   </aside>
 
   <main class="container">
-    <!-- VIEW 1: DYNAMIC POINTS (MAX 14 / GROUP) + FULL APPLIANCE ANIMATIONS -->
+    <!-- VIEW 1: DYNAMIC POINTS (MAX 14 / GROUP) + RELEVANT APPLIANCE ICONS & ANIMATIONS -->
     <section id="view-switches" class="view active">
       <div class="scene-card">
         <svg class="scene-svg" viewBox="0 0 360 126" id="roomGraphic">
@@ -1240,43 +1249,73 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_full_appliances_v7";
+    const STORAGE_KEY = "quantix_svg_icons_v8";
     const MAX_POINTS_PER_GROUP = 14;
 
-    const TYPE_META = {
-      light: { label: "Light", icon: "💡", activeText: "LIT" },
-      garden_light: { label: "Garden Light", icon: "🌿", activeText: "GARDEN LIT" },
-      roof_light: { label: "Roof Light", icon: "🏠", activeText: "ROOF LIT" },
-      fan: { label: "Fan", icon: "🌀", activeText: "SPINNING" },
-      air_cooler: { label: "Air Cooler", icon: "🌬️", activeText: "COOLING" },
-      rgb: { label: "RGB", icon: "🌈", activeText: "GLOWING" },
-      socket: { label: "Socket", icon: "🔌", activeText: "POWER ON" },
-      charger: { label: "Charger", icon: "🔋", activeText: "CHARGING" },
-      settop_box: { label: "Settop Box", icon: "📡", activeText: "SIGNAL ON" },
-      water_filter: { label: "Water Filter", icon: "💧", activeText: "FILTERING" },
-      washer: { label: "Washing Machine", icon: "🧺", activeText: "WASHING" },
-      mixer_grinder: { label: "Mixer Grinder", icon: "🥤", activeText: "GRINDING" },
-      dishwasher: { label: "Dishwasher", icon: "🍽️", activeText: "RINSING" },
-      induction: { label: "Induction Oven", icon: "🍳", activeText: "HEATING" },
-      microoven: { label: "Microoven", icon: " microwave", activeText: "MICROWAVING" },
-      otg: { label: "OTG", icon: "🥖", activeText: "BAKING" },
-      toaster: { label: "Toaster", icon: "🍞", activeText: "TOASTING" },
-      egg_boiler: { label: "Egg Boiler", icon: "🥚", activeText: "BOILING" },
-      electric_cooker: { label: "Electric Cooker", icon: "🍲", activeText: "COOKING" },
-      room_heater: { label: "Room Heater", icon: "🔥", activeText: "WARMING" },
-      air_fryer: { label: "Air Fryer", icon: "🍟", activeText: "AIR FRYING" },
-      griller: { label: "Griller", icon: "🍖", activeText: "GRILLING" },
-      bell: { label: "Calling Bell", icon: "🔔", activeText: "RINGING" },
-      sound_box: { label: "Sound Box", icon: "🔊", activeText: "AUDIO ON" },
-      laptop: { label: "Laptop", icon: "💻", activeText: "ACTIVE" },
-      computer: { label: "Computer", icon: "🖥️", activeText: "RUNNING" },
-      tv: { label: "TV", icon: "📺", activeText: "PLAYING" },
-      ac: { label: "AC", icon: "❄️", activeText: "COOLING" },
-      geyser: { label: "Geyser", icon: "🚿", activeText: "HEATING" },
-      curtain: { label: "Curtain", icon: "🪟", activeText: "MOVING" }
+    const ICONS = {
+      bulb: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.3h6c0-1 .3-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>`,
+      garden: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-8"/><path d="M12 14c-4 0-7-3-7-7 4 0 7 3 7 7z"/><path d="M12 14c4 0 7-3 7-7-4 0-7 3-7 7z"/><circle cx="12" cy="4" r="1.5"/></svg>`,
+      roof: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/><path d="M10 14h4"/></svg>`,
+      fan: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 2-6 4-6s2 3-1 6"/><path d="M14 12c4 0 6 2 6 4s-3 2-6-1"/><path d="M12 14c0 4-2 6-4 6s-2-3 1-6"/><path d="M10 12c-4 0-6-2-6-4s3-2 6 1"/></svg>`,
+      cooler: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="4"/><path d="M7 17h10"/></svg>`,
+      rgb: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 7h16"/><path d="M4 17h16"/><circle cx="8" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="11" cy="17" r="1.2" fill="currentColor"/></svg>`,
+      socket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="9" x2="9" y2="12"/><line x1="15" y1="9" x2="15" y2="12"/><path d="M10 16h4"/></svg>`,
+      charger: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4"/><path d="M15 3v4"/><path d="M12 17v4"/></svg>`,
+      settop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><circle cx="6" cy="12" r="1"/><circle cx="10" cy="12" r="1"/><line x1="15" y1="12" x2="19" y2="12"/></svg>`,
+      filter: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 5-6 8-6 11a6 6 0 0 0 12 0c0-3-2-6-6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>`,
+      washer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><circle cx="8" cy="6" r="1"/><circle cx="11" cy="6" r="1"/></svg>`,
+      mixer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l-1 9H8L7 4z"/><rect x="6" y="13" width="12" height="7" rx="2"/><path d="M17 6h2a2 2 0 0 1 0 4h-2.5"/></svg>`,
+      dishwasher: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 11h10"/><path d="M9 15l3 2 3-2"/></svg>`,
+      induction: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.5"/></svg>`,
+      oven: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="5" y="8" width="10" height="8" rx="1"/><circle cx="18.5" cy="9" r="1"/><circle cx="18.5" cy="13" r="1"/></svg>`,
+      toaster: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5z"/><path d="M6 14V9a3 3 0 0 1 6 0v5"/><path d="M12 14V9a3 3 0 0 1 6 0v5"/></svg>`,
+      boiler: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="13" rx="6" ry="7"/><path d="M9 14c1-2 5-2 6 0"/></svg>`,
+      cooker: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7z"/><path d="M4 11c0-3 3.5-5 8-5s8 2 8 5"/><path d="M12 3v3"/></svg>`,
+      heater: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="8" x2="8" y2="16"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="16" y1="8" x2="16" y2="16"/></svg>`,
+      airfryer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M5 10h14"/><circle cx="12" cy="15.5" r="2.5"/></svg>`,
+      griller: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16"/><path d="M6 14h12"/><path d="M8 6l2 2M12 5v3M16 6l-2 2"/></svg>`,
+      bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+      speaker: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="15" r="3.5"/></svg>`,
+      laptop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>`,
+      computer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>`,
+      tv: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>`,
+      ac: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="9" rx="2"/><line x1="6" y1="11" x2="18" y2="11"/><path d="M8 17c0 1.5-1 2-1 3"/><path d="M16 17c0 1.5-1 2-1 3"/></svg>`,
+      geyser: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="16" rx="4"/><line x1="9" y1="19" x2="9" y2="22"/><line x1="15" y1="19" x2="15" y2="22"/></svg>`,
+      curtain: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="4" x2="22" y2="4"/><path d="M4 4c0 8 2 13 5 16"/><path d="M20 4c0 8-2 13-5 16"/><line x1="12" y1="4" x2="12" y2="20"/></svg>`
     };
 
-    TYPE_META.microoven.icon = "♨️";
+    const TYPE_META = {
+      light: { label: "Light", icon: ICONS.bulb, activeText: "LIT" },
+      garden_light: { label: "Garden Light", icon: ICONS.garden, activeText: "GARDEN LIT" },
+      roof_light: { label: "Roof Light", icon: ICONS.roof, activeText: "ROOF LIT" },
+      fan: { label: "Fan", icon: ICONS.fan, activeText: "SPINNING" },
+      air_cooler: { label: "Air Cooler", icon: ICONS.cooler, activeText: "COOLING" },
+      rgb: { label: "RGB", icon: ICONS.rgb, activeText: "GLOWING" },
+      socket: { label: "Socket", icon: ICONS.socket, activeText: "POWER ON" },
+      charger: { label: "Charger", icon: ICONS.charger, activeText: "CHARGING" },
+      settop_box: { label: "Settop Box", icon: ICONS.settop, activeText: "SIGNAL ON" },
+      water_filter: { label: "Water Filter", icon: ICONS.filter, activeText: "FILTERING" },
+      washer: { label: "Washing Machine", icon: ICONS.washer, activeText: "WASHING" },
+      mixer_grinder: { label: "Mixer Grinder", icon: ICONS.mixer, activeText: "GRINDING" },
+      dishwasher: { label: "Dishwasher", icon: ICONS.dishwasher, activeText: "RINSING" },
+      induction: { label: "Induction Oven", icon: ICONS.induction, activeText: "HEATING" },
+      microoven: { label: "Microoven", icon: ICONS.oven, activeText: "MICROWAVING" },
+      otg: { label: "OTG", icon: ICONS.oven, activeText: "BAKING" },
+      toaster: { label: "Toaster", icon: ICONS.toaster, activeText: "TOASTING" },
+      egg_boiler: { label: "Egg Boiler", icon: ICONS.boiler, activeText: "BOILING" },
+      electric_cooker: { label: "Electric Cooker", icon: ICONS.cooker, activeText: "COOKING" },
+      room_heater: { label: "Room Heater", icon: ICONS.heater, activeText: "WARMING" },
+      air_fryer: { label: "Air Fryer", icon: ICONS.airfryer, activeText: "AIR FRYING" },
+      griller: { label: "Griller", icon: ICONS.griller, activeText: "GRILLING" },
+      bell: { label: "Calling Bell", icon: ICONS.bell, activeText: "RINGING" },
+      sound_box: { label: "Sound Box", icon: ICONS.speaker, activeText: "AUDIO ON" },
+      laptop: { label: "Laptop", icon: ICONS.laptop, activeText: "ACTIVE" },
+      computer: { label: "Computer", icon: ICONS.computer, activeText: "RUNNING" },
+      tv: { label: "TV", icon: ICONS.tv, activeText: "PLAYING" },
+      ac: { label: "AC", icon: ICONS.ac, activeText: "COOLING" },
+      geyser: { label: "Geyser", icon: ICONS.geyser, activeText: "HEATING" },
+      curtain: { label: "Curtain", icon: ICONS.curtain, activeText: "MOVING" }
+    };
 
     const POINT_TYPES = Object.keys(TYPE_META);
 
@@ -1646,7 +1685,7 @@
       showToast(`Added "${finalName}" (${room.channels.length}/${MAX_POINTS_PER_GROUP})`);
     });
 
-    // Dynamic Points Grid + Appliance Type Selector + Animations
+    // Dynamic Points Grid + Relevant SVG Icons + Type Animations
     const switchGrid = document.getElementById("switchGrid");
     const activeCountBadge = document.getElementById("activeCountBadge");
 
@@ -1671,7 +1710,7 @@
 
       const lastActiveAppliance = onPts.length ? TYPE_META[onPts[onPts.length - 1].type] : null;
       document.getElementById("gfxAppStateText").textContent = lastActiveAppliance
-        ? `${lastActiveAppliance.icon} ${lastActiveAppliance.activeText}`
+        ? `${lastActiveAppliance.label} • ${lastActiveAppliance.activeText}`
         : "Appliances";
 
       if (!room.rgb.power) {
@@ -1690,7 +1729,7 @@
         card.className = `ch-card type-${pType} ${ch.state ? "is-on" : ""}`;
 
         const typeOptions = POINT_TYPES
-          .map((t) => `<option value="${t}" ${t === pType ? "selected" : ""}>${TYPE_META[t].icon} ${TYPE_META[t].label}</option>`)
+          .map((t) => `<option value="${t}" ${t === pType ? "selected" : ""}>${TYPE_META[t].label}</option>`)
           .join("");
 
         card.innerHTML = `
@@ -1698,7 +1737,7 @@
             <div style="min-width:0;">
               <div class="ch-meta-top">
                 <span class="ch-num">PT-${String(idx + 1).padStart(2, "0")}</span>
-                <span class="type-anim-icon" title="${meta.label} animation">${meta.icon}</span>
+                <span class="type-icon-box" title="${meta.label}">${meta.icon}</span>
               </div>
               <div class="ch-name-row">
                 <span class="ch-name">${ch.name}</span>
