@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Admin & User Accounts</title>
+  <title>Quantix Smart Home — Complete Local & DB Ready</title>
   <style>
     :root {
       --bg: #0b1017;
@@ -1218,7 +1218,7 @@
   </aside>
 
   <main class="container">
-    <!-- VIEW 1: DYNAMIC POINTS (MAX 14 / GROUP) + LIVE TOP BANNER FAN -->
+    <!-- VIEW 1: DYNAMIC POINTS (MAX 14 / GROUP, ADMIN ONLY ADD/DELETE) + LIVE TOP BANNER FAN -->
     <section id="view-switches" class="view active">
       <div class="scene-card">
         <svg class="scene-svg" viewBox="0 0 360 132" id="roomGraphic">
@@ -1450,7 +1450,7 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_admin_user_local_db_v15";
+    const STORAGE_KEY = "quantix_complete_local_db_v17";
     const MAX_POINTS_PER_GROUP = 14;
 
     const ICONS = {
@@ -1704,6 +1704,10 @@
       return room;
     }
 
+    function isAdminUser() {
+      return store.auth.activeRole === "admin";
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1757,8 +1761,7 @@
         await StorageBridge.persist("login", { userId: acc.userId, role: acc.role });
         loginError.classList.remove("show");
         loginPassInput.value = "";
-        syncAuthGate();
-        syncWifiForm();
+        refreshAllUI();
         showToast(`Logged in as ${acc.userId}`);
       } else {
         loginError.classList.add("show");
@@ -1869,9 +1872,9 @@
       storageModeSelect.value = store.wifi.storageMode || "local";
       dbEndpointInput.value = store.wifi.dbEndpoint || "";
 
-      const isAdmin = store.auth.activeRole === "admin";
-      accountCard.style.display = isAdmin ? "block" : "none";
-      if (isAdmin) {
+      const adminRole = isAdminUser();
+      accountCard.style.display = adminRole ? "block" : "none";
+      if (adminRole) {
         loadSelectedAccountIntoForm();
       }
 
@@ -1908,7 +1911,7 @@
     });
 
     document.getElementById("saveAccountBtn").addEventListener("click", async () => {
-      if (store.auth.activeRole !== "admin") {
+      if (!isAdminUser()) {
         showToast("Only admin can edit login accounts");
         return;
       }
@@ -1926,8 +1929,12 @@
       showToast(`Saved "${selectedKey}" login credentials`);
     });
 
-    // Add Point inside Active Group (Max 14)
+    // Add Point inside Active Group (Admin Only, Max 14)
     document.getElementById("addPointBtn").addEventListener("click", async () => {
+      if (!isAdminUser()) {
+        showToast("User cannot add points (Admin only)");
+        return;
+      }
       const room = getActiveRoom();
       if (room.channels.length >= MAX_POINTS_PER_GROUP) {
         showToast(`Max ${MAX_POINTS_PER_GROUP} points allowed per group`);
@@ -1958,6 +1965,7 @@
       const totalPts = pts.length;
       const onPts = pts.filter((c) => c.state);
       const onCount = onPts.length;
+      const adminRole = isAdminUser();
 
       const anyRgbOn = pts.some((c) => c.type === "rgb" && c.state);
       const anyLightOn = pts.some((c) => (c.type === "light" || c.type === "garden_light" || c.type === "roof_light") && c.state);
@@ -1979,8 +1987,10 @@
       }
 
       const addBtn = document.getElementById("addPointBtn");
-      addBtn.disabled = totalPts >= MAX_POINTS_PER_GROUP;
-      addBtn.style.opacity = totalPts >= MAX_POINTS_PER_GROUP ? "0.5" : "1";
+      const canAdd = adminRole && totalPts < MAX_POINTS_PER_GROUP;
+      addBtn.style.display = adminRole ? "inline-flex" : "none";
+      addBtn.disabled = !canAdd;
+      addBtn.style.opacity = canAdd ? "1" : "0.5";
 
       switchGrid.innerHTML = "";
       pts.forEach((ch, idx) => {
@@ -2012,7 +2022,7 @@
                 <input type="checkbox" ${ch.state ? "checked" : ""} />
                 <span class="slider-round"></span>
               </label>
-              <button type="button" class="del-pt-btn" title="Delete point">✕</button>
+              <button type="button" class="del-pt-btn" title="Delete point" style="display:${adminRole ? "inline-block" : "none"}">✕</button>
             </div>
           </div>
           <div class="ch-controls-row">
@@ -2042,6 +2052,10 @@
         });
 
         card.querySelector(".del-pt-btn").addEventListener("click", async () => {
+          if (!isAdminUser()) {
+            showToast("User cannot delete points (Admin only)");
+            return;
+          }
           room.channels.splice(idx, 1);
           await StorageBridge.persist("point_delete", { roomId: room.id, index: idx });
           renderSwitches();
