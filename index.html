@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Locked ESP & Wi-Fi Only</title>
+  <title>Quantix Smart Home — Login + Locked ESP</title>
   <style>
     :root {
       --bg: #0b1017;
@@ -33,6 +33,98 @@
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       overscroll-behavior-y: contain;
+    }
+
+    /* Login Overlay Screen */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at top, #152234 0%, #0b1017 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .login-screen.hidden {
+      display: none;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 370px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .login-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    .login-brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .login-brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .login-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .login-hint {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 2px 4px;
     }
 
     /* Topbar */
@@ -289,6 +381,18 @@
     .room-pill-btn.active {
       border-color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    .logout-btn {
+      margin-top: auto;
+      width: 100%;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      font-weight: 700;
+      font-size: 0.86rem;
     }
 
     /* Main Content */
@@ -925,7 +1029,7 @@
       padding: 0;
     }
 
-    /* Wi-Fi Settings */
+    /* Form Fields */
     .field {
       display: flex;
       flex-direction: column;
@@ -950,6 +1054,7 @@
     }
 
     .btn-primary {
+      width: 100%;
       height: 42px;
       padding: 0 16px;
       border-radius: 10px;
@@ -957,7 +1062,7 @@
       background: var(--accent);
       color: #061018;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
 
     .toast {
@@ -972,7 +1077,7 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
-      z-index: 80;
+      z-index: 120;
       transition: transform 0.22s ease;
       white-space: nowrap;
     }
@@ -983,6 +1088,39 @@
   </style>
 </head>
 <body>
+  <!-- LOGIN SCREEN -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="login-brand">
+        <div class="login-logo">Q</div>
+        <div>
+          <h1>Quantix Home Login</h1>
+          <p>Sign in to control smart points & Wi-Fi</p>
+        </div>
+      </div>
+
+      <div class="login-error" id="loginError">Invalid User ID or Password</div>
+
+      <div class="field">
+        <label for="loginUserInput">User ID</label>
+        <input class="input-box" id="loginUserInput" type="text" autocomplete="username" placeholder="Enter User ID" required />
+      </div>
+
+      <div class="field">
+        <label for="loginPassInput">Password</label>
+        <input class="input-box" id="loginPassInput" type="password" autocomplete="current-password" placeholder="Enter Password" required />
+      </div>
+
+      <button class="btn-primary" type="submit">Login</button>
+
+      <div class="login-hint">
+        <span>Default: <strong>admin / 1234</strong></span>
+        <button class="link-btn" id="fillDemoBtn" type="button">Fill Demo</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MAIN APP SHELL -->
   <header class="topbar">
     <div class="left-group">
       <button class="menu-btn" id="openMenuBtn" type="button" aria-label="Menu">☰</button>
@@ -1040,18 +1178,20 @@
       <div class="collapse-body" id="drawerRoomList"></div>
     </div>
 
-    <div class="collapse-group" data-group="wifi">
+    <div class="collapse-group open" data-group="wifi">
       <button class="collapse-trigger" type="button">
-        <span>Wi-Fi Settings</span>
+        <span>Account & Wi-Fi</span>
         <span class="collapse-chevron">▾</span>
       </button>
       <div class="collapse-body">
         <button class="nav-item" data-view="wifi" type="button">
-          <span>Wi-Fi ID & Password</span>
+          <span>Wi-Fi & Login Settings</span>
           <span>⚙</span>
         </button>
       </div>
     </div>
+
+    <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
   </aside>
 
   <main class="container">
@@ -1216,7 +1356,7 @@
       </div>
     </section>
 
-    <!-- VIEW 4: WI-FI USER ID & PASSWORD ONLY (ESP / IP LOCKED) -->
+    <!-- VIEW 4: WI-FI USER ID & PASSWORD + APP LOGIN CREDENTIALS ONLY -->
     <section id="view-wifi" class="view">
       <div class="card">
         <div class="card-header">
@@ -1246,13 +1386,34 @@
 
         <button class="btn-primary" id="saveWifiBtn" type="button">Save Wi-Fi</button>
       </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>App Login Credentials</h2>
+            <p class="muted">Change your Login User ID & Password</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="accountUserInput">Login User ID</label>
+          <input class="input-box" id="accountUserInput" type="text" placeholder="Enter new Login User ID" />
+        </div>
+
+        <div class="field">
+          <label for="accountPassInput">Login Password</label>
+          <input class="input-box" id="accountPassInput" type="password" placeholder="Enter new Login Password" />
+        </div>
+
+        <button class="btn-primary" id="saveAccountBtn" type="button">Update Login ID & Password</button>
+      </div>
     </section>
   </main>
 
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_locked_esp_wifi_v12";
+    const STORAGE_KEY = "quantix_login_locked_esp_v13";
     const MAX_POINTS_PER_GROUP = 14;
 
     const ICONS = {
@@ -1368,6 +1529,11 @@
 
     // Pre-configured Rooms & ESP IPs (Users cannot add or change ESP/IP)
     const defaultStore = {
+      auth: {
+        userId: "admin",
+        password: "1234",
+        loggedIn: false
+      },
       wifi: {
         ssid: "My_Home_WiFi",
         password: "",
@@ -1386,7 +1552,6 @@
         if (!raw) return structuredClone(defaultStore);
         const parsed = JSON.parse(raw);
 
-        // Always lock rooms & ESP URLs to defaultStore definitions
         const rooms = defaultStore.rooms.map((defRoom) => {
           const savedRoom = Array.isArray(parsed.rooms)
             ? parsed.rooms.find((r) => r.id === defRoom.id)
@@ -1413,6 +1578,7 @@
         });
 
         return {
+          auth: { ...defaultStore.auth, ...(parsed.auth || {}) },
           wifi: { ...defaultStore.wifi, ...(parsed.wifi || {}) },
           activeRoomId: rooms.some((r) => r.id === parsed.activeRoomId) ? parsed.activeRoomId : rooms[0].id,
           rooms
@@ -1458,6 +1624,51 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
     }
+
+    // Login Gate Logic
+    const loginScreen = document.getElementById("loginScreen");
+    const loginForm = document.getElementById("loginForm");
+    const loginUserInput = document.getElementById("loginUserInput");
+    const loginPassInput = document.getElementById("loginPassInput");
+    const loginError = document.getElementById("loginError");
+
+    function syncAuthGate() {
+      if (store.auth.loggedIn) {
+        loginScreen.classList.add("hidden");
+      } else {
+        loginScreen.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("fillDemoBtn").addEventListener("click", () => {
+      loginUserInput.value = store.auth.userId;
+      loginPassInput.value = store.auth.password;
+      loginError.classList.remove("show");
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const enteredUser = loginUserInput.value.trim();
+      const enteredPass = loginPassInput.value;
+      if (enteredUser === store.auth.userId && enteredPass === store.auth.password) {
+        store.auth.loggedIn = true;
+        saveStore();
+        loginError.classList.remove("show");
+        loginPassInput.value = "";
+        syncAuthGate();
+        showToast(`Welcome, ${store.auth.userId}`);
+      } else {
+        loginError.classList.add("show");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      store.auth.loggedIn = false;
+      saveStore();
+      closeDrawer();
+      syncAuthGate();
+      showToast("Logged out");
+    });
 
     const EspBridge = {
       async send(room, path, payload) {
@@ -1551,15 +1762,20 @@
       showToast(`Room: ${getActiveRoom().name}`);
     });
 
-    // Wi-Fi User ID & Password Bindings Only
+    // Wi-Fi & Account Settings Bindings Only
     const wifiSsidInput = document.getElementById("wifiSsidInput");
     const wifiPassInput = document.getElementById("wifiPassInput");
     const connModeSelect = document.getElementById("connModeSelect");
+    const accountUserInput = document.getElementById("accountUserInput");
+    const accountPassInput = document.getElementById("accountPassInput");
 
     function syncWifiForm() {
       wifiSsidInput.value = store.wifi.ssid || "";
       wifiPassInput.value = store.wifi.password || "";
       connModeSelect.value = store.wifi.mode || "mock";
+      accountUserInput.value = store.auth.userId || "admin";
+      accountPassInput.value = store.auth.password || "1234";
+
       const dot = document.getElementById("statusDot");
       const text = document.getElementById("statusText");
       const active = getActiveRoom();
@@ -1578,6 +1794,19 @@
         ssid: store.wifi.ssid,
         password: store.wifi.password
       });
+    });
+
+    document.getElementById("saveAccountBtn").addEventListener("click", () => {
+      const nextUser = accountUserInput.value.trim();
+      const nextPass = accountPassInput.value;
+      if (!nextUser || !nextPass) {
+        showToast("User ID & Password cannot be empty");
+        return;
+      }
+      store.auth.userId = nextUser;
+      store.auth.password = nextPass;
+      saveStore();
+      showToast("Login ID & Password updated");
     });
 
     // Add Point inside Active Group (Max 14)
@@ -1958,6 +2187,7 @@
     });
 
     function refreshAllUI() {
+      syncAuthGate();
       renderRoomsUI();
       syncWifiForm();
       renderSwitches();
