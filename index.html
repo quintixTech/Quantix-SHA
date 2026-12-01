@@ -35,7 +35,6 @@
       overscroll-behavior-y: contain;
     }
 
-    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -110,7 +109,6 @@
       flex-shrink: 0;
     }
 
-    /* Active ESP Bar */
     .esp-bar {
       display: flex;
       align-items: center;
@@ -133,7 +131,6 @@
       font-weight: 600;
     }
 
-    /* Collapsible Drawer Menu */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -273,7 +270,6 @@
       background: var(--accent-soft);
     }
 
-    /* Main Content */
     .container {
       padding: 14px;
       padding-bottom: 42px;
@@ -310,7 +306,6 @@
       white-space: nowrap;
     }
 
-    /* Graphical Live Stage */
     .scene-card {
       background: linear-gradient(145deg, #131d2b, #0e1520);
       border: 1px solid var(--border);
@@ -327,7 +322,6 @@
       background: #080d14;
     }
 
-    /* Switches 2-Column Grid */
     .switch-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -403,7 +397,6 @@
       color: #7dd3fc;
     }
 
-    /* Toggle */
     .toggle {
       position: relative;
       display: inline-block;
@@ -446,7 +439,6 @@
       transform: translateX(21px);
     }
 
-    /* Cards & Fan Graphical Blades */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -561,7 +553,6 @@
       touch-action: none;
     }
 
-    /* RGB Graphical Strip */
     .rgb-preview-wrap {
       background: #080d14;
       border: 1px solid var(--border);
@@ -633,7 +624,6 @@
       padding: 0;
     }
 
-    /* Wi-Fi & Multi-ESP Settings */
     .field {
       display: flex;
       flex-direction: column;
@@ -745,7 +735,6 @@
     <select class="esp-select" id="topEspSelect"></select>
   </div>
 
-  <!-- Collapsible Menu Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-head">
@@ -753,7 +742,6 @@
       <button class="close-btn" id="closeMenuBtn" type="button">✕</button>
     </div>
 
-    <!-- Collapsible Group 1: Room Controls -->
     <div class="collapse-group open" data-group="controls">
       <button class="collapse-trigger" type="button">
         <span>Room Controls</span>
@@ -775,7 +763,6 @@
       </div>
     </div>
 
-    <!-- Collapsible Group 2: House ESP Nodes -->
     <div class="collapse-group open" data-group="nodes">
       <button class="collapse-trigger" type="button">
         <span>House ESPs (Multi-ESP)</span>
@@ -784,7 +771,6 @@
       <div class="collapse-body" id="drawerEspList"></div>
     </div>
 
-    <!-- Collapsible Group 3: Wi-Fi & Connection -->
     <div class="collapse-group" data-group="wifi">
       <button class="collapse-trigger" type="button">
         <span>Wi-Fi & ESP Settings</span>
@@ -800,7 +786,6 @@
   </aside>
 
   <main class="container">
-    <!-- VIEW 1: 14 SWITCHES + GRAPHICAL SCENE -->
     <section id="view-switches" class="view active">
       <div class="scene-card">
         <svg class="scene-svg" viewBox="0 0 360 126" id="roomGraphic">
@@ -811,10 +796,10 @@
 
           <g id="gfxFanGroup" style="transform-origin:180px 42px;">
             <circle cx="180" cy="42" r="5" fill="#38bdf8" />
-            <ellipse cx="180" cy="24" rx="5" ry="12" fill="#64748b" id="gfxBlade1" />
-            <ellipse cx="180" cy="60" rx="5" ry="12" fill="#64748b" id="gfxBlade2" />
-            <ellipse cx="162" cy="42" rx="12" ry="5" fill="#64748b" id="gfxBlade3" />
-            <ellipse cx="198" cy="42" rx="12" ry="5" fill="#64748b" id="gfxBlade4" />
+            <ellipse cx="180" cy="24" rx="5" ry="12" fill="#64748b" />
+            <ellipse cx="180" cy="60" rx="5" ry="12" fill="#64748b" />
+            <ellipse cx="162" cy="42" rx="12" ry="5" fill="#64748b" />
+            <ellipse cx="198" cy="42" rx="12" ry="5" fill="#64748b" />
           </g>
           <text x="180" y="76" fill="#94a3b8" font-size="10" text-anchor="middle" id="gfxFanText">Fan 0%</text>
 
@@ -833,7 +818,6 @@
       <div class="switch-grid" id="switchGrid"></div>
     </section>
 
-    <!-- VIEW 2: FAN BLADE SPEED CONTROL -->
     <section id="view-fan" class="view">
       <div class="card">
         <div class="card-header">
@@ -885,7 +869,6 @@
       </div>
     </section>
 
-    <!-- VIEW 3: ADDRESSABLE RGB ANIMATIONS -->
     <section id="view-rgb" class="view">
       <div class="card">
         <div class="card-header">
@@ -953,7 +936,6 @@
       </div>
     </section>
 
-    <!-- VIEW 4: WI-FI & MULTI-ESP CONFIGURATION -->
     <section id="view-wifi" class="view">
       <div class="card">
         <div class="card-header">
@@ -1087,7 +1069,7 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
-    // API Bridge for selected ESP
+    // Later add 'firebase' mode here when ESP + Firebase Realtime Database are ready
     const EspBridge = {
       async send(esp, path, payload) {
         saveStore();
@@ -1108,7 +1090,6 @@
       }
     };
 
-    // Drawer & Collapsible Menus
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("drawerBackdrop");
 
@@ -1145,7 +1126,6 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
-    // ESP Selector Sync
     const topEspSelect = document.getElementById("topEspSelect");
     const drawerEspList = document.getElementById("drawerEspList");
     const espNodesList = document.getElementById("espNodesList");
@@ -1227,7 +1207,6 @@
       showToast(`Switched to ${getActiveEsp().name}`);
     });
 
-    // Wi-Fi Settings Bindings
     const wifiSsidInput = document.getElementById("wifiSsidInput");
     const wifiPassInput = document.getElementById("wifiPassInput");
     const connModeSelect = document.getElementById("connModeSelect");
@@ -1276,7 +1255,6 @@
       showToast(`Added ${nameVal}`);
     });
 
-    // 14 Editable Switches
     const switchGrid = document.getElementById("switchGrid");
     const activeCountBadge = document.getElementById("activeCountBadge");
 
@@ -1344,7 +1322,6 @@
       showToast(`All OFF (${esp.name})`);
     });
 
-    // Fan Controls + New Blade Animation
     const fanPowerToggle = document.getElementById("fanPowerToggle");
     const fanSpeedSlider = document.getElementById("fanSpeedSlider");
     const fanStepButtons = document.querySelectorAll(".step-btn");
@@ -1410,7 +1387,6 @@
       await EspBridge.send(esp, "/api/fan", esp.fan);
     });
 
-    // RGB Animation Engine
     const LED_COUNT = 16;
     const ledStrip = document.getElementById("ledStrip");
     const pixels = [];
