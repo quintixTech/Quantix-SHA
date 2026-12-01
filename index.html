@@ -35,6 +35,7 @@
       overscroll-behavior-y: contain;
     }
 
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -109,6 +110,7 @@
       flex-shrink: 0;
     }
 
+    /* Active ESP Bar */
     .esp-bar {
       display: flex;
       align-items: center;
@@ -131,6 +133,7 @@
       font-weight: 600;
     }
 
+    /* Collapsible Drawer Menu */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -270,6 +273,7 @@
       background: var(--accent-soft);
     }
 
+    /* Main Content */
     .container {
       padding: 14px;
       padding-bottom: 42px;
@@ -287,7 +291,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 8px;
     }
 
@@ -306,6 +310,7 @@
       white-space: nowrap;
     }
 
+    /* Graphical Live Stage */
     .scene-card {
       background: linear-gradient(145deg, #131d2b, #0e1520);
       border: 1px solid var(--border);
@@ -322,6 +327,134 @@
       background: #080d14;
     }
 
+    /* Group Filter Chips */
+    .group-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .group-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .group-tab {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .group-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #7dd3fc;
+    }
+
+    /* Grouped Switch Sections */
+    .group-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .group-block.collapsed .group-header {
+      border-bottom: none;
+    }
+
+    .group-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .group-toggle-chevron {
+      color: var(--muted);
+      font-size: 0.85rem;
+      transition: transform 0.2s ease;
+    }
+
+    .group-block.collapsed .group-toggle-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .group-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .group-count {
+      font-size: 0.72rem;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .group-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .mini-btn.on {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .mini-btn.off {
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .group-body {
+      padding: 10px;
+    }
+
+    .group-block.collapsed .group-body {
+      display: none;
+    }
+
+    /* Switches 2-Column Grid */
     .switch-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -329,20 +462,20 @@
     }
 
     .ch-card {
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
+      border-radius: 12px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 112px;
+      gap: 10px;
+      min-height: 118px;
     }
 
     .ch-card.is-on {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.14), var(--surface));
+      border-color: rgba(56, 189, 248, 0.6);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.16), var(--surface-2));
     }
 
     .ch-top {
@@ -353,7 +486,7 @@
     }
 
     .ch-num {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
       font-weight: 700;
     }
@@ -366,18 +499,18 @@
     }
 
     .ch-name {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       word-break: break-word;
     }
 
     .edit-name-btn {
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 6px;
       padding: 2px 6px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       flex-shrink: 0;
     }
 
@@ -385,10 +518,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
     }
 
     .ch-state {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--muted);
     }
@@ -397,11 +531,23 @@
       color: #7dd3fc;
     }
 
+    .ch-group-select {
+      max-width: 96px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.68rem;
+      padding: 0 4px;
+    }
+
+    /* Toggle */
     .toggle {
       position: relative;
       display: inline-block;
-      width: 48px;
-      height: 27px;
+      width: 46px;
+      height: 26px;
       flex-shrink: 0;
     }
 
@@ -422,8 +568,8 @@
     .slider-round::before {
       content: "";
       position: absolute;
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       left: 3px;
       bottom: 3px;
       background: #fff;
@@ -436,9 +582,10 @@
     }
 
     .toggle input:checked + .slider-round::before {
-      transform: translateX(21px);
+      transform: translateX(20px);
     }
 
+    /* Cards & Fan Graphical Blades */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -553,6 +700,7 @@
       touch-action: none;
     }
 
+    /* RGB Graphical Strip */
     .rgb-preview-wrap {
       background: #080d14;
       border: 1px solid var(--border);
@@ -624,6 +772,7 @@
       padding: 0;
     }
 
+    /* Wi-Fi & Multi-ESP Settings */
     .field {
       display: flex;
       flex-direction: column;
@@ -735,6 +884,7 @@
     <select class="esp-select" id="topEspSelect"></select>
   </div>
 
+  <!-- Collapsible Menu Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-head">
@@ -742,6 +892,7 @@
       <button class="close-btn" id="closeMenuBtn" type="button">✕</button>
     </div>
 
+    <!-- Collapsible Group 1: Room Controls -->
     <div class="collapse-group open" data-group="controls">
       <button class="collapse-trigger" type="button">
         <span>Room Controls</span>
@@ -749,7 +900,7 @@
       </button>
       <div class="collapse-body">
         <button class="nav-item active" data-view="switches" type="button">
-          <span>14 Switches (Editable)</span>
+          <span>Grouped Switches (14)</span>
           <span id="menuOnBadge">0 ON</span>
         </button>
         <button class="nav-item" data-view="fan" type="button">
@@ -763,6 +914,7 @@
       </div>
     </div>
 
+    <!-- Collapsible Group 2: House ESP Nodes -->
     <div class="collapse-group open" data-group="nodes">
       <button class="collapse-trigger" type="button">
         <span>House ESPs (Multi-ESP)</span>
@@ -771,6 +923,7 @@
       <div class="collapse-body" id="drawerEspList"></div>
     </div>
 
+    <!-- Collapsible Group 3: Wi-Fi & Connection -->
     <div class="collapse-group" data-group="wifi">
       <button class="collapse-trigger" type="button">
         <span>Wi-Fi & ESP Settings</span>
@@ -786,6 +939,7 @@
   </aside>
 
   <main class="container">
+    <!-- VIEW 1: GROUPED 14 SWITCHES + GRAPHICAL SCENE -->
     <section id="view-switches" class="view active">
       <div class="scene-card">
         <svg class="scene-svg" viewBox="0 0 360 126" id="roomGraphic">
@@ -812,12 +966,18 @@
       </div>
 
       <div class="section-head">
-        <h2>14 Switches (Tap ✎ to Rename)</h2>
-        <span class="badge" id="activeCountBadge">0 / 14 ON</span>
+        <h2>Grouped Points (14 Channels)</h2>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" class="mini-btn" id="addGroupBtn">+ Group</button>
+          <span class="badge" id="activeCountBadge">0 / 14 ON</span>
+        </div>
       </div>
-      <div class="switch-grid" id="switchGrid"></div>
+
+      <div class="group-tabs" id="groupFilterTabs"></div>
+      <div id="groupedSwitchesContainer"></div>
     </section>
 
+    <!-- VIEW 2: FAN BLADE SPEED CONTROL -->
     <section id="view-fan" class="view">
       <div class="card">
         <div class="card-header">
@@ -869,6 +1029,7 @@
       </div>
     </section>
 
+    <!-- VIEW 3: ADDRESSABLE RGB ANIMATIONS -->
     <section id="view-rgb" class="view">
       <div class="card">
         <div class="card-header">
@@ -936,6 +1097,7 @@
       </div>
     </section>
 
+    <!-- VIEW 4: WI-FI & MULTI-ESP CONFIGURATION -->
     <section id="view-wifi" class="view">
       <div class="card">
         <div class="card-header">
@@ -992,18 +1154,37 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_multi_esp_home_v1";
+    const STORAGE_KEY = "quantix_grouped_esp_home_v2";
+
+    function makeDefaultGroups() {
+      return [
+        { id: "grp-lights", name: "Lighting", collapsed: false },
+        { id: "grp-fans", name: "Fans & Ventilation", collapsed: false },
+        { id: "grp-sockets", name: "Sockets & Interior", collapsed: false }
+      ];
+    }
 
     function makeDefaultChannels(prefix) {
       const defaults = [
-        "Main Light", "Ceiling Fan", "Spot Light", "Wall Light",
-        "Bed Light", "Bed Fan", "Side Lamp", "Cabinet Light",
-        "Kitchen Light", "Exhaust Fan", "Dining Light", "Balcony Light",
-        "RGB Cove", "Extra Load"
+        { label: "Main Light", groupId: "grp-lights" },
+        { label: "Spot Light", groupId: "grp-lights" },
+        { label: "Wall Light", groupId: "grp-lights" },
+        { label: "Cove Light", groupId: "grp-lights" },
+        { label: "Side Lamp", groupId: "grp-lights" },
+        { label: "Balcony Light", groupId: "grp-lights" },
+        { label: "Ceiling Fan 1", groupId: "grp-fans" },
+        { label: "Ceiling Fan 2", groupId: "grp-fans" },
+        { label: "Exhaust Fan", groupId: "grp-fans" },
+        { label: "Fresh Air", groupId: "grp-fans" },
+        { label: "TV Socket", groupId: "grp-sockets" },
+        { label: "Charger Point", groupId: "grp-sockets" },
+        { label: "Interior Strip", groupId: "grp-sockets" },
+        { label: "Extra Load", groupId: "grp-sockets" }
       ];
-      return defaults.map((label, idx) => ({
+      return defaults.map((item, idx) => ({
         id: idx + 1,
-        name: `${prefix} ${label}`,
+        name: `${prefix} ${item.label}`,
+        groupId: item.groupId,
         state: false
       }));
     }
@@ -1015,11 +1196,13 @@
         mode: "mock"
       },
       activeEspId: "esp-1",
+      activeGroupFilter: "all",
       esps: [
         {
           id: "esp-1",
           name: "Living Room ESP",
           baseUrl: "http://192.168.1.101",
+          groups: makeDefaultGroups(),
           channels: makeDefaultChannels("LR"),
           fan: { power: false, speed: 0, step: 0 },
           rgb: { power: true, mode: "rainbow", color: "#ff7a00", brightness: 80, speed: 65 }
@@ -1028,6 +1211,7 @@
           id: "esp-2",
           name: "Bedroom ESP",
           baseUrl: "http://192.168.1.102",
+          groups: makeDefaultGroups(),
           channels: makeDefaultChannels("BR"),
           fan: { power: false, speed: 0, step: 0 },
           rgb: { power: true, mode: "wave", color: "#00e5ff", brightness: 70, speed: 55 }
@@ -1040,10 +1224,18 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultStore);
         const parsed = JSON.parse(raw);
+        const esps = Array.isArray(parsed.esps) && parsed.esps.length ? parsed.esps : structuredClone(defaultStore.esps);
+        esps.forEach((e) => {
+          if (!Array.isArray(e.groups) || !e.groups.length) e.groups = makeDefaultGroups();
+          e.channels.forEach((ch) => {
+            if (!ch.groupId) ch.groupId = e.groups[0].id;
+          });
+        });
         return {
           wifi: { ...defaultStore.wifi, ...(parsed.wifi || {}) },
           activeEspId: parsed.activeEspId || defaultStore.activeEspId,
-          esps: Array.isArray(parsed.esps) && parsed.esps.length ? parsed.esps : structuredClone(defaultStore.esps)
+          activeGroupFilter: parsed.activeGroupFilter || "all",
+          esps
         };
       } catch {
         return structuredClone(defaultStore);
@@ -1090,6 +1282,7 @@
       }
     };
 
+    // Drawer & Collapsible Menus
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("drawerBackdrop");
 
@@ -1126,6 +1319,7 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
+    // ESP Selector Sync
     const topEspSelect = document.getElementById("topEspSelect");
     const drawerEspList = document.getElementById("drawerEspList");
     const espNodesList = document.getElementById("espNodesList");
@@ -1144,6 +1338,7 @@
         btn.innerHTML = `<span>${e.name}</span><span>${e.id === active.id ? "Active" : "Switch"}</span>`;
         btn.addEventListener("click", () => {
           store.activeEspId = e.id;
+          store.activeGroupFilter = "all";
           saveStore();
           refreshAllUI();
           closeDrawer();
@@ -1173,6 +1368,7 @@
         `;
         card.querySelector(".act-select").addEventListener("click", () => {
           store.activeEspId = e.id;
+          store.activeGroupFilter = "all";
           saveStore();
           refreshAllUI();
           showToast(`Selected ${e.name}`);
@@ -1202,11 +1398,13 @@
 
     topEspSelect.addEventListener("change", (e) => {
       store.activeEspId = e.target.value;
+      store.activeGroupFilter = "all";
       saveStore();
       refreshAllUI();
       showToast(`Switched to ${getActiveEsp().name}`);
     });
 
+    // Wi-Fi Settings Bindings
     const wifiSsidInput = document.getElementById("wifiSsidInput");
     const wifiPassInput = document.getElementById("wifiPassInput");
     const connModeSelect = document.getElementById("connModeSelect");
@@ -1243,11 +1441,13 @@
         id: newId,
         name: nameVal,
         baseUrl: ipVal,
+        groups: makeDefaultGroups(),
         channels: makeDefaultChannels(nameVal.slice(0, 3).toUpperCase()),
         fan: { power: false, speed: 0, step: 0 },
         rgb: { power: true, mode: "rainbow", color: "#ff7a00", brightness: 80, speed: 65 }
       });
       store.activeEspId = newId;
+      store.activeGroupFilter = "all";
       document.getElementById("newEspName").value = "";
       document.getElementById("newEspIp").value = "";
       saveStore();
@@ -1255,8 +1455,76 @@
       showToast(`Added ${nameVal}`);
     });
 
-    const switchGrid = document.getElementById("switchGrid");
+    // Add New Custom Group
+    document.getElementById("addGroupBtn").addEventListener("click", () => {
+      const esp = getActiveEsp();
+      const name = prompt("New Group Name (e.g. Dining, Balcony, AC):");
+      if (!name || !name.trim()) return;
+      const newGrpId = `grp-${Date.now()}`;
+      esp.groups.push({ id: newGrpId, name: name.trim(), collapsed: false });
+      store.activeGroupFilter = "all";
+      saveStore();
+      renderSwitches();
+      showToast(`Group "${name.trim()}" added`);
+    });
+
+    // Grouped 14 Editable Switches
+    const groupedSwitchesContainer = document.getElementById("groupedSwitchesContainer");
+    const groupFilterTabs = document.getElementById("groupFilterTabs");
     const activeCountBadge = document.getElementById("activeCountBadge");
+
+    function buildSwitchCard(esp, ch) {
+      const card = document.createElement("div");
+      card.className = `ch-card ${ch.state ? "is-on" : ""}`;
+      const groupOptions = esp.groups
+        .map((g) => `<option value="${g.id}" ${g.id === ch.groupId ? "selected" : ""}>${g.name}</option>`)
+        .join("");
+
+      card.innerHTML = `
+        <div class="ch-top">
+          <div style="min-width:0;">
+            <div class="ch-num">CH-${String(ch.id).padStart(2, "0")}</div>
+            <div class="ch-name-row">
+              <span class="ch-name">${ch.name}</span>
+              <button type="button" class="edit-name-btn" title="Rename switch">✎</button>
+            </div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" ${ch.state ? "checked" : ""} />
+            <span class="slider-round"></span>
+          </label>
+        </div>
+        <div class="ch-bottom">
+          <span class="ch-state">${ch.state ? "ON" : "OFF"}</span>
+          <select class="ch-group-select" title="Move to group">${groupOptions}</select>
+        </div>
+      `;
+
+      card.querySelector(".edit-name-btn").addEventListener("click", () => {
+        const updated = prompt(`New name for CH-${ch.id}:`, ch.name);
+        if (updated && updated.trim()) {
+          ch.name = updated.trim();
+          saveStore();
+          renderSwitches();
+          showToast(`CH-${ch.id} renamed`);
+        }
+      });
+
+      card.querySelector(".ch-group-select").addEventListener("change", (e) => {
+        ch.groupId = e.target.value;
+        saveStore();
+        renderSwitches();
+        showToast(`Moved CH-${ch.id}`);
+      });
+
+      card.querySelector("input").addEventListener("change", async (e) => {
+        ch.state = e.target.checked;
+        renderSwitches();
+        await EspBridge.send(esp, "/api/channel", { id: ch.id, state: ch.state });
+      });
+
+      return card;
+    }
 
     function renderSwitches() {
       const esp = getActiveEsp();
@@ -1268,46 +1536,118 @@
       document.getElementById("gfxLampGlow").style.opacity = onCount > 0 ? Math.min(0.65, 0.14 + onCount * 0.04) : "0.06";
       document.getElementById("gfxLampCore").setAttribute("fill", onCount > 0 ? "#fde047" : "#475569");
 
-      switchGrid.innerHTML = "";
-      esp.channels.forEach((ch) => {
-        const card = document.createElement("div");
-        card.className = `ch-card ${ch.state ? "is-on" : ""}`;
-        card.innerHTML = `
-          <div class="ch-top">
-            <div style="min-width:0;">
-              <div class="ch-num">CH-${String(ch.id).padStart(2, "0")}</div>
-              <div class="ch-name-row">
-                <span class="ch-name">${ch.name}</span>
-                <button type="button" class="edit-name-btn" title="Rename switch">✎</button>
-              </div>
-            </div>
-            <label class="toggle">
-              <input type="checkbox" ${ch.state ? "checked" : ""} />
-              <span class="slider-round"></span>
-            </label>
+      // Render Group Filter Chips
+      const validIds = new Set(["all", ...esp.groups.map((g) => g.id)]);
+      if (!validIds.has(store.activeGroupFilter)) store.activeGroupFilter = "all";
+
+      groupFilterTabs.innerHTML = "";
+      const allChip = document.createElement("button");
+      allChip.type = "button";
+      allChip.className = `group-tab ${store.activeGroupFilter === "all" ? "active" : ""}`;
+      allChip.textContent = `All Groups (${esp.groups.length})`;
+      allChip.addEventListener("click", () => {
+        store.activeGroupFilter = "all";
+        saveStore();
+        renderSwitches();
+      });
+      groupFilterTabs.appendChild(allChip);
+
+      esp.groups.forEach((grp) => {
+        const grpChannels = esp.channels.filter((c) => c.groupId === grp.id);
+        const grpOn = grpChannels.filter((c) => c.state).length;
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = `group-tab ${store.activeGroupFilter === grp.id ? "active" : ""}`;
+        chip.textContent = `${grp.name} (${grpOn}/${grpChannels.length})`;
+        chip.addEventListener("click", () => {
+          store.activeGroupFilter = grp.id;
+          saveStore();
+          renderSwitches();
+        });
+        groupFilterTabs.appendChild(chip);
+      });
+
+      // Render Collapsible Group Blocks
+      groupedSwitchesContainer.innerHTML = "";
+      const visibleGroups =
+        store.activeGroupFilter === "all"
+          ? esp.groups
+          : esp.groups.filter((g) => g.id === store.activeGroupFilter);
+
+      visibleGroups.forEach((grp) => {
+        const grpChannels = esp.channels.filter((c) => c.groupId === grp.id);
+        const grpOn = grpChannels.filter((c) => c.state).length;
+
+        const block = document.createElement("div");
+        block.className = `group-block ${grp.collapsed ? "collapsed" : ""}`;
+
+        const header = document.createElement("div");
+        header.className = "group-header";
+        header.innerHTML = `
+          <div class="group-title-wrap">
+            <span class="group-toggle-chevron">▾</span>
+            <span class="group-title">${grp.name}</span>
+            <span class="group-count">${grpOn}/${grpChannels.length}</span>
           </div>
-          <div class="ch-bottom">
-            <span class="ch-state">${ch.state ? "ON" : "OFF"}</span>
+          <div class="group-actions">
+            <button type="button" class="mini-btn grp-rename" title="Rename group">✎</button>
+            <button type="button" class="mini-btn on grp-on">ON</button>
+            <button type="button" class="mini-btn off grp-off">OFF</button>
           </div>
         `;
 
-        card.querySelector(".edit-name-btn").addEventListener("click", () => {
-          const updated = prompt(`New name for CH-${ch.id}:`, ch.name);
-          if (updated && updated.trim()) {
-            ch.name = updated.trim();
+        header.querySelector(".group-title-wrap").addEventListener("click", () => {
+          grp.collapsed = !grp.collapsed;
+          saveStore();
+          renderSwitches();
+        });
+
+        header.querySelector(".grp-rename").addEventListener("click", () => {
+          const nextName = prompt("Group Name:", grp.name);
+          if (nextName && nextName.trim()) {
+            grp.name = nextName.trim();
             saveStore();
             renderSwitches();
-            showToast(`CH-${ch.id} renamed`);
+            showToast("Group renamed");
           }
         });
 
-        card.querySelector("input").addEventListener("change", async (e) => {
-          ch.state = e.target.checked;
+        header.querySelector(".grp-on").addEventListener("click", async () => {
+          grpChannels.forEach((c) => (c.state = true));
           renderSwitches();
-          await EspBridge.send(esp, "/api/channel", { id: ch.id, state: ch.state });
+          await EspBridge.send(esp, "/api/group", {
+            groupId: grp.id,
+            state: true,
+            channels: grpChannels.map((c) => c.id)
+          });
+          showToast(`${grp.name}: All ON`);
         });
 
-        switchGrid.appendChild(card);
+        header.querySelector(".grp-off").addEventListener("click", async () => {
+          grpChannels.forEach((c) => (c.state = false));
+          renderSwitches();
+          await EspBridge.send(esp, "/api/group", {
+            groupId: grp.id,
+            state: false,
+            channels: grpChannels.map((c) => c.id)
+          });
+          showToast(`${grp.name}: All OFF`);
+        });
+
+        const body = document.createElement("div");
+        body.className = "group-body";
+        if (grpChannels.length === 0) {
+          body.innerHTML = `<div class="muted">No points in this group yet. Use any switch's dropdown to move it here.</div>`;
+        } else {
+          const grid = document.createElement("div");
+          grid.className = "switch-grid";
+          grpChannels.forEach((ch) => grid.appendChild(buildSwitchCard(esp, ch)));
+          body.appendChild(grid);
+        }
+
+        block.appendChild(header);
+        block.appendChild(body);
+        groupedSwitchesContainer.appendChild(block);
       });
     }
 
@@ -1322,6 +1662,7 @@
       showToast(`All OFF (${esp.name})`);
     });
 
+    // Fan Controls + Blade Animation
     const fanPowerToggle = document.getElementById("fanPowerToggle");
     const fanSpeedSlider = document.getElementById("fanSpeedSlider");
     const fanStepButtons = document.querySelectorAll(".step-btn");
@@ -1387,6 +1728,7 @@
       await EspBridge.send(esp, "/api/fan", esp.fan);
     });
 
+    // RGB Animation Engine
     const LED_COUNT = 16;
     const ledStrip = document.getElementById("ledStrip");
     const pixels = [];
