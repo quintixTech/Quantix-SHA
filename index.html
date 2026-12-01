@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Login + Locked ESP</title>
+  <title>Quantix Smart Home — Admin & User Accounts</title>
   <style>
     :root {
       --bg: #0b1017;
@@ -114,8 +114,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
+      gap: 8px;
+      font-size: 0.75rem;
       color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .hint-actions {
+      display: flex;
+      gap: 8px;
     }
 
     .link-btn {
@@ -187,7 +194,7 @@
       flex-shrink: 0;
     }
 
-    .dot.mock { background: var(--accent); box-shadow: 0 0 7px var(--accent); }
+    .dot.local { background: var(--accent); box-shadow: 0 0 7px var(--accent); }
     .dot.live { background: var(--success); box-shadow: 0 0 7px var(--success); }
 
     .btn-danger {
@@ -1065,6 +1072,19 @@
       font-size: 0.88rem;
     }
 
+    .btn-secondary {
+      width: 100%;
+      height: 40px;
+      margin-top: 8px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -1095,7 +1115,7 @@
         <div class="login-logo">Q</div>
         <div>
           <h1>Quantix Home Login</h1>
-          <p>Sign in to control smart points & Wi-Fi</p>
+          <p>Accounts: admin & user • Local storage active</p>
         </div>
       </div>
 
@@ -1103,7 +1123,7 @@
 
       <div class="field">
         <label for="loginUserInput">User ID</label>
-        <input class="input-box" id="loginUserInput" type="text" autocomplete="username" placeholder="Enter User ID" required />
+        <input class="input-box" id="loginUserInput" type="text" autocomplete="username" placeholder="admin or user" required />
       </div>
 
       <div class="field">
@@ -1114,8 +1134,11 @@
       <button class="btn-primary" type="submit">Login</button>
 
       <div class="login-hint">
-        <span>Default: <strong>admin / 1234</strong></span>
-        <button class="link-btn" id="fillDemoBtn" type="button">Fill Demo</button>
+        <span><strong>admin / 1234</strong> • <strong>user / 1234</strong></span>
+        <div class="hint-actions">
+          <button class="link-btn" id="fillAdminBtn" type="button">Fill admin</button>
+          <button class="link-btn" id="fillUserBtn" type="button">Fill user</button>
+        </div>
       </div>
     </form>
   </div>
@@ -1127,8 +1150,8 @@
       <div>
         <h1 class="brand-title">Quantix Home</h1>
         <div class="brand-sub">
-          <span class="dot" id="statusDot"></span>
-          <span id="statusText">Mock • Living Room</span>
+          <span class="dot local" id="statusDot"></span>
+          <span id="statusText">Local • Living Room</span>
         </div>
       </div>
     </div>
@@ -1185,7 +1208,7 @@
       </button>
       <div class="collapse-body">
         <button class="nav-item" data-view="wifi" type="button">
-          <span>Wi-Fi & Login Settings</span>
+          <span>Wi-Fi & Account</span>
           <span>⚙</span>
         </button>
       </div>
@@ -1356,13 +1379,13 @@
       </div>
     </section>
 
-    <!-- VIEW 4: WI-FI USER ID & PASSWORD + APP LOGIN CREDENTIALS ONLY -->
+    <!-- VIEW 4: WI-FI, DATABASE SYNC HOOK & ACCOUNTS (admin & user) -->
     <section id="view-wifi" class="view">
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>Wi-Fi Settings</h2>
-            <p class="muted">Change Wi-Fi User ID (SSID) & Password only</p>
+            <h2>Wi-Fi & Storage Sync</h2>
+            <p class="muted">Change Wi-Fi ID & Password • Saved locally now</p>
           </div>
         </div>
 
@@ -1377,35 +1400,49 @@
         </div>
 
         <div class="field">
-          <label for="connModeSelect">Connection Mode</label>
-          <select class="input-box" id="connModeSelect">
-            <option value="mock">Mock Preview</option>
-            <option value="http">Live Local Wi-Fi (ESP)</option>
+          <label for="storageModeSelect">Save / Sync Target</label>
+          <select class="input-box" id="storageModeSelect">
+            <option value="local">Local Storage Only (Now)</option>
+            <option value="db_ready">Local + Database / ESP Sync (When Ready)</option>
           </select>
         </div>
 
+        <div class="field">
+          <label for="dbEndpointInput">Database / Sync Endpoint (Optional)</label>
+          <input class="input-box" id="dbEndpointInput" type="text" placeholder="https://your-db-api-or-firebase-url" />
+        </div>
+
         <button class="btn-primary" id="saveWifiBtn" type="button">Save Wi-Fi</button>
+        <button class="btn-secondary" id="syncNowBtn" type="button">Test / Push Local Snapshot</button>
       </div>
 
-      <div class="card">
+      <div class="card" id="accountCard">
         <div class="card-header">
           <div>
-            <h2>App Login Credentials</h2>
-            <p class="muted">Change your Login User ID & Password</p>
+            <h2>Account Credentials</h2>
+            <p class="muted" id="accountRoleNote">Update User ID & Password</p>
           </div>
         </div>
 
         <div class="field">
-          <label for="accountUserInput">Login User ID</label>
-          <input class="input-box" id="accountUserInput" type="text" placeholder="Enter new Login User ID" />
+          <label for="accountSelect">Select Account</label>
+          <select class="input-box" id="accountSelect">
+            <option value="admin">admin (Admin)</option>
+            <option value="user">user (Standard User)</option>
+          </select>
         </div>
 
         <div class="field">
-          <label for="accountPassInput">Login Password</label>
-          <input class="input-box" id="accountPassInput" type="password" placeholder="Enter new Login Password" />
+          <label for="accountUserInput">User ID</label>
+          <input class="input-box" id="accountUserInput" type="text" placeholder="User ID" />
         </div>
 
-        <button class="btn-primary" id="saveAccountBtn" type="button">Update Login ID & Password</button>
+        <div class="field">
+          <label for="accountPassInput">Password</label>
+          <input class="input-box" id="accountPassInput" type="password" placeholder="Password" />
+        </div>
+
+        <button class="btn-primary" id="saveAccountBtn" type="button">Save Account</button>
       </div>
     </section>
   </main>
@@ -1413,7 +1450,7 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_login_locked_esp_v13";
+    const STORAGE_KEY = "quantix_admin_user_local_db_v15";
     const MAX_POINTS_PER_GROUP = 14;
 
     const ICONS = {
@@ -1530,14 +1567,18 @@
     // Pre-configured Rooms & ESP IPs (Users cannot add or change ESP/IP)
     const defaultStore = {
       auth: {
-        userId: "admin",
-        password: "1234",
-        loggedIn: false
+        loggedIn: false,
+        activeRole: null,
+        accounts: {
+          admin: { userId: "admin", password: "1234", role: "admin" },
+          user: { userId: "user", password: "1234", role: "user" }
+        }
       },
       wifi: {
         ssid: "My_Home_WiFi",
         password: "",
-        mode: "mock"
+        storageMode: "local",
+        dbEndpoint: ""
       },
       activeRoomId: "room-1",
       rooms: [
@@ -1577,8 +1618,28 @@
           };
         });
 
+        const savedAccounts = (parsed.auth && parsed.auth.accounts) || {};
+        const accounts = {
+          admin: {
+            userId: (savedAccounts.admin && savedAccounts.admin.userId) || "admin",
+            password: (savedAccounts.admin && savedAccounts.admin.password) || "1234",
+            role: "admin"
+          },
+          user: {
+            userId: (savedAccounts.user && savedAccounts.user.userId) || "user",
+            password: (savedAccounts.user && savedAccounts.user.password) || "1234",
+            role: "user"
+          }
+        };
+
         return {
-          auth: { ...defaultStore.auth, ...(parsed.auth || {}) },
+          auth: {
+            loggedIn: Boolean(parsed.auth && parsed.auth.loggedIn),
+            activeRole: parsed.auth && (parsed.auth.activeRole === "admin" || parsed.auth.activeRole === "user")
+              ? parsed.auth.activeRole
+              : null,
+            accounts
+          },
           wifi: { ...defaultStore.wifi, ...(parsed.wifi || {}) },
           activeRoomId: rooms.some((r) => r.id === parsed.activeRoomId) ? parsed.activeRoomId : rooms[0].id,
           rooms
@@ -1590,23 +1651,50 @@
 
     const store = loadStore();
 
-    function saveStore() {
-      store.rooms.forEach((r, rIdx) => {
-        const lockDef = defaultStore.rooms[rIdx];
-        if (lockDef) {
-          r.id = lockDef.id;
-          r.name = lockDef.name;
-          r.baseUrl = lockDef.baseUrl;
-        }
-        if (r.channels.length > MAX_POINTS_PER_GROUP) {
-          r.channels = r.channels.slice(0, MAX_POINTS_PER_GROUP);
-        }
-        r.channels.forEach((c, idx) => {
-          c.id = idx + 1;
+    const StorageBridge = {
+      saveLocal() {
+        store.rooms.forEach((r, rIdx) => {
+          const lockDef = defaultStore.rooms[rIdx];
+          if (lockDef) {
+            r.id = lockDef.id;
+            r.name = lockDef.name;
+            r.baseUrl = lockDef.baseUrl;
+          }
+          if (r.channels.length > MAX_POINTS_PER_GROUP) {
+            r.channels = r.channels.slice(0, MAX_POINTS_PER_GROUP);
+          }
+          r.channels.forEach((c, idx) => {
+            c.id = idx + 1;
+          });
         });
-      });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      },
+
+      async persist(eventName, data = {}) {
+        this.saveLocal();
+        if (store.wifi.storageMode !== "db_ready" || !store.wifi.dbEndpoint.trim()) {
+          return { ok: true, target: "local" };
+        }
+        try {
+          const endpoint = store.wifi.dbEndpoint.trim().replace(/\/+$/, "");
+          const res = await fetch(`${endpoint}/state`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              event: eventName,
+              updatedAt: new Date().toISOString(),
+              wifi: { ssid: store.wifi.ssid, password: store.wifi.password },
+              activeRoomId: store.activeRoomId,
+              rooms: store.rooms,
+              payload: data
+            })
+          });
+          return { ok: res.ok, target: "db" };
+        } catch {
+          return { ok: false, target: "db_offline_saved_local" };
+        }
+      }
+    };
 
     function getActiveRoom() {
       const room = store.rooms.find((r) => r.id === store.activeRoomId) || store.rooms[0];
@@ -1625,7 +1713,7 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
-    // Login Gate Logic
+    // Login Gate Logic (Supports both `admin` and `user`)
     const loginScreen = document.getElementById("loginScreen");
     const loginForm = document.getElementById("loginForm");
     const loginUserInput = document.getElementById("loginUserInput");
@@ -1633,62 +1721,58 @@
     const loginError = document.getElementById("loginError");
 
     function syncAuthGate() {
-      if (store.auth.loggedIn) {
+      if (store.auth.loggedIn && store.auth.activeRole) {
         loginScreen.classList.add("hidden");
       } else {
         loginScreen.classList.remove("hidden");
       }
     }
 
-    document.getElementById("fillDemoBtn").addEventListener("click", () => {
-      loginUserInput.value = store.auth.userId;
-      loginPassInput.value = store.auth.password;
+    document.getElementById("fillAdminBtn").addEventListener("click", () => {
+      loginUserInput.value = store.auth.accounts.admin.userId;
+      loginPassInput.value = store.auth.accounts.admin.password;
       loginError.classList.remove("show");
     });
 
-    loginForm.addEventListener("submit", (e) => {
+    document.getElementById("fillUserBtn").addEventListener("click", () => {
+      loginUserInput.value = store.auth.accounts.user.userId;
+      loginPassInput.value = store.auth.accounts.user.password;
+      loginError.classList.remove("show");
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const enteredUser = loginUserInput.value.trim();
       const enteredPass = loginPassInput.value;
-      if (enteredUser === store.auth.userId && enteredPass === store.auth.password) {
+
+      const matchedKey = Object.keys(store.auth.accounts).find((key) => {
+        const acc = store.auth.accounts[key];
+        return acc.userId === enteredUser && acc.password === enteredPass;
+      });
+
+      if (matchedKey) {
+        const acc = store.auth.accounts[matchedKey];
         store.auth.loggedIn = true;
-        saveStore();
+        store.auth.activeRole = acc.role;
+        await StorageBridge.persist("login", { userId: acc.userId, role: acc.role });
         loginError.classList.remove("show");
         loginPassInput.value = "";
         syncAuthGate();
-        showToast(`Welcome, ${store.auth.userId}`);
+        syncWifiForm();
+        showToast(`Logged in as ${acc.userId}`);
       } else {
         loginError.classList.add("show");
       }
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
       store.auth.loggedIn = false;
-      saveStore();
+      store.auth.activeRole = null;
+      await StorageBridge.persist("logout", {});
       closeDrawer();
       syncAuthGate();
       showToast("Logged out");
     });
-
-    const EspBridge = {
-      async send(room, path, payload) {
-        saveStore();
-        if (store.wifi.mode === "mock") {
-          return { ok: true, mode: "mock", roomId: room.id };
-        }
-        try {
-          const res = await fetch(`${room.baseUrl.replace(/\/+$/, "")}${path}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          return { ok: res.ok };
-        } catch {
-          showToast(`Offline (${room.name})`);
-          return { ok: false };
-        }
-      }
-    };
 
     // Drawer & Collapsible Menus
     const drawer = document.getElementById("drawer");
@@ -1744,73 +1828,106 @@
         btn.type = "button";
         btn.className = `room-pill-btn ${r.id === active.id ? "active" : ""}`;
         btn.innerHTML = `<span>${r.name}</span><span>${r.id === active.id ? "Active" : "Open"}</span>`;
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           store.activeRoomId = r.id;
-          saveStore();
+          await StorageBridge.persist("room_change", { roomId: r.id });
           refreshAllUI();
           closeDrawer();
-          showToast(`Room: ${r.name}`);
+          showToast(`Room: ${r.name} (Local)`);
         });
         drawerRoomList.appendChild(btn);
       });
     }
 
-    topRoomSelect.addEventListener("change", (e) => {
+    topRoomSelect.addEventListener("change", async (e) => {
       store.activeRoomId = e.target.value;
-      saveStore();
+      await StorageBridge.persist("room_change", { roomId: store.activeRoomId });
       refreshAllUI();
-      showToast(`Room: ${getActiveRoom().name}`);
+      showToast(`Room: ${getActiveRoom().name} (Local)`);
     });
 
-    // Wi-Fi & Account Settings Bindings Only
+    // Wi-Fi, DB Sync & Account Settings
     const wifiSsidInput = document.getElementById("wifiSsidInput");
     const wifiPassInput = document.getElementById("wifiPassInput");
-    const connModeSelect = document.getElementById("connModeSelect");
+    const storageModeSelect = document.getElementById("storageModeSelect");
+    const dbEndpointInput = document.getElementById("dbEndpointInput");
+    const accountSelect = document.getElementById("accountSelect");
     const accountUserInput = document.getElementById("accountUserInput");
     const accountPassInput = document.getElementById("accountPassInput");
+    const accountCard = document.getElementById("accountCard");
+
+    function loadSelectedAccountIntoForm() {
+      const selectedKey = accountSelect.value === "user" ? "user" : "admin";
+      const acc = store.auth.accounts[selectedKey];
+      accountUserInput.value = acc.userId;
+      accountPassInput.value = acc.password;
+    }
 
     function syncWifiForm() {
       wifiSsidInput.value = store.wifi.ssid || "";
       wifiPassInput.value = store.wifi.password || "";
-      connModeSelect.value = store.wifi.mode || "mock";
-      accountUserInput.value = store.auth.userId || "admin";
-      accountPassInput.value = store.auth.password || "1234";
+      storageModeSelect.value = store.wifi.storageMode || "local";
+      dbEndpointInput.value = store.wifi.dbEndpoint || "";
+
+      const isAdmin = store.auth.activeRole === "admin";
+      accountCard.style.display = isAdmin ? "block" : "none";
+      if (isAdmin) {
+        loadSelectedAccountIntoForm();
+      }
 
       const dot = document.getElementById("statusDot");
       const text = document.getElementById("statusText");
       const active = getActiveRoom();
-      dot.className = `dot ${store.wifi.mode === "http" ? "live" : "mock"}`;
-      text.textContent = `${store.wifi.mode === "http" ? "Wi-Fi" : "Mock"} • ${active.name}`;
+      const isDbReady = store.wifi.storageMode === "db_ready";
+      const who = store.auth.activeRole === "user" ? store.auth.accounts.user.userId : store.auth.accounts.admin.userId;
+      dot.className = `dot ${isDbReady ? "live" : "local"}`;
+      text.textContent = `${isDbReady ? "DB Ready" : "Local"} • ${who || "Guest"} • ${active.name}`;
     }
+
+    accountSelect.addEventListener("change", loadSelectedAccountIntoForm);
 
     document.getElementById("saveWifiBtn").addEventListener("click", async () => {
       store.wifi.ssid = wifiSsidInput.value.trim();
       store.wifi.password = wifiPassInput.value;
-      store.wifi.mode = connModeSelect.value;
-      saveStore();
+      store.wifi.storageMode = storageModeSelect.value;
+      store.wifi.dbEndpoint = dbEndpointInput.value.trim();
+      const res = await StorageBridge.persist("wifi_update", { ssid: store.wifi.ssid });
       syncWifiForm();
-      showToast("Wi-Fi ID & Password saved");
-      await EspBridge.send(getActiveRoom(), "/api/wifi", {
-        ssid: store.wifi.ssid,
-        password: store.wifi.password
-      });
+      showToast(res.target === "db" && res.ok ? "Saved Local & DB" : "Saved Wi-Fi to Local");
     });
 
-    document.getElementById("saveAccountBtn").addEventListener("click", () => {
+    document.getElementById("syncNowBtn").addEventListener("click", async () => {
+      const res = await StorageBridge.persist("manual_sync", {});
+      if (store.wifi.storageMode !== "db_ready") {
+        showToast("Saved in Local Storage (DB mode off)");
+      } else if (res.ok) {
+        showToast("Synced with Database");
+      } else {
+        showToast("DB unreachable • Kept in Local");
+      }
+    });
+
+    document.getElementById("saveAccountBtn").addEventListener("click", async () => {
+      if (store.auth.activeRole !== "admin") {
+        showToast("Only admin can edit login accounts");
+        return;
+      }
+      const selectedKey = accountSelect.value === "user" ? "user" : "admin";
       const nextUser = accountUserInput.value.trim();
       const nextPass = accountPassInput.value;
       if (!nextUser || !nextPass) {
         showToast("User ID & Password cannot be empty");
         return;
       }
-      store.auth.userId = nextUser;
-      store.auth.password = nextPass;
-      saveStore();
-      showToast("Login ID & Password updated");
+      store.auth.accounts[selectedKey].userId = nextUser;
+      store.auth.accounts[selectedKey].password = nextPass;
+      await StorageBridge.persist("account_update", { account: selectedKey, userId: nextUser });
+      syncWifiForm();
+      showToast(`Saved "${selectedKey}" login credentials`);
     });
 
     // Add Point inside Active Group (Max 14)
-    document.getElementById("addPointBtn").addEventListener("click", () => {
+    document.getElementById("addPointBtn").addEventListener("click", async () => {
       const room = getActiveRoom();
       if (room.channels.length >= MAX_POINTS_PER_GROUP) {
         showToast(`Max ${MAX_POINTS_PER_GROUP} points allowed per group`);
@@ -1826,9 +1943,9 @@
         type: "light",
         state: false
       });
-      saveStore();
+      await StorageBridge.persist("point_add", { roomId: room.id, name: finalName });
       renderSwitches();
-      showToast(`Added "${finalName}" (${room.channels.length}/${MAX_POINTS_PER_GROUP})`);
+      showToast(`Added "${finalName}" (Local)`);
     });
 
     // Dynamic Points Grid + Overflow-Safe Text + Type Animations
@@ -1907,26 +2024,26 @@
           </div>
         `;
 
-        card.querySelector(".edit-name-btn").addEventListener("click", () => {
+        card.querySelector(".edit-name-btn").addEventListener("click", async () => {
           const updated = prompt(`New name for PT-${idx + 1}:`, ch.name);
           if (updated && updated.trim()) {
             ch.name = updated.trim();
-            saveStore();
+            await StorageBridge.persist("point_rename", { roomId: room.id, id: idx + 1, name: ch.name });
             renderSwitches();
             showToast(`PT-${idx + 1} renamed`);
           }
         });
 
-        card.querySelector(".type-select").addEventListener("change", (e) => {
+        card.querySelector(".type-select").addEventListener("change", async (e) => {
           ch.type = e.target.value;
-          saveStore();
+          await StorageBridge.persist("point_type", { roomId: room.id, id: idx + 1, type: ch.type });
           renderSwitches();
           showToast(`Type set to ${TYPE_META[ch.type].label}`);
         });
 
-        card.querySelector(".del-pt-btn").addEventListener("click", () => {
+        card.querySelector(".del-pt-btn").addEventListener("click", async () => {
           room.channels.splice(idx, 1);
-          saveStore();
+          await StorageBridge.persist("point_delete", { roomId: room.id, index: idx });
           renderSwitches();
           showToast("Point removed");
         });
@@ -1934,7 +2051,7 @@
         card.querySelector("input[type='checkbox']").addEventListener("change", async (e) => {
           ch.state = e.target.checked;
           renderSwitches();
-          await EspBridge.send(room, "/api/channel", { id: idx + 1, type: ch.type, state: ch.state });
+          await StorageBridge.persist("channel_toggle", { roomId: room.id, id: idx + 1, type: ch.type, state: ch.state });
         });
 
         switchGrid.appendChild(card);
@@ -1948,7 +2065,7 @@
       room.fan.speed = 0;
       room.fan.step = 0;
       refreshAllUI();
-      await EspBridge.send(room, "/api/all-off", {});
+      await StorageBridge.persist("all_off", { roomId: room.id });
       showToast(`All OFF (${room.name})`);
     });
 
@@ -1996,7 +2113,7 @@
         room.fan.speed = 60;
       }
       syncFanUI();
-      await EspBridge.send(room, "/api/fan", room.fan);
+      await StorageBridge.persist("fan_update", { roomId: room.id, fan: room.fan });
     });
 
     fanStepButtons.forEach((btn) => {
@@ -2007,7 +2124,7 @@
         room.fan.speed = step * 20;
         room.fan.power = step > 0;
         syncFanUI();
-        await EspBridge.send(room, "/api/fan", room.fan);
+        await StorageBridge.persist("fan_update", { roomId: room.id, fan: room.fan });
       });
     });
 
@@ -2018,7 +2135,7 @@
       room.fan.step = speed === 0 ? 0 : Math.min(5, Math.ceil(speed / 20));
       room.fan.power = speed > 0;
       syncFanUI();
-      await EspBridge.send(room, "/api/fan", room.fan);
+      await StorageBridge.persist("fan_update", { roomId: room.id, fan: room.fan });
     });
 
     // RGB & Banner Fan Animation Engine
@@ -2144,7 +2261,7 @@
       const room = getActiveRoom();
       room.rgb.power = e.target.checked;
       syncRgbUI();
-      await EspBridge.send(room, "/api/rgb", room.rgb);
+      await StorageBridge.persist("rgb_update", { roomId: room.id, rgb: room.rgb });
     });
 
     document.querySelectorAll(".mode-btn").forEach((btn) => {
@@ -2152,7 +2269,7 @@
         const room = getActiveRoom();
         room.rgb.mode = btn.dataset.mode;
         syncRgbUI();
-        await EspBridge.send(room, "/api/rgb", room.rgb);
+        await StorageBridge.persist("rgb_update", { roomId: room.id, rgb: room.rgb });
       });
     });
 
@@ -2160,7 +2277,7 @@
       const room = getActiveRoom();
       room.rgb.color = e.target.value;
       syncRgbUI();
-      await EspBridge.send(room, "/api/rgb", room.rgb);
+      await StorageBridge.persist("rgb_update", { roomId: room.id, rgb: room.rgb });
     });
 
     document.querySelectorAll(".swatch").forEach((sw) => {
@@ -2168,7 +2285,7 @@
         const room = getActiveRoom();
         room.rgb.color = sw.dataset.color;
         syncRgbUI();
-        await EspBridge.send(room, "/api/rgb", room.rgb);
+        await StorageBridge.persist("rgb_update", { roomId: room.id, rgb: room.rgb });
       });
     });
 
@@ -2176,14 +2293,14 @@
       const room = getActiveRoom();
       room.rgb.brightness = Number(e.target.value);
       syncRgbUI();
-      await EspBridge.send(room, "/api/rgb", room.rgb);
+      await StorageBridge.persist("rgb_update", { roomId: room.id, rgb: room.rgb });
     });
 
     rgbSpeedSlider.addEventListener("input", async (e) => {
       const room = getActiveRoom();
       room.rgb.speed = Number(e.target.value);
       syncRgbUI();
-      await EspBridge.send(room, "/api/rgb", room.rgb);
+      await StorageBridge.persist("rgb_update", { roomId: room.id, rgb: room.rgb });
     });
 
     function refreshAllUI() {
@@ -2195,6 +2312,7 @@
       syncRgbUI();
     }
 
+    StorageBridge.saveLocal();
     refreshAllUI();
     animateGraphics();
   </script>
