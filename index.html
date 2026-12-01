@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Smart Home Controller</title>
+  <title>Multi-ESP Smart Home</title>
   <style>
     :root {
-      --bg: #0e131a;
-      --surface: #171f2b;
-      --surface-2: #202b3c;
-      --text: #f3f6fa;
-      --muted: #98a6b8;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.18);
+      --bg: #0b1017;
+      --surface: #131b26;
+      --surface-2: #1a2534;
+      --surface-3: #223044;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
       --danger: #ef4444;
       --success: #22c55e;
+      --warn: #f59e0b;
       --border: rgba(255, 255, 255, 0.08);
       --radius: 14px;
     }
@@ -33,88 +35,255 @@
       overscroll-behavior-y: contain;
     }
 
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 40;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
-      background: rgba(14, 19, 26, 0.92);
-      backdrop-filter: blur(8px);
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(11, 16, 23, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
-    .brand {
+    .left-group {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
-    .brand h1 {
+    .menu-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .brand small {
-      color: var(--muted);
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    .status-dot {
-      width: 10px;
-      height: 10px;
+    .dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 8px var(--success);
+      background: var(--warn);
+      flex-shrink: 0;
     }
+
+    .dot.mock { background: var(--accent); box-shadow: 0 0 7px var(--accent); }
+    .dot.live { background: var(--success); box-shadow: 0 0 7px var(--success); }
 
     .btn-danger {
       background: rgba(239, 68, 68, 0.16);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.4);
-      padding: 8px 14px;
+      padding: 0 12px;
+      height: 40px;
       border-radius: 10px;
-      font-weight: 600;
-      min-height: 40px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      flex-shrink: 0;
     }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding: 8px 12px;
+    /* Active ESP Bar */
+    .esp-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
     }
 
-    .tab-btn {
-      min-height: 44px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--muted);
+    .esp-select {
+      flex: 1;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 10px;
       font-weight: 600;
-      font-size: 0.9rem;
     }
 
-    .tab-btn.active {
-      background: var(--accent-soft);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.35);
-    }
-
-    .container {
-      padding: 14px;
-      padding-bottom: 36px;
-    }
-
-    .tab-panel {
+    /* Collapsible Drawer Menu */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 50;
       display: none;
     }
 
-    .tab-panel.active {
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(310px, 84vw);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 60;
+      transform: translateX(-100%);
+      transition: transform 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 14px;
+      gap: 10px;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-head h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .collapse-group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .collapse-trigger {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .collapse-chevron {
+      transition: transform 0.2s ease;
+      color: var(--muted);
+    }
+
+    .collapse-group.open .collapse-chevron {
+      transform: rotate(180deg);
+    }
+
+    .collapse-body {
+      display: none;
+      padding: 0 10px 10px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .collapse-group.open .collapse-body {
+      display: flex;
+    }
+
+    .nav-item {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .esp-pill-btn {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+
+    .esp-pill-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Main Content */
+    .container {
+      padding: 14px;
+      padding-bottom: 42px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
       display: block;
     }
 
@@ -123,6 +292,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      gap: 8px;
     }
 
     .section-head h2 {
@@ -132,12 +302,32 @@
 
     .badge {
       background: var(--surface-2);
+      border: 1px solid var(--border);
       padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #cbd5e1;
+      white-space: nowrap;
     }
 
+    /* Graphical Live Stage */
+    .scene-card {
+      background: linear-gradient(145deg, #131d2b, #0e1520);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .scene-svg {
+      width: 100%;
+      height: 126px;
+      display: block;
+      border-radius: 10px;
+      background: #080d14;
+    }
+
+    /* Switches 2-Column Grid */
     .switch-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -153,31 +343,48 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      min-height: 104px;
+      min-height: 112px;
     }
 
     .ch-card.is-on {
-      border-color: rgba(59, 130, 246, 0.5);
-      background: linear-gradient(180deg, rgba(59, 130, 246, 0.14), var(--surface));
+      border-color: rgba(56, 189, 248, 0.55);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.14), var(--surface));
     }
 
     .ch-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 6px;
     }
 
     .ch-num {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
       font-weight: 700;
     }
 
+    .ch-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+    }
+
     .ch-name {
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-top: 2px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .edit-name-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      flex-shrink: 0;
     }
 
     .ch-bottom {
@@ -187,20 +394,21 @@
     }
 
     .ch-state {
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       color: var(--muted);
     }
 
     .ch-card.is-on .ch-state {
-      color: #93c5fd;
+      color: #7dd3fc;
     }
 
+    /* Toggle */
     .toggle {
       position: relative;
       display: inline-block;
-      width: 50px;
-      height: 28px;
+      width: 48px;
+      height: 27px;
       flex-shrink: 0;
     }
 
@@ -221,8 +429,8 @@
     .slider-round::before {
       content: "";
       position: absolute;
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       left: 3px;
       bottom: 3px;
       background: #fff;
@@ -235,74 +443,88 @@
     }
 
     .toggle input:checked + .slider-round::before {
-      transform: translateX(22px);
+      transform: translateX(21px);
     }
 
+    /* Cards & Fan Graphical Blades */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .card-header h2 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .muted {
       margin: 4px 0 0;
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
-    .fan-readout {
+    .fan-stage {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
       padding: 12px;
-      border-radius: 12px;
       margin-bottom: 14px;
     }
 
-    .fan-rotor {
-      font-size: 2rem;
-      width: 48px;
-      height: 48px;
+    .fan-graphic-box {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      position: relative;
       display: grid;
       place-items: center;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.05);
     }
 
-    @keyframes spinFan {
+    .fan-svg {
+      width: 84px;
+      height: 84px;
+      overflow: visible;
+    }
+
+    .fan-blades-group {
+      transform-origin: 42px 42px;
+      animation: bladeSpin var(--blade-dur, 1.2s) linear infinite;
+      animation-play-state: paused;
+    }
+
+    .fan-blades-group.running {
+      animation-play-state: running;
+    }
+
+    @keyframes bladeSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    .fan-rotor.spinning {
-      animation: spinFan var(--fan-dur, 1s) linear infinite;
-    }
-
     .big-stat {
-      font-size: 1.1rem;
-      font-weight: 700;
+      font-size: 1.12rem;
+      font-weight: 800;
     }
 
     .step-row {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .step-btn {
@@ -317,7 +539,7 @@
     .step-btn.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: #061018;
     }
 
     .control-block {
@@ -329,7 +551,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     input[type="range"] {
@@ -339,8 +561,9 @@
       touch-action: none;
     }
 
+    /* RGB Graphical Strip */
     .rgb-preview-wrap {
-      background: #090d12;
+      background: #080d14;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
@@ -350,14 +573,13 @@
       display: grid;
       grid-template-columns: repeat(16, 1fr);
       gap: 4px;
-      padding: 8px 4px;
+      padding: 8px 2px;
     }
 
     .led-pixel {
-      height: 18px;
-      border-radius: 4px;
+      height: 20px;
+      border-radius: 5px;
       background: #1e293b;
-      transition: background 0.05s linear, box-shadow 0.05s linear;
     }
 
     .rgb-meta {
@@ -381,13 +603,13 @@
       background: var(--surface-2);
       color: var(--text);
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .mode-btn.active {
       background: var(--accent-soft);
       border-color: var(--accent);
-      color: #93c5fd;
+      color: #7dd3fc;
     }
 
     .swatches {
@@ -410,41 +632,214 @@
       background: transparent;
       padding: 0;
     }
+
+    /* Wi-Fi & Multi-ESP Settings */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .input-box {
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #061018;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .btn-secondary {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .esp-node-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .esp-node-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .esp-node-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 80;
+      transition: transform 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <span class="status-dot" id="connDot"></span>
+    <div class="left-group">
+      <button class="menu-btn" id="openMenuBtn" type="button" aria-label="Menu">☰</button>
       <div>
-        <h1>Smart Home</h1>
-        <small id="connText">Mock Mode • Ready for ESP</small>
+        <h1 class="brand-title">Quantix Home</h1>
+        <div class="brand-sub">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Mock Mode • ESP-1</span>
+        </div>
       </div>
     </div>
     <button class="btn-danger" id="allOffBtn" type="button">All Off</button>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="switches" type="button">Switches (14)</button>
-    <button class="tab-btn" data-tab="fan" type="button">Fan</button>
-    <button class="tab-btn" data-tab="rgb" type="button">RGB Anim</button>
-  </nav>
+  <div class="esp-bar">
+    <span>Active ESP:</span>
+    <select class="esp-select" id="topEspSelect"></select>
+  </div>
+
+  <!-- Collapsible Menu Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h2>Control Menu</h2>
+      <button class="close-btn" id="closeMenuBtn" type="button">✕</button>
+    </div>
+
+    <!-- Collapsible Group 1: Room Controls -->
+    <div class="collapse-group open" data-group="controls">
+      <button class="collapse-trigger" type="button">
+        <span>Room Controls</span>
+        <span class="collapse-chevron">▾</span>
+      </button>
+      <div class="collapse-body">
+        <button class="nav-item active" data-view="switches" type="button">
+          <span>14 Switches (Editable)</span>
+          <span id="menuOnBadge">0 ON</span>
+        </button>
+        <button class="nav-item" data-view="fan" type="button">
+          <span>Fan Blade Control</span>
+          <span id="menuFanBadge">0%</span>
+        </button>
+        <button class="nav-item" data-view="rgb" type="button">
+          <span>RGB Interior Anim</span>
+          <span id="menuRgbBadge">ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Group 2: House ESP Nodes -->
+    <div class="collapse-group open" data-group="nodes">
+      <button class="collapse-trigger" type="button">
+        <span>House ESPs (Multi-ESP)</span>
+        <span class="collapse-chevron">▾</span>
+      </button>
+      <div class="collapse-body" id="drawerEspList"></div>
+    </div>
+
+    <!-- Collapsible Group 3: Wi-Fi & Connection -->
+    <div class="collapse-group" data-group="wifi">
+      <button class="collapse-trigger" type="button">
+        <span>Wi-Fi & ESP Settings</span>
+        <span class="collapse-chevron">▾</span>
+      </button>
+      <div class="collapse-body">
+        <button class="nav-item" data-view="wifi" type="button">
+          <span>Configure Wi-Fi & IPs</span>
+          <span>⚙</span>
+        </button>
+      </div>
+    </div>
+  </aside>
 
   <main class="container">
-    <section id="tab-switches" class="tab-panel active">
+    <!-- VIEW 1: 14 SWITCHES + GRAPHICAL SCENE -->
+    <section id="view-switches" class="view active">
+      <div class="scene-card">
+        <svg class="scene-svg" viewBox="0 0 360 126" id="roomGraphic">
+          <rect x="8" y="8" width="344" height="110" rx="10" fill="#0f1724" stroke="#233248" />
+          <circle id="gfxLampGlow" cx="68" cy="42" r="24" fill="#fbbf24" opacity="0.08" />
+          <circle id="gfxLampCore" cx="68" cy="42" r="10" fill="#475569" />
+          <text x="68" y="76" fill="#94a3b8" font-size="10" text-anchor="middle">Lights</text>
+
+          <g id="gfxFanGroup" style="transform-origin:180px 42px;">
+            <circle cx="180" cy="42" r="5" fill="#38bdf8" />
+            <ellipse cx="180" cy="24" rx="5" ry="12" fill="#64748b" id="gfxBlade1" />
+            <ellipse cx="180" cy="60" rx="5" ry="12" fill="#64748b" id="gfxBlade2" />
+            <ellipse cx="162" cy="42" rx="12" ry="5" fill="#64748b" id="gfxBlade3" />
+            <ellipse cx="198" cy="42" rx="12" ry="5" fill="#64748b" id="gfxBlade4" />
+          </g>
+          <text x="180" y="76" fill="#94a3b8" font-size="10" text-anchor="middle" id="gfxFanText">Fan 0%</text>
+
+          <rect id="gfxRgbBar" x="242" y="34" width="96" height="16" rx="8" fill="#1e293b" />
+          <text x="290" y="76" fill="#94a3b8" font-size="10" text-anchor="middle">RGB Strip</text>
+
+          <text x="20" y="106" fill="#cbd5e1" font-size="11" font-weight="700" id="gfxNodeLabel">Node: Living Room ESP</text>
+          <text x="340" y="106" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="end" id="gfxActiveLabel">0 / 14 ON</text>
+        </svg>
+      </div>
+
       <div class="section-head">
-        <h2>১৪টি চ্যানেল কন্ট্রোল</h2>
+        <h2>14 Switches (Tap ✎ to Rename)</h2>
         <span class="badge" id="activeCountBadge">0 / 14 ON</span>
       </div>
       <div class="switch-grid" id="switchGrid"></div>
     </section>
 
-    <section id="tab-fan" class="tab-panel">
+    <!-- VIEW 2: FAN BLADE SPEED CONTROL -->
+    <section id="view-fan" class="view">
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>ফ্যান স্পিড কন্ট্রোল</h2>
-            <p class="muted">০–৫ স্টেপ অথবা ০–১০০% স্মুথ স্পিড</p>
+            <h2>Fan Speed Control</h2>
+            <p class="muted">Step 0–5 or 0–100% slider with animated blades</p>
           </div>
           <label class="toggle">
             <input type="checkbox" id="fanPowerToggle" />
@@ -452,11 +847,22 @@
           </label>
         </div>
 
-        <div class="fan-readout">
-          <div class="fan-rotor" id="fanRotor">🌀</div>
+        <div class="fan-stage">
+          <div class="fan-graphic-box">
+            <svg class="fan-svg" viewBox="0 0 84 84">
+              <circle cx="42" cy="42" r="38" fill="none" stroke="#263549" stroke-width="2" stroke-dasharray="4 4" />
+              <g class="fan-blades-group" id="fanBladesGroup">
+                <path d="M42 42 C33 24, 35 10, 44 10 C51 10, 50 25, 42 42 Z" fill="#38bdf8" opacity="0.92" />
+                <path d="M42 42 C60 33, 74 35, 74 44 C74 51, 59 50, 42 42 Z" fill="#0ea5e9" opacity="0.92" />
+                <path d="M42 42 C51 60, 49 74, 40 74 C33 74, 34 59, 42 42 Z" fill="#38bdf8" opacity="0.92" />
+                <path d="M42 42 C24 51, 10 49, 10 40 C10 33, 25 34, 42 42 Z" fill="#0ea5e9" opacity="0.92" />
+              </g>
+              <circle cx="42" cy="42" r="8" fill="#0f172a" stroke="#7dd3fc" stroke-width="2.5" />
+            </svg>
+          </div>
           <div>
             <div class="big-stat" id="fanStepLabel">OFF</div>
-            <div class="muted" id="fanPercentLabel">0% Speed</div>
+            <div class="muted" id="fanPercentLabel">0% Speed • Blades Stopped</div>
           </div>
         </div>
 
@@ -479,12 +885,13 @@
       </div>
     </section>
 
-    <section id="tab-rgb" class="tab-panel">
+    <!-- VIEW 3: ADDRESSABLE RGB ANIMATIONS -->
+    <section id="view-rgb" class="view">
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>ইন্টিরিয়র RGB অ্যানিমেশন</h2>
-            <p class="muted">WS2812B / Addressable Strip Preview</p>
+            <h2>Interior RGB Animation</h2>
+            <p class="muted">Live graphical addressable LED strip</p>
           </div>
           <label class="toggle">
             <input type="checkbox" id="rgbPowerToggle" checked />
@@ -545,94 +952,359 @@
         </div>
       </div>
     </section>
+
+    <!-- VIEW 4: WI-FI & MULTI-ESP CONFIGURATION -->
+    <section id="view-wifi" class="view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Wi-Fi & Connection Mode</h2>
+            <p class="muted">User can change Wi-Fi SSID/IP & test mode anytime</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="wifiSsidInput">Home Wi-Fi Name (SSID)</label>
+          <input class="input-box" id="wifiSsidInput" type="text" placeholder="e.g. Home_Fiber_5G" />
+        </div>
+
+        <div class="field">
+          <label for="wifiPassInput">Wi-Fi Password (Optional reference)</label>
+          <input class="input-box" id="wifiPassInput" type="password" placeholder="Enter Wi-Fi password" />
+        </div>
+
+        <div class="field">
+          <label for="connModeSelect">Communication Mode</label>
+          <select class="input-box" id="connModeSelect">
+            <option value="mock">Mock Preview (No ESP needed yet)</option>
+            <option value="http">Live HTTP / Local ESP IP</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" id="saveWifiBtn" type="button">Save Wi-Fi Settings</button>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>House ESP Devices (Add / Edit)</h2>
+          <span class="badge" id="espCountBadge">2 ESPs</span>
+        </div>
+
+        <div class="field">
+          <label for="newEspName">ESP / Room Name</label>
+          <input class="input-box" id="newEspName" type="text" placeholder="e.g. Hall ESP, Bedroom ESP" />
+        </div>
+
+        <div class="field">
+          <label for="newEspIp">ESP Base URL or IP (e.g. http://192.168.1.102)</label>
+          <input class="input-box" id="newEspIp" type="text" placeholder="http://192.168.1.102" />
+        </div>
+
+        <button class="btn-primary" id="addEspBtn" type="button">+ Add ESP to House</button>
+
+        <div style="margin-top: 14px;" id="espNodesList"></div>
+      </div>
+    </section>
   </main>
 
+  <div class="toast" id="toast">Saved</div>
+
   <script>
-    const SmartHomeAPI = {
-      MOCK_MODE: true,
-      baseUrl: "http://192.168.4.1",
-      async setChannel(id, state) {
-        if (this.MOCK_MODE) return { ok: true, id, state };
-        return fetch(`${this.baseUrl}/api/channel`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id, state })
-        });
+    const STORAGE_KEY = "quantix_multi_esp_home_v1";
+
+    function makeDefaultChannels(prefix) {
+      const defaults = [
+        "Main Light", "Ceiling Fan", "Spot Light", "Wall Light",
+        "Bed Light", "Bed Fan", "Side Lamp", "Cabinet Light",
+        "Kitchen Light", "Exhaust Fan", "Dining Light", "Balcony Light",
+        "RGB Cove", "Extra Load"
+      ];
+      return defaults.map((label, idx) => ({
+        id: idx + 1,
+        name: `${prefix} ${label}`,
+        state: false
+      }));
+    }
+
+    const defaultStore = {
+      wifi: {
+        ssid: "My_Home_WiFi",
+        password: "",
+        mode: "mock"
       },
-      async setAllOff() {
-        if (this.MOCK_MODE) return { ok: true };
-        return fetch(`${this.baseUrl}/api/all-off`, { method: "POST" });
-      },
-      async setFan(power, speedPercent, step) {
-        if (this.MOCK_MODE) return { ok: true, power, speedPercent, step };
-        return fetch(`${this.baseUrl}/api/fan`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ power, speedPercent, step })
-        });
-      },
-      async setRgb(payload) {
-        if (this.MOCK_MODE) return { ok: true, ...payload };
-        return fetch(`${this.baseUrl}/api/rgb`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+      activeEspId: "esp-1",
+      esps: [
+        {
+          id: "esp-1",
+          name: "Living Room ESP",
+          baseUrl: "http://192.168.1.101",
+          channels: makeDefaultChannels("LR"),
+          fan: { power: false, speed: 0, step: 0 },
+          rgb: { power: true, mode: "rainbow", color: "#ff7a00", brightness: 80, speed: 65 }
+        },
+        {
+          id: "esp-2",
+          name: "Bedroom ESP",
+          baseUrl: "http://192.168.1.102",
+          channels: makeDefaultChannels("BR"),
+          fan: { power: false, speed: 0, step: 0 },
+          rgb: { power: true, mode: "wave", color: "#00e5ff", brightness: 70, speed: 55 }
+        }
+      ]
+    };
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultStore);
+        const parsed = JSON.parse(raw);
+        return {
+          wifi: { ...defaultStore.wifi, ...(parsed.wifi || {}) },
+          activeEspId: parsed.activeEspId || defaultStore.activeEspId,
+          esps: Array.isArray(parsed.esps) && parsed.esps.length ? parsed.esps : structuredClone(defaultStore.esps)
+        };
+      } catch {
+        return structuredClone(defaultStore);
+      }
+    }
+
+    const store = loadStore();
+
+    function saveStore() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    }
+
+    function getActiveEsp() {
+      return store.esps.find((e) => e.id === store.activeEspId) || store.esps[0];
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    // API Bridge for selected ESP
+    const EspBridge = {
+      async send(esp, path, payload) {
+        saveStore();
+        if (store.wifi.mode === "mock") {
+          return { ok: true, mode: "mock", esp: esp.id };
+        }
+        try {
+          const res = await fetch(`${esp.baseUrl.replace(/\/+$/, "")}${path}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          return { ok: res.ok };
+        } catch {
+          showToast(`Offline / Check IP (${esp.name})`);
+          return { ok: false };
+        }
       }
     };
 
-    const CHANNELS = [
-      { id: 1, name: "Living Light", kind: "Light", state: false },
-      { id: 2, name: "Ceiling Fan", kind: "Fan", state: false },
-      { id: 3, name: "Spot Lights", kind: "Light", state: false },
-      { id: 4, name: "Wall Sconce", kind: "Light", state: false },
-      { id: 5, name: "Bedroom Light", kind: "Light", state: false },
-      { id: 6, name: "Bedroom Fan", kind: "Fan", state: false },
-      { id: 7, name: "Bedside Lamp", kind: "Light", state: false },
-      { id: 8, name: "Wardrobe Light", kind: "Light", state: false },
-      { id: 9, name: "Kitchen Light", kind: "Light", state: false },
-      { id: 10, name: "Exhaust Fan", kind: "Fan", state: false },
-      { id: 11, name: "Dining Light", kind: "Light", state: false },
-      { id: 12, name: "Balcony Light", kind: "Light", state: false },
-      { id: 13, name: "Cove Accent", kind: "Light", state: false },
-      { id: 14, name: "Aux Socket", kind: "Load", state: false }
-    ];
+    // Drawer & Collapsible Menus
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("drawerBackdrop");
 
-    const state = {
-      fan: { power: false, speed: 0, step: 0 },
-      rgb: { power: true, mode: "rainbow", color: "#ff7a00", brightness: 80, speed: 65 }
-    };
+    function openDrawer() {
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+    }
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+    }
+
+    document.getElementById("openMenuBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeMenuBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+
+    document.querySelectorAll(".collapse-trigger").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+        btn.parentElement.classList.toggle("open");
       });
     });
 
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach((n) => {
+        n.classList.toggle("active", n.dataset.view === viewName);
+      });
+      document.getElementById(`view-${viewName}`).classList.add("active");
+      closeDrawer();
+    }
+
+    document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    // ESP Selector Sync
+    const topEspSelect = document.getElementById("topEspSelect");
+    const drawerEspList = document.getElementById("drawerEspList");
+    const espNodesList = document.getElementById("espNodesList");
+
+    function renderEspSelectors() {
+      const active = getActiveEsp();
+      topEspSelect.innerHTML = store.esps
+        .map((e) => `<option value="${e.id}" ${e.id === active.id ? "selected" : ""}>${e.name} (${e.baseUrl})</option>`)
+        .join("");
+
+      drawerEspList.innerHTML = "";
+      store.esps.forEach((e) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `esp-pill-btn ${e.id === active.id ? "active" : ""}`;
+        btn.innerHTML = `<span>${e.name}</span><span>${e.id === active.id ? "Active" : "Switch"}</span>`;
+        btn.addEventListener("click", () => {
+          store.activeEspId = e.id;
+          saveStore();
+          refreshAllUI();
+          closeDrawer();
+          showToast(`Active: ${e.name}`);
+        });
+        drawerEspList.appendChild(btn);
+      });
+
+      espNodesList.innerHTML = "";
+      document.getElementById("espCountBadge").textContent = `${store.esps.length} ESPs`;
+      store.esps.forEach((e) => {
+        const card = document.createElement("div");
+        card.className = "esp-node-card";
+        card.innerHTML = `
+          <div class="esp-node-top">
+            <div>
+              <strong>${e.name}</strong>
+              <div class="muted">${e.baseUrl}</div>
+            </div>
+            <span class="badge">${e.id === active.id ? "Selected" : "Standby"}</span>
+          </div>
+          <div class="esp-node-actions">
+            <button type="button" class="btn-secondary act-select">Use This ESP</button>
+            <button type="button" class="btn-secondary act-edit">Edit Name/IP</button>
+            ${store.esps.length > 1 ? `<button type="button" class="btn-secondary act-del">Remove</button>` : ""}
+          </div>
+        `;
+        card.querySelector(".act-select").addEventListener("click", () => {
+          store.activeEspId = e.id;
+          saveStore();
+          refreshAllUI();
+          showToast(`Selected ${e.name}`);
+        });
+        card.querySelector(".act-edit").addEventListener("click", () => {
+          const nextName = prompt("ESP Name:", e.name);
+          if (nextName && nextName.trim()) e.name = nextName.trim();
+          const nextUrl = prompt("ESP IP / URL:", e.baseUrl);
+          if (nextUrl && nextUrl.trim()) e.baseUrl = nextUrl.trim();
+          saveStore();
+          refreshAllUI();
+          showToast("ESP updated");
+        });
+        const delBtn = card.querySelector(".act-del");
+        if (delBtn) {
+          delBtn.addEventListener("click", () => {
+            store.esps = store.esps.filter((item) => item.id !== e.id);
+            if (store.activeEspId === e.id) store.activeEspId = store.esps[0].id;
+            saveStore();
+            refreshAllUI();
+            showToast("ESP removed");
+          });
+        }
+        espNodesList.appendChild(card);
+      });
+    }
+
+    topEspSelect.addEventListener("change", (e) => {
+      store.activeEspId = e.target.value;
+      saveStore();
+      refreshAllUI();
+      showToast(`Switched to ${getActiveEsp().name}`);
+    });
+
+    // Wi-Fi Settings Bindings
+    const wifiSsidInput = document.getElementById("wifiSsidInput");
+    const wifiPassInput = document.getElementById("wifiPassInput");
+    const connModeSelect = document.getElementById("connModeSelect");
+
+    function syncWifiForm() {
+      wifiSsidInput.value = store.wifi.ssid || "";
+      wifiPassInput.value = store.wifi.password || "";
+      connModeSelect.value = store.wifi.mode || "mock";
+      const dot = document.getElementById("statusDot");
+      const text = document.getElementById("statusText");
+      const active = getActiveEsp();
+      dot.className = `dot ${store.wifi.mode === "http" ? "live" : "mock"}`;
+      text.textContent = `${store.wifi.mode === "http" ? "HTTP" : "Mock"} • ${active.name}`;
+    }
+
+    document.getElementById("saveWifiBtn").addEventListener("click", () => {
+      store.wifi.ssid = wifiSsidInput.value.trim() || "Home_WiFi";
+      store.wifi.password = wifiPassInput.value;
+      store.wifi.mode = connModeSelect.value;
+      saveStore();
+      syncWifiForm();
+      showToast(`Wi-Fi saved (${store.wifi.ssid})`);
+    });
+
+    document.getElementById("addEspBtn").addEventListener("click", () => {
+      const nameVal = document.getElementById("newEspName").value.trim();
+      const ipVal = document.getElementById("newEspIp").value.trim();
+      if (!nameVal || !ipVal) {
+        showToast("Enter ESP name and IP");
+        return;
+      }
+      const newId = `esp-${Date.now()}`;
+      store.esps.push({
+        id: newId,
+        name: nameVal,
+        baseUrl: ipVal,
+        channels: makeDefaultChannels(nameVal.slice(0, 3).toUpperCase()),
+        fan: { power: false, speed: 0, step: 0 },
+        rgb: { power: true, mode: "rainbow", color: "#ff7a00", brightness: 80, speed: 65 }
+      });
+      store.activeEspId = newId;
+      document.getElementById("newEspName").value = "";
+      document.getElementById("newEspIp").value = "";
+      saveStore();
+      refreshAllUI();
+      showToast(`Added ${nameVal}`);
+    });
+
+    // 14 Editable Switches
     const switchGrid = document.getElementById("switchGrid");
     const activeCountBadge = document.getElementById("activeCountBadge");
 
-    function updateActiveBadge() {
-      const count = CHANNELS.filter((c) => c.state).length;
-      activeCountBadge.textContent = `${count} / 14 ON`;
-    }
-
     function renderSwitches() {
+      const esp = getActiveEsp();
+      const onCount = esp.channels.filter((c) => c.state).length;
+      activeCountBadge.textContent = `${onCount} / 14 ON`;
+      document.getElementById("menuOnBadge").textContent = `${onCount} ON`;
+      document.getElementById("gfxActiveLabel").textContent = `${onCount} / 14 ON`;
+      document.getElementById("gfxNodeLabel").textContent = `Node: ${esp.name}`;
+      document.getElementById("gfxLampGlow").style.opacity = onCount > 0 ? Math.min(0.65, 0.14 + onCount * 0.04) : "0.06";
+      document.getElementById("gfxLampCore").setAttribute("fill", onCount > 0 ? "#fde047" : "#475569");
+
       switchGrid.innerHTML = "";
-      CHANNELS.forEach((ch) => {
+      esp.channels.forEach((ch) => {
         const card = document.createElement("div");
         card.className = `ch-card ${ch.state ? "is-on" : ""}`;
         card.innerHTML = `
           <div class="ch-top">
-            <div>
-              <div class="ch-num">CH-${String(ch.id).padStart(2, "0")} • ${ch.kind}</div>
-              <div class="ch-name">${ch.name}</div>
+            <div style="min-width:0;">
+              <div class="ch-num">CH-${String(ch.id).padStart(2, "0")}</div>
+              <div class="ch-name-row">
+                <span class="ch-name">${ch.name}</span>
+                <button type="button" class="edit-name-btn" title="Rename switch">✎</button>
+              </div>
             </div>
             <label class="toggle">
-              <input type="checkbox" ${ch.state ? "checked" : ""} data-ch-id="${ch.id}" />
+              <input type="checkbox" ${ch.state ? "checked" : ""} />
               <span class="slider-round"></span>
             </label>
           </div>
@@ -640,85 +1312,105 @@
             <span class="ch-state">${ch.state ? "ON" : "OFF"}</span>
           </div>
         `;
-        const input = card.querySelector("input");
-        input.addEventListener("change", async (e) => {
-          ch.state = e.target.checked;
-          card.classList.toggle("is-on", ch.state);
-          card.querySelector(".ch-state").textContent = ch.state ? "ON" : "OFF";
-          updateActiveBadge();
-          await SmartHomeAPI.setChannel(ch.id, ch.state);
+
+        card.querySelector(".edit-name-btn").addEventListener("click", () => {
+          const updated = prompt(`New name for CH-${ch.id}:`, ch.name);
+          if (updated && updated.trim()) {
+            ch.name = updated.trim();
+            saveStore();
+            renderSwitches();
+            showToast(`CH-${ch.id} renamed`);
+          }
         });
+
+        card.querySelector("input").addEventListener("change", async (e) => {
+          ch.state = e.target.checked;
+          renderSwitches();
+          await EspBridge.send(esp, "/api/channel", { id: ch.id, state: ch.state });
+        });
+
         switchGrid.appendChild(card);
       });
-      updateActiveBadge();
     }
 
     document.getElementById("allOffBtn").addEventListener("click", async () => {
-      CHANNELS.forEach((c) => (c.state = false));
-      state.fan.power = false;
-      state.fan.speed = 0;
-      state.fan.step = 0;
-      syncFanUI();
-      renderSwitches();
-      await SmartHomeAPI.setAllOff();
+      const esp = getActiveEsp();
+      esp.channels.forEach((c) => (c.state = false));
+      esp.fan.power = false;
+      esp.fan.speed = 0;
+      esp.fan.step = 0;
+      refreshAllUI();
+      await EspBridge.send(esp, "/api/all-off", {});
+      showToast(`All OFF (${esp.name})`);
     });
 
+    // Fan Controls + New Blade Animation
     const fanPowerToggle = document.getElementById("fanPowerToggle");
     const fanSpeedSlider = document.getElementById("fanSpeedSlider");
     const fanStepButtons = document.querySelectorAll(".step-btn");
-    const fanRotor = document.getElementById("fanRotor");
+    const fanBladesGroup = document.getElementById("fanBladesGroup");
 
     function syncFanUI() {
-      const { power, speed, step } = state.fan;
+      const esp = getActiveEsp();
+      const { power, speed, step } = esp.fan;
+      const activeSpeed = power ? speed : 0;
+
       fanPowerToggle.checked = power;
       fanSpeedSlider.value = speed;
       document.getElementById("fanSliderVal").textContent = `${speed}%`;
       document.getElementById("fanStepLabel").textContent = power && speed > 0 ? `Step ${step}` : "OFF";
-      document.getElementById("fanPercentLabel").textContent = `${power ? speed : 0}% Speed`;
+      document.getElementById("fanPercentLabel").textContent =
+        power && speed > 0 ? `${activeSpeed}% Speed • Blades Spinning` : "0% Speed • Blades Stopped";
+      document.getElementById("menuFanBadge").textContent = `${activeSpeed}%`;
+      document.getElementById("gfxFanText").textContent = `Fan ${activeSpeed}%`;
 
       fanStepButtons.forEach((btn) => {
         btn.classList.toggle("active", Number(btn.dataset.step) === step);
       });
 
       if (power && speed > 0) {
-        fanRotor.classList.add("spinning");
-        const duration = Math.max(0.18, 1.6 - (speed / 100) * 1.35);
-        fanRotor.style.setProperty("--fan-dur", `${duration}s`);
+        const dur = Math.max(0.14, 1.8 - (speed / 100) * 1.62);
+        fanBladesGroup.style.setProperty("--blade-dur", `${dur}s`);
+        fanBladesGroup.classList.add("running");
       } else {
-        fanRotor.classList.remove("spinning");
+        fanBladesGroup.classList.remove("running");
       }
     }
 
     fanPowerToggle.addEventListener("change", async (e) => {
-      state.fan.power = e.target.checked;
-      if (state.fan.power && state.fan.speed === 0) {
-        state.fan.step = 3;
-        state.fan.speed = 60;
+      const esp = getActiveEsp();
+      esp.fan.power = e.target.checked;
+      if (esp.fan.power && esp.fan.speed === 0) {
+        esp.fan.step = 3;
+        esp.fan.speed = 60;
       }
       syncFanUI();
-      await SmartHomeAPI.setFan(state.fan.power, state.fan.speed, state.fan.step);
+      await EspBridge.send(esp, "/api/fan", esp.fan);
     });
 
     fanStepButtons.forEach((btn) => {
       btn.addEventListener("click", async () => {
+        const esp = getActiveEsp();
         const step = Number(btn.dataset.step);
-        state.fan.step = step;
-        state.fan.speed = step * 20;
-        state.fan.power = step > 0;
+        esp.fan.step = step;
+        esp.fan.speed = step * 20;
+        esp.fan.power = step > 0;
         syncFanUI();
-        await SmartHomeAPI.setFan(state.fan.power, state.fan.speed, state.fan.step);
+        await EspBridge.send(esp, "/api/fan", esp.fan);
       });
     });
 
     fanSpeedSlider.addEventListener("input", async (e) => {
+      const esp = getActiveEsp();
       const speed = Number(e.target.value);
-      state.fan.speed = speed;
-      state.fan.step = speed === 0 ? 0 : Math.min(5, Math.ceil(speed / 20));
-      state.fan.power = speed > 0;
+      esp.fan.speed = speed;
+      esp.fan.step = speed === 0 ? 0 : Math.min(5, Math.ceil(speed / 20));
+      esp.fan.power = speed > 0;
       syncFanUI();
-      await SmartHomeAPI.setFan(state.fan.power, state.fan.speed, state.fan.step);
+      await EspBridge.send(esp, "/api/fan", esp.fan);
     });
 
+    // RGB Animation Engine
     const LED_COUNT = 16;
     const ledStrip = document.getElementById("ledStrip");
     const pixels = [];
@@ -730,13 +1422,13 @@
     }
 
     function hexToRgb(hex) {
-      const clean = hex.replace("#", "");
+      const clean = (hex || "#ff7a00").replace("#", "");
       const num = parseInt(clean, 16);
       return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
     }
 
     function hsvToRgb(h, s, v) {
-      let f = (n, k = (n + h / 60) % 6) => v - v * s * Math.max(Math.min(k, 4 - k, 1), 0);
+      const f = (n, k = (n + h / 60) % 6) => v - v * s * Math.max(Math.min(k, 4 - k, 1), 0);
       return { r: Math.round(f(5) * 255), g: Math.round(f(3) * 255), b: Math.round(f(1) * 255) };
     }
 
@@ -746,12 +1438,23 @@
     }
 
     let phase = 0;
-    function animateRgb() {
-      const { power, mode, color, brightness, speed } = state.rgb;
+    let miniFanAngle = 0;
+    const gfxFanGroup = document.getElementById("gfxFanGroup");
+    const gfxRgbBar = document.getElementById("gfxRgbBar");
+
+    function animateGraphics() {
+      const esp = getActiveEsp();
+      const { power, mode, color, brightness, speed } = esp.rgb;
       const brightFactor = power ? brightness / 100 : 0;
       const base = hexToRgb(color);
       phase += (speed / 100) * 0.08;
 
+      if (esp.fan.power && esp.fan.speed > 0) {
+        miniFanAngle = (miniFanAngle + 1.5 + (esp.fan.speed / 100) * 14) % 360;
+      }
+      gfxFanGroup.setAttribute("transform", `rotate(${miniFanAngle} 180 42)`);
+
+      let midColor = { r: 30, g: 41, b: 59 };
       for (let i = 0; i < LED_COUNT; i++) {
         let c = { r: 0, g: 0, b: 0 };
         if (!power || brightFactor === 0) {
@@ -784,9 +1487,15 @@
         pixels[i].style.background = cssColor;
         pixels[i].style.boxShadow =
           c.r + c.g + c.b > 20 ? `0 0 8px rgba(${c.r}, ${c.g}, ${c.b}, 0.65)` : "none";
+        if (i === 8) midColor = c;
       }
 
-      requestAnimationFrame(animateRgb);
+      gfxRgbBar.setAttribute(
+        "fill",
+        power && brightFactor > 0 ? `rgb(${midColor.r}, ${midColor.g}, ${midColor.b})` : "#1e293b"
+      );
+
+      requestAnimationFrame(animateGraphics);
     }
 
     const rgbPowerToggle = document.getElementById("rgbPowerToggle");
@@ -794,59 +1503,81 @@
     const rgbBrightSlider = document.getElementById("rgbBrightSlider");
     const rgbSpeedSlider = document.getElementById("rgbSpeedSlider");
 
-    function updateRgbLabels() {
-      document.getElementById("rgbActiveMode").textContent = `Mode: ${state.rgb.mode.toUpperCase()}`;
-      document.getElementById("rgbActiveHex").textContent = state.rgb.color.toUpperCase();
-      document.getElementById("rgbBrightVal").textContent = `${state.rgb.brightness}%`;
-      document.getElementById("rgbSpeedVal").textContent = `${state.rgb.speed}%`;
-      rgbColorPicker.value = state.rgb.color;
+    function syncRgbUI() {
+      const esp = getActiveEsp();
+      const { power, mode, color, brightness, speed } = esp.rgb;
+      rgbPowerToggle.checked = power;
+      rgbColorPicker.value = color;
+      rgbBrightSlider.value = brightness;
+      rgbSpeedSlider.value = speed;
+
+      document.getElementById("rgbActiveMode").textContent = `Mode: ${mode.toUpperCase()}`;
+      document.getElementById("rgbActiveHex").textContent = color.toUpperCase();
+      document.getElementById("rgbBrightVal").textContent = `${brightness}%`;
+      document.getElementById("rgbSpeedVal").textContent = `${speed}%`;
+      document.getElementById("menuRgbBadge").textContent = power ? "ON" : "OFF";
+
+      document.querySelectorAll(".mode-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === mode);
+      });
     }
 
     rgbPowerToggle.addEventListener("change", async (e) => {
-      state.rgb.power = e.target.checked;
-      await SmartHomeAPI.setRgb(state.rgb);
+      const esp = getActiveEsp();
+      esp.rgb.power = e.target.checked;
+      syncRgbUI();
+      await EspBridge.send(esp, "/api/rgb", esp.rgb);
     });
 
     document.querySelectorAll(".mode-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.rgb.mode = btn.dataset.mode;
-        updateRgbLabels();
-        await SmartHomeAPI.setRgb(state.rgb);
+        const esp = getActiveEsp();
+        esp.rgb.mode = btn.dataset.mode;
+        syncRgbUI();
+        await EspBridge.send(esp, "/api/rgb", esp.rgb);
       });
     });
 
     rgbColorPicker.addEventListener("input", async (e) => {
-      state.rgb.color = e.target.value;
-      updateRgbLabels();
-      await SmartHomeAPI.setRgb(state.rgb);
+      const esp = getActiveEsp();
+      esp.rgb.color = e.target.value;
+      syncRgbUI();
+      await EspBridge.send(esp, "/api/rgb", esp.rgb);
     });
 
     document.querySelectorAll(".swatch").forEach((sw) => {
       sw.addEventListener("click", async () => {
-        state.rgb.color = sw.dataset.color;
-        updateRgbLabels();
-        await SmartHomeAPI.setRgb(state.rgb);
+        const esp = getActiveEsp();
+        esp.rgb.color = sw.dataset.color;
+        syncRgbUI();
+        await EspBridge.send(esp, "/api/rgb", esp.rgb);
       });
     });
 
     rgbBrightSlider.addEventListener("input", async (e) => {
-      state.rgb.brightness = Number(e.target.value);
-      updateRgbLabels();
-      await SmartHomeAPI.setRgb(state.rgb);
+      const esp = getActiveEsp();
+      esp.rgb.brightness = Number(e.target.value);
+      syncRgbUI();
+      await EspBridge.send(esp, "/api/rgb", esp.rgb);
     });
 
     rgbSpeedSlider.addEventListener("input", async (e) => {
-      state.rgb.speed = Number(e.target.value);
-      updateRgbLabels();
-      await SmartHomeAPI.setRgb(state.rgb);
+      const esp = getActiveEsp();
+      esp.rgb.speed = Number(e.target.value);
+      syncRgbUI();
+      await EspBridge.send(esp, "/api/rgb", esp.rgb);
     });
 
-    renderSwitches();
-    syncFanUI();
-    updateRgbLabels();
-    animateRgb();
+    function refreshAllUI() {
+      renderEspSelectors();
+      syncWifiForm();
+      renderSwitches();
+      syncFanUI();
+      syncRgbUI();
+    }
+
+    refreshAllUI();
+    animateGraphics();
   </script>
 </body>
 </html>
