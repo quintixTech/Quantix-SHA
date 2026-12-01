@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Water Pump Added</title>
+  <title>Quantix Smart Home — Locked ESP & Wi-Fi Only</title>
   <style>
     :root {
       --bg: #0b1017;
@@ -925,7 +925,7 @@
       padding: 0;
     }
 
-    /* Wi-Fi & Room/ESP Management */
+    /* Wi-Fi Settings */
     .field {
       display: flex;
       flex-direction: column;
@@ -958,41 +958,6 @@
       color: #061018;
       font-weight: 800;
       font-size: 0.86rem;
-    }
-
-    .btn-secondary {
-      height: 38px;
-      padding: 0 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.8rem;
-    }
-
-    .room-node-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .room-node-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .room-node-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
     .toast {
@@ -1032,12 +997,10 @@
     <button class="btn-danger" id="allOffBtn" type="button">All Off</button>
   </header>
 
-  <!-- Group = Room Bar -->
+  <!-- Room Switcher Only (Add/Edit ESP Locked) -->
   <div class="room-bar">
     <span>Room:</span>
     <select class="room-select" id="topRoomSelect"></select>
-    <button class="icon-action-btn accent" id="quickAddRoomBtn" type="button">+ Room</button>
-    <button class="icon-action-btn" id="quickEditRoomBtn" type="button">✎</button>
   </div>
 
   <!-- Collapsible Menu Drawer -->
@@ -1071,7 +1034,7 @@
 
     <div class="collapse-group open" data-group="rooms">
       <button class="collapse-trigger" type="button">
-        <span>Rooms / ESP Groups</span>
+        <span>Rooms</span>
         <span class="collapse-chevron">▾</span>
       </button>
       <div class="collapse-body" id="drawerRoomList"></div>
@@ -1079,12 +1042,12 @@
 
     <div class="collapse-group" data-group="wifi">
       <button class="collapse-trigger" type="button">
-        <span>Wi-Fi & Room Manager</span>
+        <span>Wi-Fi Settings</span>
         <span class="collapse-chevron">▾</span>
       </button>
       <div class="collapse-body">
         <button class="nav-item" data-view="wifi" type="button">
-          <span>Wi-Fi, Rooms & ESPs</span>
+          <span>Wi-Fi ID & Password</span>
           <span>⚙</span>
         </button>
       </div>
@@ -1253,56 +1216,35 @@
       </div>
     </section>
 
-    <!-- VIEW 4: WI-FI & ROOM / ESP MANAGER -->
+    <!-- VIEW 4: WI-FI USER ID & PASSWORD ONLY (ESP / IP LOCKED) -->
     <section id="view-wifi" class="view">
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>Wi-Fi & Connection Mode</h2>
-            <p class="muted">Change Wi-Fi SSID/password & mode anytime</p>
+            <h2>Wi-Fi Settings</h2>
+            <p class="muted">Change Wi-Fi User ID (SSID) & Password only</p>
           </div>
         </div>
 
         <div class="field">
-          <label for="wifiSsidInput">Home Wi-Fi Name (SSID)</label>
-          <input class="input-box" id="wifiSsidInput" type="text" placeholder="e.g. Home_Fiber_5G" />
+          <label for="wifiSsidInput">Wi-Fi User ID (SSID)</label>
+          <input class="input-box" id="wifiSsidInput" type="text" placeholder="Enter Wi-Fi User ID / SSID" />
         </div>
 
         <div class="field">
-          <label for="wifiPassInput">Wi-Fi Password (Optional reference)</label>
-          <input class="input-box" id="wifiPassInput" type="password" placeholder="Enter Wi-Fi password" />
+          <label for="wifiPassInput">Wi-Fi Password</label>
+          <input class="input-box" id="wifiPassInput" type="password" placeholder="Enter Wi-Fi Password" />
         </div>
 
         <div class="field">
-          <label for="connModeSelect">Communication Mode</label>
+          <label for="connModeSelect">Connection Mode</label>
           <select class="input-box" id="connModeSelect">
-            <option value="mock">Mock Preview (No ESP needed yet)</option>
-            <option value="http">Live HTTP / Local ESP IP</option>
+            <option value="mock">Mock Preview</option>
+            <option value="http">Live Local Wi-Fi (ESP)</option>
           </select>
         </div>
 
-        <button class="btn-primary" id="saveWifiBtn" type="button">Save Wi-Fi Settings</button>
-      </div>
-
-      <div class="card">
-        <div class="section-head">
-          <h2>Rooms / ESP Groups (Max 14 Points Each)</h2>
-          <span class="badge" id="roomCountBadge">2 Rooms</span>
-        </div>
-
-        <div class="field">
-          <label for="newRoomName">New Room Name (Group)</label>
-          <input class="input-box" id="newRoomName" type="text" placeholder="e.g. Kitchen, Garden, Study" />
-        </div>
-
-        <div class="field">
-          <label for="newRoomIp">Room ESP IP / Base URL</label>
-          <input class="input-box" id="newRoomIp" type="text" placeholder="http://192.168.1.103" />
-        </div>
-
-        <button class="btn-primary" id="addRoomBtn" type="button">+ Add Room</button>
-
-        <div style="margin-top: 14px;" id="roomsManagerList"></div>
+        <button class="btn-primary" id="saveWifiBtn" type="button">Save Wi-Fi</button>
       </div>
     </section>
   </main>
@@ -1310,7 +1252,7 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_water_pump_v11";
+    const STORAGE_KEY = "quantix_locked_esp_wifi_v12";
     const MAX_POINTS_PER_GROUP = 14;
 
     const ICONS = {
@@ -1424,6 +1366,7 @@
       };
     }
 
+    // Pre-configured Rooms & ESP IPs (Users cannot add or change ESP/IP)
     const defaultStore = {
       wifi: {
         ssid: "My_Home_WiFi",
@@ -1442,29 +1385,29 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultStore);
         const parsed = JSON.parse(raw);
-        const rawRooms = Array.isArray(parsed.rooms) && parsed.rooms.length
-          ? parsed.rooms
-          : structuredClone(defaultStore.rooms);
 
-        const rooms = rawRooms.map((r, idx) => {
-          const rName = typeof r.name === "string" && r.name.trim() ? r.name.trim() : `Room ${idx + 1}`;
-          const prefix = rName.slice(0, 3).toUpperCase() || "RM";
+        // Always lock rooms & ESP URLs to defaultStore definitions
+        const rooms = defaultStore.rooms.map((defRoom) => {
+          const savedRoom = Array.isArray(parsed.rooms)
+            ? parsed.rooms.find((r) => r.id === defRoom.id)
+            : null;
+          const prefix = defRoom.name.slice(0, 3).toUpperCase() || "RM";
           return {
-            id: r.id || `room-${idx + 1}`,
-            name: rName,
-            baseUrl: r.baseUrl || `http://192.168.1.${101 + idx}`,
-            channels: normalizeChannels(r.channels, prefix),
+            id: defRoom.id,
+            name: defRoom.name,
+            baseUrl: defRoom.baseUrl,
+            channels: normalizeChannels(savedRoom && savedRoom.channels, prefix),
             fan: {
-              power: Boolean(r.fan && r.fan.power),
-              speed: Math.max(0, Math.min(100, Number(r.fan && r.fan.speed) || 0)),
-              step: Math.max(0, Math.min(5, Number(r.fan && r.fan.step) || 0))
+              power: Boolean(savedRoom && savedRoom.fan && savedRoom.fan.power),
+              speed: Math.max(0, Math.min(100, Number(savedRoom && savedRoom.fan && savedRoom.fan.speed) || 0)),
+              step: Math.max(0, Math.min(5, Number(savedRoom && savedRoom.fan && savedRoom.fan.step) || 0))
             },
             rgb: {
-              power: r.rgb && typeof r.rgb.power === "boolean" ? r.rgb.power : true,
-              mode: (r.rgb && r.rgb.mode) || "rainbow",
-              color: (r.rgb && r.rgb.color) || "#ff7a00",
-              brightness: Math.max(0, Math.min(100, Number(r.rgb && r.rgb.brightness) ?? 80)),
-              speed: Math.max(5, Math.min(100, Number(r.rgb && r.rgb.speed) ?? 65))
+              power: savedRoom && savedRoom.rgb && typeof savedRoom.rgb.power === "boolean" ? savedRoom.rgb.power : true,
+              mode: (savedRoom && savedRoom.rgb && savedRoom.rgb.mode) || "rainbow",
+              color: (savedRoom && savedRoom.rgb && savedRoom.rgb.color) || "#ff7a00",
+              brightness: Math.max(0, Math.min(100, Number(savedRoom && savedRoom.rgb && savedRoom.rgb.brightness) ?? 80)),
+              speed: Math.max(5, Math.min(100, Number(savedRoom && savedRoom.rgb && savedRoom.rgb.speed) ?? 65))
             }
           };
         });
@@ -1482,7 +1425,13 @@
     const store = loadStore();
 
     function saveStore() {
-      store.rooms.forEach((r) => {
+      store.rooms.forEach((r, rIdx) => {
+        const lockDef = defaultStore.rooms[rIdx];
+        if (lockDef) {
+          r.id = lockDef.id;
+          r.name = lockDef.name;
+          r.baseUrl = lockDef.baseUrl;
+        }
         if (r.channels.length > MAX_POINTS_PER_GROUP) {
           r.channels = r.channels.slice(0, MAX_POINTS_PER_GROUP);
         }
@@ -1524,7 +1473,7 @@
           });
           return { ok: res.ok };
         } catch {
-          showToast(`Offline / Check IP (${room.name})`);
+          showToast(`Offline (${room.name})`);
           return { ok: false };
         }
       }
@@ -1567,63 +1516,9 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
-    // Room Add / Edit / Delete Helpers
-    function addRoom(name, baseUrl) {
-      const cleanName = (name || "").trim();
-      if (!cleanName) {
-        showToast("Enter room name");
-        return false;
-      }
-      const cleanUrl = (baseUrl || "").trim() || `http://192.168.1.${100 + store.rooms.length + 1}`;
-      const newId = `room-${Date.now()}`;
-      store.rooms.push(createRoomObject(newId, cleanName, cleanUrl));
-      store.activeRoomId = newId;
-      saveStore();
-      refreshAllUI();
-      showToast(`Added room: ${cleanName}`);
-      return true;
-    }
-
-    function editRoom(room) {
-      const nextName = prompt("Room Name:", room.name);
-      if (nextName && nextName.trim()) room.name = nextName.trim();
-      const nextUrl = prompt("Room ESP IP / URL:", room.baseUrl);
-      if (nextUrl && nextUrl.trim()) room.baseUrl = nextUrl.trim();
-      saveStore();
-      refreshAllUI();
-      showToast(`Updated ${room.name}`);
-    }
-
-    function deleteRoom(roomId) {
-      if (store.rooms.length <= 1) {
-        showToast("At least 1 room is required");
-        return;
-      }
-      const target = store.rooms.find((r) => r.id === roomId);
-      store.rooms = store.rooms.filter((r) => r.id !== roomId);
-      if (store.activeRoomId === roomId) {
-        store.activeRoomId = store.rooms[0].id;
-      }
-      saveStore();
-      refreshAllUI();
-      showToast(`Deleted ${target ? target.name : "room"}`);
-    }
-
-    document.getElementById("quickAddRoomBtn").addEventListener("click", () => {
-      const name = prompt("New Room Name:");
-      if (!name || !name.trim()) return;
-      const ip = prompt("ESP IP / URL:", `http://192.168.1.${100 + store.rooms.length + 1}`);
-      addRoom(name, ip);
-    });
-
-    document.getElementById("quickEditRoomBtn").addEventListener("click", () => {
-      editRoom(getActiveRoom());
-    });
-
-    // Room Selector & Manager Render
+    // Room Selector Render (Switch Only)
     const topRoomSelect = document.getElementById("topRoomSelect");
     const drawerRoomList = document.getElementById("drawerRoomList");
-    const roomsManagerList = document.getElementById("roomsManagerList");
 
     function renderRoomsUI() {
       const active = getActiveRoom();
@@ -1647,41 +1542,6 @@
         });
         drawerRoomList.appendChild(btn);
       });
-
-      roomsManagerList.innerHTML = "";
-      document.getElementById("roomCountBadge").textContent = `${store.rooms.length} Rooms`;
-
-      store.rooms.forEach((r) => {
-        const ptCount = Math.min(MAX_POINTS_PER_GROUP, r.channels.length);
-        const card = document.createElement("div");
-        card.className = "room-node-card";
-        card.innerHTML = `
-          <div class="room-node-top">
-            <div>
-              <strong>${r.name}</strong>
-              <div class="muted">${r.baseUrl} • ${ptCount}/${MAX_POINTS_PER_GROUP} Points</div>
-            </div>
-            <span class="badge">${r.id === active.id ? "Active" : "Saved"}</span>
-          </div>
-          <div class="room-node-actions">
-            <button type="button" class="btn-secondary act-open">Select</button>
-            <button type="button" class="btn-secondary act-edit">Edit</button>
-            ${store.rooms.length > 1 ? `<button type="button" class="btn-secondary act-del">Delete</button>` : ""}
-          </div>
-        `;
-        card.querySelector(".act-open").addEventListener("click", () => {
-          store.activeRoomId = r.id;
-          saveStore();
-          refreshAllUI();
-          showToast(`Switched to ${r.name}`);
-        });
-        card.querySelector(".act-edit").addEventListener("click", () => editRoom(r));
-        const delBtn = card.querySelector(".act-del");
-        if (delBtn) {
-          delBtn.addEventListener("click", () => deleteRoom(r.id));
-        }
-        roomsManagerList.appendChild(card);
-      });
     }
 
     topRoomSelect.addEventListener("change", (e) => {
@@ -1691,7 +1551,7 @@
       showToast(`Room: ${getActiveRoom().name}`);
     });
 
-    // Wi-Fi Settings Bindings
+    // Wi-Fi User ID & Password Bindings Only
     const wifiSsidInput = document.getElementById("wifiSsidInput");
     const wifiPassInput = document.getElementById("wifiPassInput");
     const connModeSelect = document.getElementById("connModeSelect");
@@ -1704,25 +1564,20 @@
       const text = document.getElementById("statusText");
       const active = getActiveRoom();
       dot.className = `dot ${store.wifi.mode === "http" ? "live" : "mock"}`;
-      text.textContent = `${store.wifi.mode === "http" ? "HTTP" : "Mock"} • ${active.name}`;
+      text.textContent = `${store.wifi.mode === "http" ? "Wi-Fi" : "Mock"} • ${active.name}`;
     }
 
-    document.getElementById("saveWifiBtn").addEventListener("click", () => {
-      store.wifi.ssid = wifiSsidInput.value.trim() || "Home_WiFi";
+    document.getElementById("saveWifiBtn").addEventListener("click", async () => {
+      store.wifi.ssid = wifiSsidInput.value.trim();
       store.wifi.password = wifiPassInput.value;
       store.wifi.mode = connModeSelect.value;
       saveStore();
       syncWifiForm();
-      showToast(`Wi-Fi saved (${store.wifi.ssid})`);
-    });
-
-    document.getElementById("addRoomBtn").addEventListener("click", () => {
-      const nameEl = document.getElementById("newRoomName");
-      const ipEl = document.getElementById("newRoomIp");
-      if (addRoom(nameEl.value, ipEl.value)) {
-        nameEl.value = "";
-        ipEl.value = "";
-      }
+      showToast("Wi-Fi ID & Password saved");
+      await EspBridge.send(getActiveRoom(), "/api/wifi", {
+        ssid: store.wifi.ssid,
+        password: store.wifi.password
+      });
     });
 
     // Add Point inside Active Group (Max 14)
@@ -1758,7 +1613,6 @@
       const onPts = pts.filter((c) => c.state);
       const onCount = onPts.length;
 
-      const anyFanOn = pts.some((c) => (c.type === "fan" || c.type === "air_cooler") && c.state);
       const anyRgbOn = pts.some((c) => c.type === "rgb" && c.state);
       const anyLightOn = pts.some((c) => (c.type === "light" || c.type === "garden_light" || c.type === "roof_light") && c.state);
 
