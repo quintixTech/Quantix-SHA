@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart Home Controller</title>
+  <style>
+    :root {
+      --bg: #0e131a;
+      --surface: #171f2b;
+      --surface-2: #202b3c;
+      --text: #f3f6fa;
+      --muted: #98a6b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --danger: #ef4444;
+      --success: #22c55e;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overscroll-behavior-y: contain;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(14, 19, 26, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .brand small {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      min-height: 40px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .container {
+      padding: 14px;
+      padding-bottom: 36px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .badge {
+      background: var(--surface-2);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .switch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .ch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 104px;
+    }
+
+    .ch-card.is-on {
+      border-color: rgba(59, 130, 246, 0.5);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.14), var(--surface));
+    }
+
+    .ch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .ch-num {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .ch-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .ch-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ch-state {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .ch-card.is-on .ch-state {
+      color: #93c5fd;
+    }
+
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-round {
+      position: absolute;
+      inset: 0;
+      background: #334155;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider-round::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .toggle input:checked + .slider-round {
+      background: var(--accent);
+    }
+
+    .toggle input:checked + .slider-round::before {
+      transform: translateX(22px);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .muted {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .fan-readout {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-2);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .fan-rotor {
+      font-size: 2rem;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    @keyframes spinFan {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .fan-rotor.spinning {
+      animation: spinFan var(--fan-dur, 1s) linear infinite;
+    }
+
+    .big-stat {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .step-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .step-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .control-block {
+      margin-top: 14px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--accent);
+      touch-action: none;
+    }
+
+    .rgb-preview-wrap {
+      background: #090d12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .led-strip {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 4px;
+      padding: 8px 4px;
+    }
+
+    .led-pixel {
+      height: 18px;
+      border-radius: 4px;
+      background: #1e293b;
+      transition: background 0.05s linear, box-shadow 0.05s linear;
+    }
+
+    .rgb-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-btn {
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #93c5fd;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    input[type="color"] {
+      width: 44px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="status-dot" id="connDot"></span>
+      <div>
+        <h1>Smart Home</h1>
+        <small id="connText">Mock Mode • Ready for ESP</small>
+      </div>
+    </div>
+    <button class="btn-danger" id="allOffBtn" type="button">All Off</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="switches" type="button">Switches (14)</button>
+    <button class="tab-btn" data-tab="fan" type="button">Fan</button>
+    <button class="tab-btn" data-tab="rgb" type="button">RGB Anim</button>
+  </nav>
+
+  <main class="container">
+    <section id="tab-switches" class="tab-panel active">
+      <div class="section-head">
+        <h2>১৪টি চ্যানেল কন্ট্রোল</h2>
+        <span class="badge" id="activeCountBadge">0 / 14 ON</span>
+      </div>
+      <div class="switch-grid" id="switchGrid"></div>
+    </section>
+
+    <section id="tab-fan" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>ফ্যান স্পিড কন্ট্রোল</h2>
+            <p class="muted">০–৫ স্টেপ অথবা ০–১০০% স্মুথ স্পিড</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="fanPowerToggle" />
+            <span class="slider-round"></span>
+          </label>
+        </div>
+
+        <div class="fan-readout">
+          <div class="fan-rotor" id="fanRotor">🌀</div>
+          <div>
+            <div class="big-stat" id="fanStepLabel">OFF</div>
+            <div class="muted" id="fanPercentLabel">0% Speed</div>
+          </div>
+        </div>
+
+        <div class="step-row" id="fanStepButtons">
+          <button type="button" class="step-btn active" data-step="0">0</button>
+          <button type="button" class="step-btn" data-step="1">1</button>
+          <button type="button" class="step-btn" data-step="2">2</button>
+          <button type="button" class="step-btn" data-step="3">3</button>
+          <button type="button" class="step-btn" data-step="4">4</button>
+          <button type="button" class="step-btn" data-step="5">5</button>
+        </div>
+
+        <div class="control-block">
+          <div class="label-row">
+            <span>Speed Slider</span>
+            <strong id="fanSliderVal">0%</strong>
+          </div>
+          <input type="range" id="fanSpeedSlider" min="0" max="100" value="0" />
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-rgb" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>ইন্টিরিয়র RGB অ্যানিমেশন</h2>
+            <p class="muted">WS2812B / Addressable Strip Preview</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="rgbPowerToggle" checked />
+            <span class="slider-round"></span>
+          </label>
+        </div>
+
+        <div class="rgb-preview-wrap">
+          <div class="led-strip" id="ledStrip"></div>
+          <div class="rgb-meta">
+            <span id="rgbActiveMode">Mode: RAINBOW</span>
+            <span id="rgbActiveHex">#FF7A00</span>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="label-row"><span>Animation Mode</span></div>
+          <div class="mode-grid" id="rgbModeGrid">
+            <button type="button" class="mode-btn" data-mode="solid">Solid</button>
+            <button type="button" class="mode-btn" data-mode="breathing">Breathing</button>
+            <button type="button" class="mode-btn" data-mode="chase">Chase</button>
+            <button type="button" class="mode-btn active" data-mode="rainbow">Rainbow</button>
+            <button type="button" class="mode-btn" data-mode="wave">Wave</button>
+            <button type="button" class="mode-btn" data-mode="candle">Candle</button>
+            <button type="button" class="mode-btn" data-mode="strobe">Strobe</button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="label-row">
+            <span>Base Color</span>
+            <input type="color" id="rgbColorPicker" value="#ff7a00" />
+          </div>
+          <div class="swatches" id="rgbSwatches">
+            <button type="button" class="swatch" data-color="#ff7a00" style="background:#ff7a00"></button>
+            <button type="button" class="swatch" data-color="#fff1d6" style="background:#fff1d6"></button>
+            <button type="button" class="swatch" data-color="#00e5ff" style="background:#00e5ff"></button>
+            <button type="button" class="swatch" data-color="#ff2e93" style="background:#ff2e93"></button>
+            <button type="button" class="swatch" data-color="#7c4dff" style="background:#7c4dff"></button>
+            <button type="button" class="swatch" data-color="#00e676" style="background:#00e676"></button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="label-row">
+            <span>Brightness</span>
+            <strong id="rgbBrightVal">80%</strong>
+          </div>
+          <input type="range" id="rgbBrightSlider" min="0" max="100" value="80" />
+        </div>
+
+        <div class="control-block">
+          <div class="label-row">
+            <span>Animation Speed</span>
+            <strong id="rgbSpeedVal">65%</strong>
+          </div>
+          <input type="range" id="rgbSpeedSlider" min="5" max="100" value="65" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SmartHomeAPI = {
+      MOCK_MODE: true,
+      baseUrl: "http://192.168.4.1",
+      async setChannel(id, state) {
+        if (this.MOCK_MODE) return { ok: true, id, state };
+        return fetch(`${this.baseUrl}/api/channel`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id, state })
+        });
+      },
+      async setAllOff() {
+        if (this.MOCK_MODE) return { ok: true };
+        return fetch(`${this.baseUrl}/api/all-off`, { method: "POST" });
+      },
+      async setFan(power, speedPercent, step) {
+        if (this.MOCK_MODE) return { ok: true, power, speedPercent, step };
+        return fetch(`${this.baseUrl}/api/fan`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ power, speedPercent, step })
+        });
+      },
+      async setRgb(payload) {
+        if (this.MOCK_MODE) return { ok: true, ...payload };
+        return fetch(`${this.baseUrl}/api/rgb`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      }
+    };
+
+    const CHANNELS = [
+      { id: 1, name: "Living Light", kind: "Light", state: false },
+      { id: 2, name: "Ceiling Fan", kind: "Fan", state: false },
+      { id: 3, name: "Spot Lights", kind: "Light", state: false },
+      { id: 4, name: "Wall Sconce", kind: "Light", state: false },
+      { id: 5, name: "Bedroom Light", kind: "Light", state: false },
+      { id: 6, name: "Bedroom Fan", kind: "Fan", state: false },
+      { id: 7, name: "Bedside Lamp", kind: "Light", state: false },
+      { id: 8, name: "Wardrobe Light", kind: "Light", state: false },
+      { id: 9, name: "Kitchen Light", kind: "Light", state: false },
+      { id: 10, name: "Exhaust Fan", kind: "Fan", state: false },
+      { id: 11, name: "Dining Light", kind: "Light", state: false },
+      { id: 12, name: "Balcony Light", kind: "Light", state: false },
+      { id: 13, name: "Cove Accent", kind: "Light", state: false },
+      { id: 14, name: "Aux Socket", kind: "Load", state: false }
+    ];
+
+    const state = {
+      fan: { power: false, speed: 0, step: 0 },
+      rgb: { power: true, mode: "rainbow", color: "#ff7a00", brightness: 80, speed: 65 }
+    };
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    const switchGrid = document.getElementById("switchGrid");
+    const activeCountBadge = document.getElementById("activeCountBadge");
+
+    function updateActiveBadge() {
+      const count = CHANNELS.filter((c) => c.state).length;
+      activeCountBadge.textContent = `${count} / 14 ON`;
+    }
+
+    function renderSwitches() {
+      switchGrid.innerHTML = "";
+      CHANNELS.forEach((ch) => {
+        const card = document.createElement("div");
+        card.className = `ch-card ${ch.state ? "is-on" : ""}`;
+        card.innerHTML = `
+          <div class="ch-top">
+            <div>
+              <div class="ch-num">CH-${String(ch.id).padStart(2, "0")} • ${ch.kind}</div>
+              <div class="ch-name">${ch.name}</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" ${ch.state ? "checked" : ""} data-ch-id="${ch.id}" />
+              <span class="slider-round"></span>
+            </label>
+          </div>
+          <div class="ch-bottom">
+            <span class="ch-state">${ch.state ? "ON" : "OFF"}</span>
+          </div>
+        `;
+        const input = card.querySelector("input");
+        input.addEventListener("change", async (e) => {
+          ch.state = e.target.checked;
+          card.classList.toggle("is-on", ch.state);
+          card.querySelector(".ch-state").textContent = ch.state ? "ON" : "OFF";
+          updateActiveBadge();
+          await SmartHomeAPI.setChannel(ch.id, ch.state);
+        });
+        switchGrid.appendChild(card);
+      });
+      updateActiveBadge();
+    }
+
+    document.getElementById("allOffBtn").addEventListener("click", async () => {
+      CHANNELS.forEach((c) => (c.state = false));
+      state.fan.power = false;
+      state.fan.speed = 0;
+      state.fan.step = 0;
+      syncFanUI();
+      renderSwitches();
+      await SmartHomeAPI.setAllOff();
+    });
+
+    const fanPowerToggle = document.getElementById("fanPowerToggle");
+    const fanSpeedSlider = document.getElementById("fanSpeedSlider");
+    const fanStepButtons = document.querySelectorAll(".step-btn");
+    const fanRotor = document.getElementById("fanRotor");
+
+    function syncFanUI() {
+      const { power, speed, step } = state.fan;
+      fanPowerToggle.checked = power;
+      fanSpeedSlider.value = speed;
+      document.getElementById("fanSliderVal").textContent = `${speed}%`;
+      document.getElementById("fanStepLabel").textContent = power && speed > 0 ? `Step ${step}` : "OFF";
+      document.getElementById("fanPercentLabel").textContent = `${power ? speed : 0}% Speed`;
+
+      fanStepButtons.forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.step) === step);
+      });
+
+      if (power && speed > 0) {
+        fanRotor.classList.add("spinning");
+        const duration = Math.max(0.18, 1.6 - (speed / 100) * 1.35);
+        fanRotor.style.setProperty("--fan-dur", `${duration}s`);
+      } else {
+        fanRotor.classList.remove("spinning");
+      }
+    }
+
+    fanPowerToggle.addEventListener("change", async (e) => {
+      state.fan.power = e.target.checked;
+      if (state.fan.power && state.fan.speed === 0) {
+        state.fan.step = 3;
+        state.fan.speed = 60;
+      }
+      syncFanUI();
+      await SmartHomeAPI.setFan(state.fan.power, state.fan.speed, state.fan.step);
+    });
+
+    fanStepButtons.forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const step = Number(btn.dataset.step);
+        state.fan.step = step;
+        state.fan.speed = step * 20;
+        state.fan.power = step > 0;
+        syncFanUI();
+        await SmartHomeAPI.setFan(state.fan.power, state.fan.speed, state.fan.step);
+      });
+    });
+
+    fanSpeedSlider.addEventListener("input", async (e) => {
+      const speed = Number(e.target.value);
+      state.fan.speed = speed;
+      state.fan.step = speed === 0 ? 0 : Math.min(5, Math.ceil(speed / 20));
+      state.fan.power = speed > 0;
+      syncFanUI();
+      await SmartHomeAPI.setFan(state.fan.power, state.fan.speed, state.fan.step);
+    });
+
+    const LED_COUNT = 16;
+    const ledStrip = document.getElementById("ledStrip");
+    const pixels = [];
+    for (let i = 0; i < LED_COUNT; i++) {
+      const el = document.createElement("div");
+      el.className = "led-pixel";
+      ledStrip.appendChild(el);
+      pixels.push(el);
+    }
+
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function hsvToRgb(h, s, v) {
+      let f = (n, k = (n + h / 60) % 6) => v - v * s * Math.max(Math.min(k, 4 - k, 1), 0);
+      return { r: Math.round(f(5) * 255), g: Math.round(f(3) * 255), b: Math.round(f(1) * 255) };
+    }
+
+    function scaleRgb(rgb, factor) {
+      const f = Math.max(0, Math.min(1, factor));
+      return { r: Math.round(rgb.r * f), g: Math.round(rgb.g * f), b: Math.round(rgb.b * f) };
+    }
+
+    let phase = 0;
+    function animateRgb() {
+      const { power, mode, color, brightness, speed } = state.rgb;
+      const brightFactor = power ? brightness / 100 : 0;
+      const base = hexToRgb(color);
+      phase += (speed / 100) * 0.08;
+
+      for (let i = 0; i < LED_COUNT; i++) {
+        let c = { r: 0, g: 0, b: 0 };
+        if (!power || brightFactor === 0) {
+          c = { r: 0, g: 0, b: 0 };
+        } else if (mode === "solid") {
+          c = scaleRgb(base, brightFactor);
+        } else if (mode === "breathing") {
+          const pulse = (Math.sin(phase) + 1) / 2;
+          c = scaleRgb(base, brightFactor * (0.15 + 0.85 * pulse));
+        } else if (mode === "chase") {
+          const pos = Math.floor((phase * 4) % LED_COUNT);
+          const dist = (i - pos + LED_COUNT) % LED_COUNT;
+          const tail = dist < 4 ? (4 - dist) / 4 : 0.08;
+          c = scaleRgb(base, brightFactor * tail);
+        } else if (mode === "rainbow") {
+          const hue = ((i * (360 / LED_COUNT)) + phase * 90) % 360;
+          c = scaleRgb(hsvToRgb(hue, 1, 1), brightFactor);
+        } else if (mode === "wave") {
+          const waveVal = (Math.sin(i * 0.55 - phase * 2.2) + 1) / 2;
+          c = scaleRgb(base, brightFactor * (0.1 + 0.9 * waveVal));
+        } else if (mode === "candle") {
+          const flicker = 0.65 + 0.35 * Math.sin(phase * 5 + i * 1.7) * Math.cos(phase * 3.1);
+          c = scaleRgb({ r: 255, g: 145, b: 35 }, brightFactor * Math.max(0.2, flicker));
+        } else if (mode === "strobe") {
+          const on = Math.sin(phase * 6) > 0.35;
+          c = on ? scaleRgb(base, brightFactor) : { r: 0, g: 0, b: 0 };
+        }
+
+        const cssColor = `rgb(${c.r}, ${c.g}, ${c.b})`;
+        pixels[i].style.background = cssColor;
+        pixels[i].style.boxShadow =
+          c.r + c.g + c.b > 20 ? `0 0 8px rgba(${c.r}, ${c.g}, ${c.b}, 0.65)` : "none";
+      }
+
+      requestAnimationFrame(animateRgb);
+    }
+
+    const rgbPowerToggle = document.getElementById("rgbPowerToggle");
+    const rgbColorPicker = document.getElementById("rgbColorPicker");
+    const rgbBrightSlider = document.getElementById("rgbBrightSlider");
+    const rgbSpeedSlider = document.getElementById("rgbSpeedSlider");
+
+    function updateRgbLabels() {
+      document.getElementById("rgbActiveMode").textContent = `Mode: ${state.rgb.mode.toUpperCase()}`;
+      document.getElementById("rgbActiveHex").textContent = state.rgb.color.toUpperCase();
+      document.getElementById("rgbBrightVal").textContent = `${state.rgb.brightness}%`;
+      document.getElementById("rgbSpeedVal").textContent = `${state.rgb.speed}%`;
+      rgbColorPicker.value = state.rgb.color;
+    }
+
+    rgbPowerToggle.addEventListener("change", async (e) => {
+      state.rgb.power = e.target.checked;
+      await SmartHomeAPI.setRgb(state.rgb);
+    });
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.rgb.mode = btn.dataset.mode;
+        updateRgbLabels();
+        await SmartHomeAPI.setRgb(state.rgb);
+      });
+    });
+
+    rgbColorPicker.addEventListener("input", async (e) => {
+      state.rgb.color = e.target.value;
+      updateRgbLabels();
+      await SmartHomeAPI.setRgb(state.rgb);
+    });
+
+    document.querySelectorAll(".swatch").forEach((sw) => {
+      sw.addEventListener("click", async () => {
+        state.rgb.color = sw.dataset.color;
+        updateRgbLabels();
+        await SmartHomeAPI.setRgb(state.rgb);
+      });
+    });
+
+    rgbBrightSlider.addEventListener("input", async (e) => {
+      state.rgb.brightness = Number(e.target.value);
+      updateRgbLabels();
+      await SmartHomeAPI.setRgb(state.rgb);
+    });
+
+    rgbSpeedSlider.addEventListener("input", async (e) => {
+      state.rgb.speed = Number(e.target.value);
+      updateRgbLabels();
+      await SmartHomeAPI.setRgb(state.rgb);
+    });
+
+    renderSwitches();
+    syncFanUI();
+    updateRgbLabels();
+    animateRgb();
+  </script>
+</body>
+</html>
