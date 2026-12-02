@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Active Now & Room Control</title>
+  <title>Quantix Smart Home — Full Control Suite</title>
   <style>
     :root {
       --bg: #080d14;
@@ -146,9 +146,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      background: rgba(8, 13, 20, 0.86);
+      gap: 8px;
+      padding: 11px 14px;
+      background: rgba(8, 13, 20, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -158,6 +158,13 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+    }
+
+    .top-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .menu-btn {
@@ -187,7 +194,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--muted);
       margin-top: 2px;
       white-space: nowrap;
@@ -206,15 +213,27 @@
     .dot.local { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
     .dot.live { background: var(--success); box-shadow: 0 0 8px var(--success); }
 
+    .btn-success-soft {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.36);
+      padding: 0 11px;
+      height: 38px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      flex-shrink: 0;
+    }
+
     .btn-danger {
       background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.36);
-      padding: 0 13px;
-      height: 40px;
+      padding: 0 12px;
+      height: 38px;
       border-radius: 11px;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       flex-shrink: 0;
     }
 
@@ -248,14 +267,14 @@
     }
 
     .icon-action-btn {
-      height: 36px;
+      height: 34px;
       padding: 0 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
@@ -273,6 +292,12 @@
       background: rgba(239, 68, 68, 0.12);
       border-color: rgba(239, 68, 68, 0.32);
       color: #fca5a5;
+    }
+
+    .icon-action-btn.active-filter {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--accent);
+      color: #e0f2fe;
     }
 
     /* Collapsible Drawer Menu */
@@ -463,7 +488,7 @@
     /* Main Content */
     .container {
       padding: 14px;
-      padding-bottom: 46px;
+      padding-bottom: 50px;
       max-width: 680px;
       margin: 0 auto;
     }
@@ -480,7 +505,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -509,13 +534,19 @@
       white-space: nowrap;
     }
 
-    /* Clean Compact Active Now Card (No Top SVG Box, Side-by-Side Grid Chips) */
+    .badge.watts {
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* Compact Active Now Grid Card */
     .active-hero-card {
       background: linear-gradient(150deg, rgba(19, 31, 49, 0.97), rgba(10, 16, 27, 0.99));
       border: 1px solid rgba(56, 189, 248, 0.24);
       border-radius: 18px;
       padding: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
     }
 
@@ -525,6 +556,7 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .active-hero-title {
@@ -551,6 +583,12 @@
       0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
       70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
       100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .hero-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .active-room-pill {
@@ -610,7 +648,7 @@
     }
 
     .live-chip-tag {
-      opacity: 0.85;
+      opacity: 0.88;
       font-size: 0.64rem;
       font-weight: 800;
       color: var(--chip-color, #7dd3fc);
@@ -637,33 +675,67 @@
       display: block;
     }
 
-    .live-on-chip.anim-spin .live-chip-icon {
-      animation: miniSpin 0.75s linear infinite;
-    }
-
-    .live-on-chip.anim-glow .live-chip-icon {
-      animation: bulbPop 1s ease-in-out infinite alternate;
-    }
-
-    .live-on-chip.anim-ring .live-chip-icon {
-      animation: bellIconSwing 0.35s ease-in-out infinite alternate;
-    }
-
-    .live-on-chip.anim-rgb {
-      animation: rgbBorderCycle 2.8s linear infinite, chipAppear 0.2s ease-out;
-    }
-
-    .live-on-chip.anim-rgb .live-chip-icon {
-      animation: rgbIconRainbow 1.8s linear infinite;
-    }
-
-    .live-on-chip.anim-pulse {
-      animation: chipPulseGlow 1.3s ease-in-out infinite, chipAppear 0.2s ease-out;
-    }
+    .live-on-chip.anim-spin .live-chip-icon { animation: miniSpin 0.75s linear infinite; }
+    .live-on-chip.anim-glow .live-chip-icon { animation: bulbPop 1s ease-in-out infinite alternate; }
+    .live-on-chip.anim-ring .live-chip-icon { animation: bellIconSwing 0.35s ease-in-out infinite alternate; }
+    .live-on-chip.anim-rgb { animation: rgbBorderCycle 2.8s linear infinite, chipAppear 0.2s ease-out; }
+    .live-on-chip.anim-rgb .live-chip-icon { animation: rgbIconRainbow 1.8s linear infinite; }
+    .live-on-chip.anim-pulse { animation: chipPulseGlow 1.3s ease-in-out infinite, chipAppear 0.2s ease-out; }
 
     @keyframes chipPulseGlow {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.02); }
+    }
+
+    /* Quick Scenes Bar */
+    .scenes-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .scene-pill {
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(22, 34, 52, 0.95), rgba(14, 22, 35, 0.98));
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .scene-pill:active {
+      border-color: var(--accent);
+      transform: scale(0.98);
+    }
+
+    /* Search & Filter Toolbar */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 11px;
+      font-size: 0.82rem;
+      min-width: 0;
     }
 
     /* Switches 2-Column Grid + Type Animations */
@@ -681,8 +753,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      min-height: 118px;
+      gap: 9px;
+      min-height: 126px;
       min-width: 0;
       position: relative;
       overflow: hidden;
@@ -810,20 +882,29 @@
     .ch-switch-col {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       flex-shrink: 0;
     }
 
     .ch-meta-top {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
     .ch-num {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
       font-weight: 700;
+    }
+
+    .ch-watts {
+      font-size: 0.65rem;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1px 5px;
+      border-radius: 6px;
     }
 
     .type-icon-box {
@@ -855,9 +936,7 @@
     .ch-card.type-washer.is-on .type-icon-box,
     .ch-card.type-mixer_grinder.is-on .type-icon-box,
     .ch-card.type-air_cooler.is-on .type-icon-box,
-    .ch-card.type-water_pump.is-on .type-icon-box {
-      animation: miniSpin 0.7s linear infinite;
-    }
+    .ch-card.type-water_pump.is-on .type-icon-box { animation: miniSpin 0.7s linear infinite; }
 
     .ch-card.type-light.is-on .type-icon-box,
     .ch-card.type-garden_light.is-on .type-icon-box,
@@ -871,17 +950,10 @@
     .ch-card.type-room_heater.is-on .type-icon-box,
     .ch-card.type-air_fryer.is-on .type-icon-box,
     .ch-card.type-griller.is-on .type-icon-box,
-    .ch-card.type-geyser.is-on .type-icon-box {
-      animation: bulbPop 1.1s ease-in-out infinite alternate;
-    }
+    .ch-card.type-geyser.is-on .type-icon-box { animation: bulbPop 1.1s ease-in-out infinite alternate; }
 
-    .ch-card.type-bell.is-on .type-icon-box {
-      animation: bellIconSwing 0.35s ease-in-out infinite alternate;
-    }
-
-    .ch-card.type-rgb.is-on .type-icon-box {
-      animation: rgbIconRainbow 2s linear infinite;
-    }
+    .ch-card.type-bell.is-on .type-icon-box { animation: bellIconSwing 0.35s ease-in-out infinite alternate; }
+    .ch-card.type-rgb.is-on .type-icon-box { animation: rgbIconRainbow 2s linear infinite; }
 
     .ch-card.type-socket.is-on .type-icon-box,
     .ch-card.type-charger.is-on .type-icon-box,
@@ -893,9 +965,7 @@
     .ch-card.type-computer.is-on .type-icon-box,
     .ch-card.type-tv.is-on .type-icon-box,
     .ch-card.type-ac.is-on .type-icon-box,
-    .ch-card.type-curtain.is-on .type-icon-box {
-      animation: socketPulse 1.05s ease-in-out infinite;
-    }
+    .ch-card.type-curtain.is-on .type-icon-box { animation: socketPulse 1.05s ease-in-out infinite; }
 
     @keyframes rgbIconRainbow {
       0% { color: #ff7a00; }
@@ -924,11 +994,28 @@
       50% { opacity: 1; }
     }
 
+    .tiny-icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 2px 5px;
+      font-size: 0.66rem;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+
+    .tiny-icon-btn.locked {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
     .del-pt-btn {
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       padding: 2px;
       line-height: 1;
     }
@@ -942,23 +1029,13 @@
     }
 
     .ch-name {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       line-height: 1.25;
       overflow-wrap: normal;
       word-break: normal;
       min-width: 0;
       flex: 1;
-    }
-
-    .edit-name-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 6px;
-      padding: 2px 5px;
-      font-size: 0.68rem;
-      flex-shrink: 0;
     }
 
     .ch-controls-row {
@@ -979,6 +1056,23 @@
       font-size: 0.72rem;
       font-weight: 600;
       padding: 0 7px;
+    }
+
+    .timer-select {
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #cbd5e1;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0 4px;
+    }
+
+    .timer-select.running {
+      border-color: var(--warn);
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
     }
 
     .ch-status-line {
@@ -1239,7 +1333,7 @@
       padding: 0;
     }
 
-    /* Form Fields */
+    /* Form Fields & Payload Box */
     .field {
       display: flex;
       flex-direction: column;
@@ -1261,6 +1355,20 @@
       color: var(--text);
       padding: 0 12px;
       font-size: 0.9rem;
+    }
+
+    .payload-box {
+      background: #070c13;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      color: #93c5fd;
+      max-height: 170px;
+      overflow: auto;
+      white-space: pre;
+      margin-top: 8px;
     }
 
     .btn-primary {
@@ -1358,7 +1466,10 @@
         </div>
       </div>
     </div>
-    <button class="btn-danger" id="allOffBtn" type="button">All Off</button>
+    <div class="top-btn-group">
+      <button class="btn-success-soft" id="roomAllOnBtn" type="button">All On</button>
+      <button class="btn-danger" id="allOffBtn" type="button">All Off</button>
+    </div>
   </header>
 
   <!-- Room Switcher + Admin Room Add/Rename/Delete -->
@@ -1414,7 +1525,7 @@
       </button>
       <div class="collapse-body">
         <button class="nav-item" data-view="wifi" type="button">
-          <span>Wi-Fi & Account</span>
+          <span>Wi-Fi, Sync & JSON</span>
           <span>⚙</span>
         </button>
       </div>
@@ -1424,7 +1535,7 @@
   </aside>
 
   <main class="container">
-    <!-- VIEW 1: COMPACT ACTIVE NOW GRID + DYNAMIC POINTS -->
+    <!-- VIEW 1: ACTIVE NOW + SCENES + SEARCH/FILTER + DYNAMIC POINTS -->
     <section id="view-switches" class="view active">
       <div class="active-hero-card">
         <div class="active-hero-top">
@@ -1433,11 +1544,40 @@
             <span>Active Now</span>
             <span class="badge" id="activeChipsCount">0 Active</span>
           </div>
-          <span class="active-room-pill" id="activeRoomPill">Living Room</span>
+          <div class="hero-meta-right">
+            <span class="badge watts" id="roomLoadBadge">~0W</span>
+            <span class="active-room-pill" id="activeRoomPill">Living Room</span>
+          </div>
         </div>
         <div class="active-chips-row" id="activeChipsRow">
           <span class="idle-chip">All points are currently OFF</span>
         </div>
+      </div>
+
+      <!-- Quick Scenes -->
+      <div class="scenes-strip" id="scenesStrip">
+        <button type="button" class="scene-pill" data-scene="arrival">
+          <span>🏠</span>
+          <span>Home In</span>
+        </button>
+        <button type="button" class="scene-pill" data-scene="movie">
+          <span>🎬</span>
+          <span>Movie</span>
+        </button>
+        <button type="button" class="scene-pill" data-scene="rgb_party">
+          <span>🌈</span>
+          <span>RGB Glow</span>
+        </button>
+        <button type="button" class="scene-pill" data-scene="leave">
+          <span>🚪</span>
+          <span>Leave</span>
+        </button>
+      </div>
+
+      <!-- Search & ON Filter -->
+      <div class="filter-toolbar">
+        <input type="search" class="search-input" id="pointSearchInput" placeholder="Search point name or type..." />
+        <button type="button" class="icon-action-btn" id="onOnlyFilterBtn">ON Only</button>
       </div>
 
       <div class="section-head">
@@ -1570,13 +1710,13 @@
       </div>
     </section>
 
-    <!-- VIEW 4: WI-FI, DATABASE SYNC HOOK & ACCOUNTS (admin & user) -->
+    <!-- VIEW 4: WI-FI, DATABASE SYNC HOOK, JSON PREVIEW & ACCOUNTS -->
     <section id="view-wifi" class="view">
       <div class="card">
         <div class="card-header">
           <div>
             <h2>Wi-Fi & Storage Sync</h2>
-            <p class="muted">Change Wi-Fi ID & Password • Saved locally now</p>
+            <p class="muted" id="lastSyncMeta">Change Wi-Fi ID & Password • Saved locally now</p>
           </div>
         </div>
 
@@ -1605,6 +1745,8 @@
 
         <button class="btn-primary" id="saveWifiBtn" type="button">Save Wi-Fi</button>
         <button class="btn-secondary" id="syncNowBtn" type="button">Test / Push Local Snapshot</button>
+        <button class="btn-secondary" id="copyPayloadBtn" type="button">Copy Active Room JSON</button>
+        <div class="payload-box" id="roomPayloadBox"></div>
       </div>
 
       <div class="card" id="accountCard">
@@ -1641,7 +1783,7 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_admin_room_full_v23";
+    const STORAGE_KEY = "quantix_full_suite_v24";
     const MAX_POINTS_PER_GROUP = 14;
     const MAX_ROOMS = 12;
 
@@ -1679,37 +1821,37 @@
     };
 
     const TYPE_META = {
-      light: { label: "Light", icon: ICONS.bulb, activeText: "LIT", animClass: "anim-glow", color: "#facc15", glow: "rgba(250, 204, 21, 0.45)" },
-      garden_light: { label: "Garden Light", icon: ICONS.garden, activeText: "LIT", animClass: "anim-glow", color: "#4ade80", glow: "rgba(74, 222, 128, 0.45)" },
-      roof_light: { label: "Roof Light", icon: ICONS.roof, activeText: "LIT", animClass: "anim-glow", color: "#fbbf24", glow: "rgba(251, 191, 36, 0.45)" },
-      fan: { label: "Fan", icon: ICONS.fan, activeText: "SPIN", animClass: "anim-spin", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)" },
-      air_cooler: { label: "Air Cooler", icon: ICONS.cooler, activeText: "COOL", animClass: "anim-spin", color: "#22d3ee", glow: "rgba(34, 211, 238, 0.45)" },
-      water_pump: { label: "Water Pump", icon: ICONS.pump, activeText: "PUMP ON", animClass: "anim-spin", color: "#0ea5e9", glow: "rgba(14, 165, 233, 0.5)" },
-      water_filter: { label: "Water Filter", icon: ICONS.filter, activeText: "RUN", animClass: "anim-pulse", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)" },
-      rgb: { label: "RGB", icon: ICONS.rgb, activeText: "GLOW", animClass: "anim-rgb", color: "#f472b6", glow: "rgba(244, 114, 182, 0.5)" },
-      socket: { label: "Socket", icon: ICONS.socket, activeText: "ON", animClass: "anim-pulse", color: "#34d399", glow: "rgba(52, 211, 153, 0.42)" },
-      charger: { label: "Charger", icon: ICONS.charger, activeText: "CHG", animClass: "anim-pulse", color: "#a3e635", glow: "rgba(163, 230, 53, 0.45)" },
-      settop_box: { label: "Settop Box", icon: ICONS.settop, activeText: "LIVE", animClass: "anim-pulse", color: "#60a5fa", glow: "rgba(96, 165, 250, 0.45)" },
-      washer: { label: "Washing Machine", icon: ICONS.washer, activeText: "WASH", animClass: "anim-spin", color: "#2dd4bf", glow: "rgba(45, 212, 191, 0.45)" },
-      mixer_grinder: { label: "Mixer Grinder", icon: ICONS.mixer, activeText: "GRIND", animClass: "anim-spin", color: "#fb7185", glow: "rgba(251, 113, 133, 0.45)" },
-      dishwasher: { label: "Dishwasher", icon: ICONS.dishwasher, activeText: "WASH", animClass: "anim-pulse", color: "#14b8a6", glow: "rgba(20, 184, 166, 0.45)" },
-      induction: { label: "Induction Oven", icon: ICONS.induction, activeText: "HEAT", animClass: "anim-glow", color: "#f97316", glow: "rgba(249, 115, 22, 0.5)" },
-      microoven: { label: "Microoven", icon: ICONS.oven, activeText: "HEAT", animClass: "anim-glow", color: "#fb923c", glow: "rgba(251, 146, 60, 0.5)" },
-      otg: { label: "OTG", icon: ICONS.oven, activeText: "BAKE", animClass: "anim-glow", color: "#f59e0b", glow: "rgba(245, 158, 11, 0.5)" },
-      toaster: { label: "Toaster", icon: ICONS.toaster, activeText: "TOAST", animClass: "anim-glow", color: "#eab308", glow: "rgba(234, 179, 8, 0.45)" },
-      egg_boiler: { label: "Egg Boiler", icon: ICONS.boiler, activeText: "BOIL", animClass: "anim-glow", color: "#fde047", glow: "rgba(253, 224, 71, 0.45)" },
-      electric_cooker: { label: "Electric Cooker", icon: ICONS.cooker, activeText: "COOK", animClass: "anim-glow", color: "#f97316", glow: "rgba(249, 115, 22, 0.45)" },
-      room_heater: { label: "Room Heater", icon: ICONS.heater, activeText: "HEAT", animClass: "anim-glow", color: "#ef4444", glow: "rgba(239, 68, 68, 0.5)" },
-      air_fryer: { label: "Air Fryer", icon: ICONS.airfryer, activeText: "FRY", animClass: "anim-glow", color: "#fb923c", glow: "rgba(251, 146, 60, 0.45)" },
-      griller: { label: "Griller", icon: ICONS.griller, activeText: "GRILL", animClass: "anim-glow", color: "#f43f5e", glow: "rgba(244, 63, 94, 0.5)" },
-      bell: { label: "Calling Bell", icon: ICONS.bell, activeText: "RING", animClass: "anim-ring", color: "#fbbf24", glow: "rgba(251, 191, 36, 0.5)" },
-      sound_box: { label: "Sound Box", icon: ICONS.speaker, activeText: "AUDIO", animClass: "anim-pulse", color: "#c084fc", glow: "rgba(192, 132, 252, 0.45)" },
-      laptop: { label: "Laptop", icon: ICONS.laptop, activeText: "ON", animClass: "anim-pulse", color: "#818cf8", glow: "rgba(129, 140, 248, 0.45)" },
-      computer: { label: "Computer", icon: ICONS.computer, activeText: "ON", animClass: "anim-pulse", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)" },
-      tv: { label: "TV", icon: ICONS.tv, activeText: "ON", animClass: "anim-pulse", color: "#a78bfa", glow: "rgba(167, 139, 250, 0.45)" },
-      ac: { label: "AC", icon: ICONS.ac, activeText: "COOL", animClass: "anim-pulse", color: "#7dd3fc", glow: "rgba(125, 211, 252, 0.45)" },
-      geyser: { label: "Geyser", icon: ICONS.geyser, activeText: "HEAT", animClass: "anim-glow", color: "#fb7185", glow: "rgba(251, 113, 133, 0.45)" },
-      curtain: { label: "Curtain", icon: ICONS.curtain, activeText: "MOVE", animClass: "anim-pulse", color: "#e879f9", glow: "rgba(232, 121, 249, 0.45)" }
+      light: { label: "Light", icon: ICONS.bulb, activeText: "LIT", animClass: "anim-glow", color: "#facc15", glow: "rgba(250, 204, 21, 0.45)", watts: 18 },
+      garden_light: { label: "Garden Light", icon: ICONS.garden, activeText: "LIT", animClass: "anim-glow", color: "#4ade80", glow: "rgba(74, 222, 128, 0.45)", watts: 15 },
+      roof_light: { label: "Roof Light", icon: ICONS.roof, activeText: "LIT", animClass: "anim-glow", color: "#fbbf24", glow: "rgba(251, 191, 36, 0.45)", watts: 24 },
+      fan: { label: "Fan", icon: ICONS.fan, activeText: "SPIN", animClass: "anim-spin", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)", watts: 75 },
+      air_cooler: { label: "Air Cooler", icon: ICONS.cooler, activeText: "COOL", animClass: "anim-spin", color: "#22d3ee", glow: "rgba(34, 211, 238, 0.45)", watts: 160 },
+      water_pump: { label: "Water Pump", icon: ICONS.pump, activeText: "PUMP ON", animClass: "anim-spin", color: "#0ea5e9", glow: "rgba(14, 165, 233, 0.5)", watts: 750 },
+      water_filter: { label: "Water Filter", icon: ICONS.filter, activeText: "RUN", animClass: "anim-pulse", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)", watts: 45 },
+      rgb: { label: "RGB", icon: ICONS.rgb, activeText: "GLOW", animClass: "anim-rgb", color: "#f472b6", glow: "rgba(244, 114, 182, 0.5)", watts: 25 },
+      socket: { label: "Socket", icon: ICONS.socket, activeText: "ON", animClass: "anim-pulse", color: "#34d399", glow: "rgba(52, 211, 153, 0.42)", watts: 120 },
+      charger: { label: "Charger", icon: ICONS.charger, activeText: "CHG", animClass: "anim-pulse", color: "#a3e635", glow: "rgba(163, 230, 53, 0.45)", watts: 35 },
+      settop_box: { label: "Settop Box", icon: ICONS.settop, activeText: "LIVE", animClass: "anim-pulse", color: "#60a5fa", glow: "rgba(96, 165, 250, 0.45)", watts: 20 },
+      washer: { label: "Washing Machine", icon: ICONS.washer, activeText: "WASH", animClass: "anim-spin", color: "#2dd4bf", glow: "rgba(45, 212, 191, 0.45)", watts: 500 },
+      mixer_grinder: { label: "Mixer Grinder", icon: ICONS.mixer, activeText: "GRIND", animClass: "anim-spin", color: "#fb7185", glow: "rgba(251, 113, 133, 0.45)", watts: 600 },
+      dishwasher: { label: "Dishwasher", icon: ICONS.dishwasher, activeText: "WASH", animClass: "anim-pulse", color: "#14b8a6", glow: "rgba(20, 184, 166, 0.45)", watts: 900 },
+      induction: { label: "Induction Oven", icon: ICONS.induction, activeText: "HEAT", animClass: "anim-glow", color: "#f97316", glow: "rgba(249, 115, 22, 0.5)", watts: 1500 },
+      microoven: { label: "Microoven", icon: ICONS.oven, activeText: "HEAT", animClass: "anim-glow", color: "#fb923c", glow: "rgba(251, 146, 60, 0.5)", watts: 1200 },
+      otg: { label: "OTG", icon: ICONS.oven, activeText: "BAKE", animClass: "anim-glow", color: "#f59e0b", glow: "rgba(245, 158, 11, 0.5)", watts: 1100 },
+      toaster: { label: "Toaster", icon: ICONS.toaster, activeText: "TOAST", animClass: "anim-glow", color: "#eab308", glow: "rgba(234, 179, 8, 0.45)", watts: 800 },
+      egg_boiler: { label: "Egg Boiler", icon: ICONS.boiler, activeText: "BOIL", animClass: "anim-glow", color: "#fde047", glow: "rgba(253, 224, 71, 0.45)", watts: 350 },
+      electric_cooker: { label: "Electric Cooker", icon: ICONS.cooker, activeText: "COOK", animClass: "anim-glow", color: "#f97316", glow: "rgba(249, 115, 22, 0.45)", watts: 700 },
+      room_heater: { label: "Room Heater", icon: ICONS.heater, activeText: "HEAT", animClass: "anim-glow", color: "#ef4444", glow: "rgba(239, 68, 68, 0.5)", watts: 1500 },
+      air_fryer: { label: "Air Fryer", icon: ICONS.airfryer, activeText: "FRY", animClass: "anim-glow", color: "#fb923c", glow: "rgba(251, 146, 60, 0.45)", watts: 1300 },
+      griller: { label: "Griller", icon: ICONS.griller, activeText: "GRILL", animClass: "anim-glow", color: "#f43f5e", glow: "rgba(244, 63, 94, 0.5)", watts: 1000 },
+      bell: { label: "Calling Bell", icon: ICONS.bell, activeText: "RING", animClass: "anim-ring", color: "#fbbf24", glow: "rgba(251, 191, 36, 0.5)", watts: 5 },
+      sound_box: { label: "Sound Box", icon: ICONS.speaker, activeText: "AUDIO", animClass: "anim-pulse", color: "#c084fc", glow: "rgba(192, 132, 252, 0.45)", watts: 60 },
+      laptop: { label: "Laptop", icon: ICONS.laptop, activeText: "ON", animClass: "anim-pulse", color: "#818cf8", glow: "rgba(129, 140, 248, 0.45)", watts: 65 },
+      computer: { label: "Computer", icon: ICONS.computer, activeText: "ON", animClass: "anim-pulse", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)", watts: 220 },
+      tv: { label: "TV", icon: ICONS.tv, activeText: "ON", animClass: "anim-pulse", color: "#a78bfa", glow: "rgba(167, 139, 250, 0.45)", watts: 110 },
+      ac: { label: "AC", icon: ICONS.ac, activeText: "COOL", animClass: "anim-pulse", color: "#7dd3fc", glow: "rgba(125, 211, 252, 0.45)", watts: 1450 },
+      geyser: { label: "Geyser", icon: ICONS.geyser, activeText: "HEAT", animClass: "anim-glow", color: "#fb7185", glow: "rgba(251, 113, 133, 0.45)", watts: 2000 },
+      curtain: { label: "Curtain", icon: ICONS.curtain, activeText: "MOVE", animClass: "anim-pulse", color: "#e879f9", glow: "rgba(232, 121, 249, 0.45)", watts: 25 }
     };
 
     const POINT_TYPES = Object.keys(TYPE_META);
@@ -1729,7 +1871,10 @@
         id: idx + 1,
         name: `${prefix} ${item.label}`,
         type: item.type,
-        state: false
+        state: false,
+        locked: false,
+        autoOffMin: 0,
+        offAt: 0
       }));
     }
 
@@ -1740,7 +1885,10 @@
         id: idx + 1,
         name: typeof ch.name === "string" && ch.name.trim() ? ch.name.trim() : `${prefix} Pt ${idx + 1}`,
         type: POINT_TYPES.includes(ch.type) ? ch.type : "light",
-        state: Boolean(ch.state)
+        state: Boolean(ch.state),
+        locked: Boolean(ch.locked),
+        autoOffMin: Number(ch.autoOffMin) || 0,
+        offAt: Number(ch.offAt) || 0
       }));
     }
 
@@ -1781,7 +1929,8 @@
         ssid: "My_Home_WiFi",
         password: "",
         storageMode: "local",
-        dbEndpoint: ""
+        dbEndpoint: "",
+        lastSyncLabel: "Local Only"
       },
       activeRoomId: "room-1",
       rooms: [
@@ -1877,11 +2026,16 @@
           store.activeRoomId = store.rooms[0].id;
         }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        renderPayloadBox();
       },
 
       async persist(eventName, data = {}) {
+        const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         this.saveLocal();
         if (store.wifi.storageMode !== "db_ready" || !store.wifi.dbEndpoint.trim()) {
+          store.wifi.lastSyncLabel = `Local saved • ${nowTime}`;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          updateSyncMetaUI();
           return { ok: true, target: "local" };
         }
         try {
@@ -1898,8 +2052,14 @@
               payload: data
             })
           });
+          store.wifi.lastSyncLabel = res.ok ? `DB synced • ${nowTime}` : `Local (DB err) • ${nowTime}`;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          updateSyncMetaUI();
           return { ok: res.ok, target: "db" };
         } catch {
+          store.wifi.lastSyncLabel = `Local (offline) • ${nowTime}`;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          updateSyncMetaUI();
           return { ok: false, target: "db_offline_saved_local" };
         }
       }
@@ -2017,6 +2177,7 @@
       });
       document.getElementById(`view-${viewName}`).classList.add("active");
       closeDrawer();
+      if (viewName === "wifi") renderPayloadBox();
     }
 
     document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
@@ -2169,7 +2330,7 @@
       showToast(`Room: ${getActiveRoom().name} (Local)`);
     });
 
-    // Wi-Fi, DB Sync & Account Settings
+    // Wi-Fi, DB Sync, JSON Preview & Account Settings
     const wifiSsidInput = document.getElementById("wifiSsidInput");
     const wifiPassInput = document.getElementById("wifiPassInput");
     const storageModeSelect = document.getElementById("storageModeSelect");
@@ -2178,6 +2339,29 @@
     const accountUserInput = document.getElementById("accountUserInput");
     const accountPassInput = document.getElementById("accountPassInput");
     const accountCard = document.getElementById("accountCard");
+    const roomPayloadBox = document.getElementById("roomPayloadBox");
+    const lastSyncMeta = document.getElementById("lastSyncMeta");
+
+    function updateSyncMetaUI() {
+      lastSyncMeta.textContent = `Change Wi-Fi ID & Password • ${store.wifi.lastSyncLabel || "Local Only"}`;
+    }
+
+    function renderPayloadBox() {
+      const room = getActiveRoom();
+      roomPayloadBox.textContent = JSON.stringify(
+        {
+          roomId: room.id,
+          roomName: room.name,
+          fan: room.fan,
+          rgb: room.rgb,
+          activePoints: room.channels
+            .filter((c) => c.state)
+            .map((c) => ({ id: c.id, name: c.name, type: c.type, autoOffMin: c.autoOffMin }))
+        },
+        null,
+        2
+      );
+    }
 
     function loadSelectedAccountIntoForm() {
       const selectedKey = accountSelect.value === "user" ? "user" : "admin";
@@ -2191,6 +2375,8 @@
       wifiPassInput.value = store.wifi.password || "";
       storageModeSelect.value = store.wifi.storageMode || "local";
       dbEndpointInput.value = store.wifi.dbEndpoint || "";
+      updateSyncMetaUI();
+      renderPayloadBox();
 
       const adminRole = isAdminUser();
       accountCard.style.display = adminRole ? "block" : "none";
@@ -2230,6 +2416,16 @@
       }
     });
 
+    document.getElementById("copyPayloadBtn").addEventListener("click", async () => {
+      renderPayloadBox();
+      try {
+        await navigator.clipboard.writeText(roomPayloadBox.textContent);
+        showToast("Room JSON copied");
+      } catch {
+        showToast("JSON ready in box");
+      }
+    });
+
     document.getElementById("saveAccountBtn").addEventListener("click", async () => {
       if (!isAdminUser()) {
         showToast("Only admin can edit login accounts");
@@ -2247,6 +2443,76 @@
       await StorageBridge.persist("account_update", { account: selectedKey, userId: nextUser });
       syncWifiForm();
       showToast(`Saved "${selectedKey}" login credentials`);
+    });
+
+    // Search & Filter State
+    let searchQuery = "";
+    let onOnlyFilter = false;
+    const pointSearchInput = document.getElementById("pointSearchInput");
+    const onOnlyFilterBtn = document.getElementById("onOnlyFilterBtn");
+
+    pointSearchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderSwitches();
+    });
+
+    onOnlyFilterBtn.addEventListener("click", () => {
+      onOnlyFilter = !onOnlyFilter;
+      onOnlyFilterBtn.classList.toggle("active-filter", onOnlyFilter);
+      renderSwitches();
+    });
+
+    // Quick Scenes Handler
+    document.getElementById("scenesStrip").addEventListener("click", async (e) => {
+      const btn = e.target.closest(".scene-pill");
+      if (!btn) return;
+      const scene = btn.dataset.scene;
+      const room = getActiveRoom();
+
+      if (scene === "arrival") {
+        room.channels.forEach((ch) => {
+          if (ch.type === "light" || ch.type === "garden_light" || ch.type === "roof_light" || ch.type === "fan") {
+            ch.state = true;
+          }
+        });
+        room.fan.power = true;
+        room.fan.step = 3;
+        room.fan.speed = 60;
+        showToast(`Scene: Home In (${room.name})`);
+      } else if (scene === "movie") {
+        room.channels.forEach((ch) => {
+          if (ch.locked) return;
+          if (ch.type === "light" || ch.type === "garden_light" || ch.type === "roof_light") ch.state = false;
+          if (ch.type === "rgb" || ch.type === "tv" || ch.type === "sound_box") ch.state = true;
+        });
+        room.rgb.power = true;
+        room.rgb.mode = "breathing";
+        room.rgb.brightness = 35;
+        showToast(`Scene: Movie (${room.name})`);
+      } else if (scene === "rgb_party") {
+        room.channels.forEach((ch) => {
+          if (ch.type === "rgb") ch.state = true;
+        });
+        room.rgb.power = true;
+        room.rgb.mode = "rainbow";
+        room.rgb.brightness = 95;
+        showToast(`Scene: RGB Glow (${room.name})`);
+      } else if (scene === "leave") {
+        room.channels.forEach((ch) => {
+          if (!ch.locked) {
+            ch.state = false;
+            ch.offAt = 0;
+            ch.autoOffMin = 0;
+          }
+        });
+        room.fan.power = false;
+        room.fan.speed = 0;
+        room.fan.step = 0;
+        showToast(`Scene: Leave (${room.name})`);
+      }
+
+      refreshAllUI();
+      await StorageBridge.persist("scene_run", { roomId: room.id, scene });
     });
 
     // Add Point inside Active Group (Admin Only, Max 14)
@@ -2268,31 +2534,46 @@
         id: nextIdx,
         name: finalName,
         type: "light",
-        state: false
+        state: false,
+        locked: false,
+        autoOffMin: 0,
+        offAt: 0
       });
       await StorageBridge.persist("point_add", { roomId: room.id, name: finalName });
       renderSwitches();
       showToast(`Added "${finalName}" (Local)`);
     });
 
-    // Compact Active Now Grid + Dynamic Cards
+    // Compact Active Now Grid + Wattage + Dynamic Cards
     const switchGrid = document.getElementById("switchGrid");
     const activeCountBadge = document.getElementById("activeCountBadge");
     const activeChipsRow = document.getElementById("activeChipsRow");
     const activeChipsCount = document.getElementById("activeChipsCount");
     const activeRoomPill = document.getElementById("activeRoomPill");
+    const roomLoadBadge = document.getElementById("roomLoadBadge");
     const livePulseDot = document.getElementById("livePulseDot");
+
+    function formatRemaining(offAt) {
+      const remSec = Math.max(0, Math.ceil((offAt - Date.now()) / 1000));
+      const m = Math.floor(remSec / 60);
+      const s = remSec % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
 
     function renderActiveNowPanel(room, pts) {
       activeRoomPill.textContent = room.name;
       const onItems = [];
+      let totalWatts = 0;
+
       pts.forEach((ch) => {
         if (!ch.state) return;
         const pType = POINT_TYPES.includes(ch.type) ? ch.type : "light";
         const meta = TYPE_META[pType];
+        totalWatts += meta.watts || 25;
+        const timerTag = ch.offAt > Date.now() ? ` • ${formatRemaining(ch.offAt)}` : ` • ${meta.activeText}`;
         onItems.push({
           label: ch.name,
-          badgeText: meta.activeText,
+          badgeText: timerTag.replace(/^ • /, ""),
           icon: meta.icon,
           animClass: meta.animClass,
           color: meta.color,
@@ -2301,6 +2582,7 @@
       });
 
       if (room.fan.power && room.fan.speed > 0) {
+        totalWatts += Math.round((room.fan.speed / 100) * 75);
         onItems.push({
           label: `Fan ${room.fan.speed}%`,
           badgeText: `S${room.fan.step}`,
@@ -2311,6 +2593,7 @@
         });
       }
 
+      roomLoadBadge.textContent = `~${totalWatts}W`;
       activeChipsCount.textContent = `${onItems.length} Active`;
       livePulseDot.style.background = onItems.length > 0 ? "#22c55e" : "#64748b";
       livePulseDot.style.animationPlayState = onItems.length > 0 ? "running" : "paused";
@@ -2351,10 +2634,27 @@
       addBtn.disabled = !canAdd;
       addBtn.style.opacity = canAdd ? "1" : "0.5";
 
+      const visibleEntries = pts
+        .map((ch, idx) => ({ ch, idx }))
+        .filter(({ ch }) => {
+          if (onOnlyFilter && !ch.state) return false;
+          if (!searchQuery) return true;
+          const label = TYPE_META[ch.type]?.label.toLowerCase() || "";
+          return ch.name.toLowerCase().includes(searchQuery) || label.includes(searchQuery);
+        });
+
       switchGrid.innerHTML = "";
-      pts.forEach((ch, idx) => {
+      if (!visibleEntries.length) {
+        switchGrid.innerHTML = `<div class="idle-chip">No matching points found</div>`;
+        return;
+      }
+
+      visibleEntries.forEach(({ ch, idx }) => {
         const pType = POINT_TYPES.includes(ch.type) ? ch.type : "light";
         const meta = TYPE_META[pType];
+        const isLocked = Boolean(ch.locked);
+        const hasTimer = ch.state && ch.offAt > Date.now();
+
         const card = document.createElement("div");
         card.className = `ch-card type-${pType} ${ch.state ? "is-on" : ""}`;
         card.style.setProperty("--icon-color", meta.color);
@@ -2364,31 +2664,52 @@
           .map((t) => `<option value="${t}" ${t === pType ? "selected" : ""}>${TYPE_META[t].label}</option>`)
           .join("");
 
+        const timerOptions = [
+          { v: 0, t: "Timer" },
+          { v: 5, t: "5m" },
+          { v: 15, t: "15m" },
+          { v: 30, t: "30m" },
+          { v: 60, t: "1h" }
+        ]
+          .map((o) => `<option value="${o.v}" ${Number(ch.autoOffMin) === o.v ? "selected" : ""}>${o.t}</option>`)
+          .join("");
+
+        const statusLabel = !ch.state
+          ? "OFF"
+          : hasTimer
+            ? `${meta.activeText} ${formatRemaining(ch.offAt)}`
+            : meta.activeText;
+
         card.innerHTML = `
           <div class="ch-top">
             <div class="ch-info-col">
               <div class="ch-meta-top">
                 <span class="ch-num">PT-${String(idx + 1).padStart(2, "0")}</span>
+                <span class="ch-watts">~${meta.watts}W</span>
                 <span class="type-icon-box" title="${meta.label}">${meta.icon}</span>
               </div>
               <div class="ch-name-row">
                 <span class="ch-name">${ch.name}</span>
-                <button type="button" class="edit-name-btn" title="Rename point" style="display:${adminRole ? "inline-block" : "none"}">✎</button>
+                ${adminRole ? `<button type="button" class="tiny-icon-btn edit-name-btn" title="Rename point">✎</button>` : ""}
+                ${adminRole ? `<button type="button" class="tiny-icon-btn lock-pt-btn ${isLocked ? "locked" : ""}" title="Lock / Unlock point">${isLocked ? "🔒" : "🔓"}</button>` : ""}
               </div>
             </div>
             <div class="ch-switch-col">
+              ${adminRole && idx > 0 ? `<button type="button" class="tiny-icon-btn move-up-btn" title="Move up">↑</button>` : ""}
+              ${adminRole && idx < pts.length - 1 ? `<button type="button" class="tiny-icon-btn move-down-btn" title="Move down">↓</button>` : ""}
               <label class="toggle">
                 <input type="checkbox" ${ch.state ? "checked" : ""} />
                 <span class="slider-round"></span>
               </label>
-              <button type="button" class="del-pt-btn" title="Delete point" style="display:${adminRole ? "inline-block" : "none"}">✕</button>
+              ${adminRole ? `<button type="button" class="del-pt-btn" title="Delete point">✕</button>` : ""}
             </div>
           </div>
           <div class="ch-controls-row">
             ${adminRole ? `<select class="type-select" title="Select point type">${typeOptions}</select>` : ""}
             <div class="ch-status-line">
               <span class="ch-type-short">${meta.label}</span>
-              <span class="ch-state">${ch.state ? meta.activeText : "OFF"}</span>
+              <select class="timer-select ${hasTimer ? "running" : ""}" title="Auto-off timer">${timerOptions}</select>
+              <span class="ch-state">${statusLabel}</span>
             </div>
           </div>
         `;
@@ -2396,10 +2717,6 @@
         const editBtn = card.querySelector(".edit-name-btn");
         if (editBtn) {
           editBtn.addEventListener("click", async () => {
-            if (!isAdminUser()) {
-              showToast("User cannot rename points (Admin only)");
-              return;
-            }
             const updated = prompt(`New name for PT-${idx + 1}:`, ch.name);
             if (updated && updated.trim()) {
               ch.name = updated.trim();
@@ -2410,14 +2727,43 @@
           });
         }
 
+        const lockBtn = card.querySelector(".lock-pt-btn");
+        if (lockBtn) {
+          lockBtn.addEventListener("click", async () => {
+            ch.locked = !ch.locked;
+            await StorageBridge.persist("point_lock", { roomId: room.id, id: idx + 1, locked: ch.locked });
+            renderSwitches();
+            showToast(ch.locked ? `"${ch.name}" locked` : `"${ch.name}" unlocked`);
+          });
+        }
+
+        const upBtn = card.querySelector(".move-up-btn");
+        if (upBtn) {
+          upBtn.addEventListener("click", async () => {
+            if (idx <= 0) return;
+            const temp = room.channels[idx - 1];
+            room.channels[idx - 1] = room.channels[idx];
+            room.channels[idx] = temp;
+            await StorageBridge.persist("point_reorder", { roomId: room.id, from: idx, to: idx - 1 });
+            renderSwitches();
+          });
+        }
+
+        const downBtn = card.querySelector(".move-down-btn");
+        if (downBtn) {
+          downBtn.addEventListener("click", async () => {
+            if (idx >= room.channels.length - 1) return;
+            const temp = room.channels[idx + 1];
+            room.channels[idx + 1] = room.channels[idx];
+            room.channels[idx] = temp;
+            await StorageBridge.persist("point_reorder", { roomId: room.id, from: idx, to: idx + 1 });
+            renderSwitches();
+          });
+        }
+
         const typeSel = card.querySelector(".type-select");
         if (typeSel) {
           typeSel.addEventListener("change", async (e) => {
-            if (!isAdminUser()) {
-              e.target.value = ch.type;
-              showToast("User cannot change point type (Admin only)");
-              return;
-            }
             ch.type = e.target.value;
             await StorageBridge.persist("point_type", { roomId: room.id, id: idx + 1, type: ch.type });
             renderSwitches();
@@ -2425,11 +2771,29 @@
           });
         }
 
+        const timerSel = card.querySelector(".timer-select");
+        if (timerSel) {
+          timerSel.addEventListener("change", async (e) => {
+            const mins = Number(e.target.value) || 0;
+            ch.autoOffMin = mins;
+            if (mins > 0) {
+              ch.state = true;
+              ch.offAt = Date.now() + mins * 60 * 1000;
+              showToast(`Auto-OFF in ${mins}m`);
+            } else {
+              ch.offAt = 0;
+              showToast("Timer cleared");
+            }
+            renderSwitches();
+            await StorageBridge.persist("point_timer", { roomId: room.id, id: idx + 1, autoOffMin: mins });
+          });
+        }
+
         const delBtn = card.querySelector(".del-pt-btn");
         if (delBtn) {
           delBtn.addEventListener("click", async () => {
-            if (!isAdminUser()) {
-              showToast("User cannot delete points (Admin only)");
+            if (ch.locked) {
+              showToast("Unlock point before deleting");
               return;
             }
             room.channels.splice(idx, 1);
@@ -2440,7 +2804,18 @@
         }
 
         card.querySelector("input[type='checkbox']").addEventListener("change", async (e) => {
+          if (ch.locked && !e.target.checked) {
+            e.target.checked = true;
+            showToast(`"${ch.name}" is locked`);
+            return;
+          }
           ch.state = e.target.checked;
+          if (!ch.state) {
+            ch.offAt = 0;
+            ch.autoOffMin = 0;
+          } else if (ch.autoOffMin > 0) {
+            ch.offAt = Date.now() + ch.autoOffMin * 60 * 1000;
+          }
           renderSwitches();
           await StorageBridge.persist("channel_toggle", { roomId: room.id, id: idx + 1, type: ch.type, state: ch.state });
         });
@@ -2449,15 +2824,58 @@
       });
     }
 
+    // Auto-Off Timer Tick Every Second
+    setInterval(async () => {
+      let changed = false;
+      const now = Date.now();
+      store.rooms.forEach((room) => {
+        room.channels.forEach((ch) => {
+          if (ch.state && ch.offAt > 0 && now >= ch.offAt) {
+            ch.state = false;
+            ch.offAt = 0;
+            ch.autoOffMin = 0;
+            changed = true;
+          }
+        });
+      });
+      if (changed) {
+        StorageBridge.saveLocal();
+        renderSwitches();
+        showToast("Auto-OFF timer completed");
+      } else if (store.auth.loggedIn) {
+        const room = getActiveRoom();
+        if (room.channels.some((c) => c.state && c.offAt > now)) {
+          renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+        }
+      }
+    }, 1000);
+
+    document.getElementById("roomAllOnBtn").addEventListener("click", async () => {
+      const room = getActiveRoom();
+      room.channels.slice(0, MAX_POINTS_PER_GROUP).forEach((c) => (c.state = true));
+      refreshAllUI();
+      await StorageBridge.persist("room_all_on", { roomId: room.id });
+      showToast(`All ON (${room.name})`);
+    });
+
     document.getElementById("allOffBtn").addEventListener("click", async () => {
       const room = getActiveRoom();
-      room.channels.slice(0, MAX_POINTS_PER_GROUP).forEach((c) => (c.state = false));
+      let skippedLocked = 0;
+      room.channels.slice(0, MAX_POINTS_PER_GROUP).forEach((c) => {
+        if (c.locked && c.state) {
+          skippedLocked += 1;
+          return;
+        }
+        c.state = false;
+        c.offAt = 0;
+        c.autoOffMin = 0;
+      });
       room.fan.power = false;
       room.fan.speed = 0;
       room.fan.step = 0;
       refreshAllUI();
       await StorageBridge.persist("all_off", { roomId: room.id });
-      showToast(`All OFF (${room.name})`);
+      showToast(skippedLocked ? `All OFF (${skippedLocked} locked kept ON)` : `All OFF (${room.name})`);
     });
 
     // Fan Controls + Blade Animation
