@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Complete Local & DB Ready</title>
+  <title>Quantix Smart Home — Role Locked Points</title>
   <style>
     :root {
       --bg: #0b1017;
@@ -778,6 +778,11 @@
       padding: 0 6px;
     }
 
+    .type-select:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .ch-status-line {
       display: flex;
       justify-content: space-between;
@@ -1218,7 +1223,7 @@
   </aside>
 
   <main class="container">
-    <!-- VIEW 1: DYNAMIC POINTS (MAX 14 / GROUP, ADMIN ONLY ADD/DELETE) + LIVE TOP BANNER FAN -->
+    <!-- VIEW 1: DYNAMIC POINTS (MAX 14 / GROUP, ADMIN ONLY ADD/DELETE/RENAME/TYPE) + LIVE TOP BANNER FAN -->
     <section id="view-switches" class="view active">
       <div class="scene-card">
         <svg class="scene-svg" viewBox="0 0 360 132" id="roomGraphic">
@@ -1450,7 +1455,7 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_complete_local_db_v17";
+    const STORAGE_KEY = "quantix_admin_user_no_user_type_v19";
     const MAX_POINTS_PER_GROUP = 14;
 
     const ICONS = {
@@ -1564,7 +1569,6 @@
       };
     }
 
-    // Pre-configured Rooms & ESP IPs (Users cannot add or change ESP/IP)
     const defaultStore = {
       auth: {
         loggedIn: false,
@@ -1717,7 +1721,7 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
-    // Login Gate Logic (Supports both `admin` and `user`)
+    // Login Gate Logic
     const loginScreen = document.getElementById("loginScreen");
     const loginForm = document.getElementById("loginForm");
     const loginUserInput = document.getElementById("loginUserInput");
@@ -1814,7 +1818,7 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
-    // Room Selector Render (Switch Only)
+    // Room Selector Render
     const topRoomSelect = document.getElementById("topRoomSelect");
     const drawerRoomList = document.getElementById("drawerRoomList");
 
@@ -1955,7 +1959,7 @@
       showToast(`Added "${finalName}" (Local)`);
     });
 
-    // Dynamic Points Grid + Overflow-Safe Text + Type Animations
+    // Dynamic Points Grid (User cannot add, delete, rename, or change point type)
     const switchGrid = document.getElementById("switchGrid");
     const activeCountBadge = document.getElementById("activeCountBadge");
 
@@ -2014,7 +2018,7 @@
               </div>
               <div class="ch-name-row">
                 <span class="ch-name">${ch.name}</span>
-                <button type="button" class="edit-name-btn" title="Rename point">✎</button>
+                <button type="button" class="edit-name-btn" title="Rename point" style="display:${adminRole ? "inline-block" : "none"}">✎</button>
               </div>
             </div>
             <div class="ch-switch-col">
@@ -2026,7 +2030,7 @@
             </div>
           </div>
           <div class="ch-controls-row">
-            <select class="type-select" title="Select point type">${typeOptions}</select>
+            <select class="type-select" title="${adminRole ? "Select point type" : "Point type locked (Admin only)"}" ${adminRole ? "" : "disabled"}>${typeOptions}</select>
             <div class="ch-status-line">
               <span class="ch-type-short">${meta.label}</span>
               <span class="ch-state">${ch.state ? meta.activeText : "OFF"}</span>
@@ -2035,6 +2039,10 @@
         `;
 
         card.querySelector(".edit-name-btn").addEventListener("click", async () => {
+          if (!isAdminUser()) {
+            showToast("User cannot rename points (Admin only)");
+            return;
+          }
           const updated = prompt(`New name for PT-${idx + 1}:`, ch.name);
           if (updated && updated.trim()) {
             ch.name = updated.trim();
@@ -2045,6 +2053,11 @@
         });
 
         card.querySelector(".type-select").addEventListener("change", async (e) => {
+          if (!isAdminUser()) {
+            e.target.value = ch.type;
+            showToast("User cannot change point type (Admin only)");
+            return;
+          }
           ch.type = e.target.value;
           await StorageBridge.persist("point_type", { roomId: room.id, id: idx + 1, type: ch.type });
           renderSwitches();
