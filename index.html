@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Sleek & User Friendly</title>
+  <title>Quantix Smart Home — Admin Full Room Control</title>
   <style>
     :root {
       --bg: #080d14;
@@ -218,13 +218,13 @@
       flex-shrink: 0;
     }
 
-    /* Room Quick Switch Bar */
+    /* Room Management Bar */
     .room-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 8px 14px;
-      background: rgba(16, 24, 36, 0.9);
+      background: rgba(16, 24, 36, 0.92);
       border-bottom: 1px solid var(--border);
       font-size: 0.8rem;
     }
@@ -232,6 +232,7 @@
     .room-bar-label {
       color: var(--muted);
       font-weight: 600;
+      flex-shrink: 0;
     }
 
     .room-select {
@@ -248,7 +249,7 @@
 
     .icon-action-btn {
       height: 36px;
-      padding: 0 12px;
+      padding: 0 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -256,7 +257,9 @@
       font-weight: 700;
       font-size: 0.78rem;
       flex-shrink: 0;
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
     }
 
@@ -264,6 +267,12 @@
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(34, 211, 238, 0.12));
       border-color: rgba(56, 189, 248, 0.45);
       color: #7dd3fc;
+    }
+
+    .icon-action-btn.danger-soft {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.32);
+      color: #fca5a5;
     }
 
     /* Collapsible Drawer Menu */
@@ -285,7 +294,7 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: min(312px, 84vw);
+      width: min(316px, 85vw);
       background: var(--surface);
       border-right: 1px solid var(--border);
       z-index: 60;
@@ -388,9 +397,16 @@
       color: #7dd3fc;
     }
 
+    .drawer-room-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .room-pill-btn {
-      width: 100%;
-      padding: 9px 11px;
+      flex: 1;
+      min-width: 0;
+      padding: 9px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -398,13 +414,38 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       font-size: 0.82rem;
       text-align: left;
+    }
+
+    .room-pill-btn span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .room-pill-btn.active {
       border-color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    .mini-room-btn {
+      width: 32px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .mini-room-btn.del {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.3);
     }
 
     .logout-btn {
@@ -1277,10 +1318,13 @@
     <button class="btn-danger" id="allOffBtn" type="button">All Off</button>
   </header>
 
-  <!-- Room Switcher -->
+  <!-- Room Switcher + Admin Room Add/Rename/Delete -->
   <div class="room-bar">
     <span class="room-bar-label">Room:</span>
     <select class="room-select" id="topRoomSelect"></select>
+    <button type="button" class="icon-action-btn accent" id="addRoomBtn">+ Room</button>
+    <button type="button" class="icon-action-btn" id="renameRoomBtn" title="Rename current room">✎</button>
+    <button type="button" class="icon-action-btn danger-soft" id="deleteRoomBtn" title="Delete current room">✕</button>
   </div>
 
   <!-- Collapsible Menu Drawer -->
@@ -1580,8 +1624,9 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_sleek_user_locked_v20";
+    const STORAGE_KEY = "quantix_admin_room_full_v21";
     const MAX_POINTS_PER_GROUP = 14;
+    const MAX_ROOMS = 12;
 
     const ICONS = {
       bulb: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.3h6c0-1 .3-1.8 1-2.3A7 7 0 0 0 12 2z" fill="currentColor" fill-opacity="0.18"/></svg>`,
@@ -1682,11 +1727,23 @@
       }));
     }
 
+    function makePrefixFromName(name) {
+      const words = String(name || "RM")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      if (words.length >= 2) {
+        return `${words[0][0] || "R"}${words[1][0] || "M"}`.toUpperCase();
+      }
+      return (words[0] || "RM").slice(0, 2).toUpperCase();
+    }
+
     function createRoomObject(id, name, baseUrl, prefix) {
-      const cleanPrefix = prefix || name.slice(0, 3).toUpperCase() || "RM";
+      const cleanName = typeof name === "string" && name.trim() ? name.trim() : "Room";
+      const cleanPrefix = prefix || makePrefixFromName(cleanName);
       return {
         id,
-        name,
+        name: cleanName,
         baseUrl: baseUrl || "http://192.168.1.101",
         channels: makeDefaultChannels(cleanPrefix),
         fan: { power: false, speed: 0, step: 0 },
@@ -1722,27 +1779,29 @@
         if (!raw) return structuredClone(defaultStore);
         const parsed = JSON.parse(raw);
 
-        const rooms = defaultStore.rooms.map((defRoom) => {
-          const savedRoom = Array.isArray(parsed.rooms)
-            ? parsed.rooms.find((r) => r.id === defRoom.id)
-            : null;
-          const prefix = defRoom.name.slice(0, 3).toUpperCase() || "RM";
+        const sourceRooms = Array.isArray(parsed.rooms) && parsed.rooms.length
+          ? parsed.rooms.slice(0, MAX_ROOMS)
+          : defaultStore.rooms;
+
+        const rooms = sourceRooms.map((r, idx) => {
+          const roomName = typeof r.name === "string" && r.name.trim() ? r.name.trim() : `Room ${idx + 1}`;
+          const prefix = makePrefixFromName(roomName);
           return {
-            id: defRoom.id,
-            name: defRoom.name,
-            baseUrl: defRoom.baseUrl,
-            channels: normalizeChannels(savedRoom && savedRoom.channels, prefix),
+            id: typeof r.id === "string" && r.id.trim() ? r.id.trim() : `room-${idx + 1}`,
+            name: roomName,
+            baseUrl: typeof r.baseUrl === "string" && r.baseUrl.trim() ? r.baseUrl.trim() : `http://192.168.1.${101 + idx}`,
+            channels: normalizeChannels(r.channels, prefix),
             fan: {
-              power: Boolean(savedRoom && savedRoom.fan && savedRoom.fan.power),
-              speed: Math.max(0, Math.min(100, Number(savedRoom && savedRoom.fan && savedRoom.fan.speed) || 0)),
-              step: Math.max(0, Math.min(5, Number(savedRoom && savedRoom.fan && savedRoom.fan.step) || 0))
+              power: Boolean(r.fan && r.fan.power),
+              speed: Math.max(0, Math.min(100, Number(r.fan && r.fan.speed) || 0)),
+              step: Math.max(0, Math.min(5, Number(r.fan && r.fan.step) || 0))
             },
             rgb: {
-              power: savedRoom && savedRoom.rgb && typeof savedRoom.rgb.power === "boolean" ? savedRoom.rgb.power : true,
-              mode: (savedRoom && savedRoom.rgb && savedRoom.rgb.mode) || "rainbow",
-              color: (savedRoom && savedRoom.rgb && savedRoom.rgb.color) || "#ff7a00",
-              brightness: Math.max(0, Math.min(100, Number(savedRoom && savedRoom.rgb && savedRoom.rgb.brightness) ?? 80)),
-              speed: Math.max(5, Math.min(100, Number(savedRoom && savedRoom.rgb && savedRoom.rgb.speed) ?? 65))
+              power: r.rgb && typeof r.rgb.power === "boolean" ? r.rgb.power : true,
+              mode: (r.rgb && r.rgb.mode) || "rainbow",
+              color: (r.rgb && r.rgb.color) || "#ff7a00",
+              brightness: Math.max(0, Math.min(100, Number(r.rgb && r.rgb.brightness) ?? 80)),
+              speed: Math.max(5, Math.min(100, Number(r.rgb && r.rgb.speed) ?? 65))
             }
           };
         });
@@ -1782,13 +1841,14 @@
 
     const StorageBridge = {
       saveLocal() {
+        if (!Array.isArray(store.rooms) || !store.rooms.length) {
+          store.rooms = structuredClone(defaultStore.rooms);
+        }
+        if (store.rooms.length > MAX_ROOMS) {
+          store.rooms = store.rooms.slice(0, MAX_ROOMS);
+        }
         store.rooms.forEach((r, rIdx) => {
-          const lockDef = defaultStore.rooms[rIdx];
-          if (lockDef) {
-            r.id = lockDef.id;
-            r.name = lockDef.name;
-            r.baseUrl = lockDef.baseUrl;
-          }
+          r.name = typeof r.name === "string" && r.name.trim() ? r.name.trim() : `Room ${rIdx + 1}`;
           if (r.channels.length > MAX_POINTS_PER_GROUP) {
             r.channels = r.channels.slice(0, MAX_POINTS_PER_GROUP);
           }
@@ -1796,6 +1856,9 @@
             c.id = idx + 1;
           });
         });
+        if (!store.rooms.some((r) => r.id === store.activeRoomId)) {
+          store.activeRoomId = store.rooms[0].id;
+        }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
       },
 
@@ -1943,12 +2006,92 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
-    // Room Selector Render
+    // Room Selector + Admin Room Add / Rename / Delete
     const topRoomSelect = document.getElementById("topRoomSelect");
     const drawerRoomList = document.getElementById("drawerRoomList");
+    const addRoomBtn = document.getElementById("addRoomBtn");
+    const renameRoomBtn = document.getElementById("renameRoomBtn");
+    const deleteRoomBtn = document.getElementById("deleteRoomBtn");
+
+    async function addNewRoomPrompt() {
+      if (!isAdminUser()) {
+        showToast("Only admin can add rooms");
+        return;
+      }
+      if (store.rooms.length >= MAX_ROOMS) {
+        showToast(`Max ${MAX_ROOMS} rooms allowed`);
+        return;
+      }
+      const nextNum = store.rooms.length + 1;
+      const entered = prompt(`New Room Name:`, `Room ${nextNum}`);
+      if (entered === null) return;
+      const finalName = entered.trim() || `Room ${nextNum}`;
+      const newId = `room-${Date.now()}`;
+      const newRoom = createRoomObject(
+        newId,
+        finalName,
+        `http://192.168.1.${100 + store.rooms.length + 1}`,
+        makePrefixFromName(finalName)
+      );
+      store.rooms.push(newRoom);
+      store.activeRoomId = newRoom.id;
+      await StorageBridge.persist("room_add", { roomId: newRoom.id, name: finalName });
+      refreshAllUI();
+      showToast(`Added room "${finalName}"`);
+    }
+
+    async function renameRoomPrompt(roomObj) {
+      if (!isAdminUser()) {
+        showToast("Only admin can rename rooms");
+        return;
+      }
+      const target = roomObj || getActiveRoom();
+      const updated = prompt(`Rename room "${target.name}":`, target.name);
+      if (updated === null) return;
+      const clean = updated.trim();
+      if (!clean) return;
+      target.name = clean;
+      await StorageBridge.persist("room_rename", { roomId: target.id, name: clean });
+      refreshAllUI();
+      showToast(`Room renamed to "${clean}"`);
+    }
+
+    async function deleteRoomAction(roomObj) {
+      if (!isAdminUser()) {
+        showToast("Only admin can delete rooms");
+        return;
+      }
+      if (store.rooms.length <= 1) {
+        showToast("At least 1 room must remain");
+        return;
+      }
+      const target = roomObj || getActiveRoom();
+      const confirmed = confirm(`Delete room "${target.name}" and its points?`);
+      if (!confirmed) return;
+      const idx = store.rooms.findIndex((r) => r.id === target.id);
+      if (idx === -1) return;
+      store.rooms.splice(idx, 1);
+      if (store.activeRoomId === target.id) {
+        store.activeRoomId = store.rooms[Math.max(0, idx - 1)].id;
+      }
+      await StorageBridge.persist("room_delete", { roomId: target.id });
+      refreshAllUI();
+      showToast(`Deleted "${target.name}"`);
+    }
+
+    addRoomBtn.addEventListener("click", addNewRoomPrompt);
+    renameRoomBtn.addEventListener("click", () => renameRoomPrompt(getActiveRoom()));
+    deleteRoomBtn.addEventListener("click", () => deleteRoomAction(getActiveRoom()));
 
     function renderRoomsUI() {
       const active = getActiveRoom();
+      const adminRole = isAdminUser();
+
+      addRoomBtn.style.display = adminRole ? "inline-flex" : "none";
+      renameRoomBtn.style.display = adminRole ? "inline-flex" : "none";
+      deleteRoomBtn.style.display = adminRole ? "inline-flex" : "none";
+      deleteRoomBtn.disabled = store.rooms.length <= 1;
+      deleteRoomBtn.style.opacity = store.rooms.length <= 1 ? "0.45" : "1";
 
       topRoomSelect.innerHTML = store.rooms
         .map((r) => `<option value="${r.id}" ${r.id === active.id ? "selected" : ""}>${r.name}</option>`)
@@ -1956,6 +2099,9 @@
 
       drawerRoomList.innerHTML = "";
       store.rooms.forEach((r) => {
+        const row = document.createElement("div");
+        row.className = "drawer-room-row";
+
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `room-pill-btn ${r.id === active.id ? "active" : ""}`;
@@ -1967,7 +2113,35 @@
           closeDrawer();
           showToast(`Room: ${r.name} (Local)`);
         });
-        drawerRoomList.appendChild(btn);
+        row.appendChild(btn);
+
+        if (adminRole) {
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "mini-room-btn";
+          editBtn.title = "Rename room";
+          editBtn.textContent = "✎";
+          editBtn.addEventListener("click", async (ev) => {
+            ev.stopPropagation();
+            await renameRoomPrompt(r);
+          });
+          row.appendChild(editBtn);
+
+          if (store.rooms.length > 1) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "mini-room-btn del";
+            delBtn.title = "Delete room";
+            delBtn.textContent = "✕";
+            delBtn.addEventListener("click", async (ev) => {
+              ev.stopPropagation();
+              await deleteRoomAction(r);
+            });
+            row.appendChild(delBtn);
+          }
+        }
+
+        drawerRoomList.appendChild(row);
       });
     }
 
