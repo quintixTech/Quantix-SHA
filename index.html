@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Full Control Suite</title>
+  <title>Quantix Smart Home — Date & Time Scheduling</title>
   <style>
     :root {
       --bg: #080d14;
@@ -488,7 +488,7 @@
     /* Main Content */
     .container {
       padding: 14px;
-      padding-bottom: 50px;
+      padding-bottom: 56px;
       max-width: 680px;
       margin: 0 auto;
     }
@@ -639,6 +639,12 @@
       animation: chipAppear 0.2s ease-out;
     }
 
+    .live-on-chip.scheduled {
+      border-style: dashed;
+      border-color: var(--warn);
+      box-shadow: none;
+    }
+
     .live-chip-text {
       overflow: hidden;
       text-overflow: ellipsis;
@@ -648,11 +654,15 @@
     }
 
     .live-chip-tag {
-      opacity: 0.88;
+      opacity: 0.92;
       font-size: 0.64rem;
       font-weight: 800;
       color: var(--chip-color, #7dd3fc);
       flex-shrink: 0;
+    }
+
+    .live-on-chip.scheduled .live-chip-tag {
+      color: #fcd34d;
     }
 
     @keyframes chipAppear {
@@ -687,12 +697,12 @@
       50% { transform: scale(1.02); }
     }
 
-    /* Quick Scenes Bar */
+    /* Quick Scenes Bar + Date-Time Schedule Bar */
     .scenes-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 7px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .scene-pill {
@@ -716,6 +726,152 @@
     .scene-pill:active {
       border-color: var(--accent);
       transform: scale(0.98);
+    }
+
+    .action-delay-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+      flex-wrap: wrap;
+    }
+
+    .delay-label {
+      color: #cbd5e1;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .delay-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .custom-min-input {
+      width: 64px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .custom-min-input.show {
+      display: inline-block;
+    }
+
+    .dt-input {
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: none;
+      max-width: 176px;
+    }
+
+    .dt-input.show {
+      display: inline-block;
+    }
+
+    .mode-config-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .mode-editor-box {
+      display: none;
+      background: linear-gradient(180deg, rgba(18, 29, 45, 0.98), rgba(12, 19, 31, 0.99));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mode-editor-box.open {
+      display: block;
+    }
+
+    .mode-editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mode-editor-head strong {
+      font-size: 0.84rem;
+      color: #7dd3fc;
+    }
+
+    .mode-rule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    .mode-rule-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
+    .mode-rule-pt-name {
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rule-action-select {
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0 6px;
+      flex-shrink: 0;
+    }
+
+    .mode-rgb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     /* Search & Filter Toolbar */
@@ -753,8 +909,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 9px;
-      min-height: 126px;
+      gap: 8px;
+      min-height: 138px;
       min-width: 0;
       position: relative;
       overflow: hidden;
@@ -1042,7 +1198,7 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
     }
 
@@ -1079,16 +1235,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       min-height: 16px;
+      flex-wrap: wrap;
     }
 
-    .ch-type-short {
-      font-size: 0.7rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .card-dt-input {
+      width: 100%;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.66rem;
+      padding: 0 5px;
     }
 
     .ch-state {
@@ -1172,6 +1332,20 @@
       margin: 4px 0 0;
       color: var(--muted);
       font-size: 0.8rem;
+    }
+
+    .device-timer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      font-size: 0.78rem;
+      flex-wrap: wrap;
     }
 
     .fan-stage {
@@ -1373,19 +1547,19 @@
 
     .btn-primary {
       width: 100%;
-      height: 42px;
+      height: 40px;
       padding: 0 16px;
       border-radius: 11px;
       border: none;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #051018;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .btn-secondary {
       width: 100%;
-      height: 40px;
+      height: 38px;
       margin-top: 8px;
       padding: 0 14px;
       border-radius: 11px;
@@ -1393,7 +1567,7 @@
       background: var(--surface-2);
       color: var(--text);
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .toast {
@@ -1535,13 +1709,13 @@
   </aside>
 
   <main class="container">
-    <!-- VIEW 1: ACTIVE NOW + SCENES + SEARCH/FILTER + DYNAMIC POINTS -->
+    <!-- VIEW 1: ACTIVE NOW + DATE/TIME SCHEDULES + EDITABLE SCENES + DYNAMIC POINTS -->
     <section id="view-switches" class="view active">
       <div class="active-hero-card">
         <div class="active-hero-top">
           <div class="active-hero-title">
             <span class="live-pulse-dot" id="livePulseDot"></span>
-            <span>Active Now</span>
+            <span>Active & Scheduled</span>
             <span class="badge" id="activeChipsCount">0 Active</span>
           </div>
           <div class="hero-meta-right">
@@ -1574,6 +1748,73 @@
         </button>
       </div>
 
+      <!-- Universal Delay / Date-Time Scheduler for Modes & All-ON / All-OFF -->
+      <div class="action-delay-bar">
+        <span class="delay-label" id="actionDelayStatus">Mode / All-Switch Schedule:</span>
+        <div class="delay-controls">
+          <select class="timer-select" id="actionDelaySelect" title="Run mode or All-ON/OFF now, after delay, or at date-time">
+            <option value="0">Now (0m)</option>
+            <option value="1">In 1m</option>
+            <option value="5">In 5m</option>
+            <option value="15">In 15m</option>
+            <option value="30">In 30m</option>
+            <option value="60">In 1h</option>
+            <option value="custom">Custom min</option>
+            <option value="datetime">At Date & Time</option>
+          </select>
+          <input type="number" min="1" max="1440" class="custom-min-input" id="actionDelayCustomInput" placeholder="Min" />
+          <input type="datetime-local" class="dt-input" id="actionDelayDateTimeInput" />
+          <button type="button" class="tiny-icon-btn" id="cancelActionDelayBtn" style="display:none;">Cancel</button>
+        </div>
+      </div>
+
+      <div class="mode-config-bar">
+        <span id="modeRuleSummary">Tap a mode to run • Edit rules & date-time</span>
+        <button type="button" class="icon-action-btn accent" id="toggleModeEditorBtn">⚙ Edit Modes</button>
+      </div>
+
+      <!-- Editable Mode Rule Configurator (Admin & User) -->
+      <div class="mode-editor-box" id="modeEditorBox">
+        <div class="mode-editor-head">
+          <strong id="modeEditorTitle">Mode Rules</strong>
+          <select class="rule-action-select" id="modeEditorSelect">
+            <option value="arrival">Home In</option>
+            <option value="movie">Movie</option>
+            <option value="rgb_party">RGB Glow</option>
+            <option value="leave">Leave</option>
+          </select>
+        </div>
+
+        <div class="mode-rgb-grid">
+          <select class="rule-action-select" id="modeRgbPowerSelect" title="RGB Power Action">
+            <option value="keep">RGB: Keep</option>
+            <option value="on">RGB: ON</option>
+            <option value="off">RGB: OFF</option>
+          </select>
+          <select class="rule-action-select" id="modeRgbAnimSelect" title="RGB Animation Mode">
+            <option value="keep">Anim: Keep</option>
+            <option value="solid">Solid</option>
+            <option value="breathing">Breathing</option>
+            <option value="chase">Chase</option>
+            <option value="rainbow">Rainbow</option>
+            <option value="wave">Wave</option>
+            <option value="candle">Candle</option>
+            <option value="strobe">Strobe</option>
+          </select>
+          <select class="rule-action-select" id="modeRgbBrightSelect" title="RGB Brightness">
+            <option value="keep">Bright: Keep</option>
+            <option value="25">25%</option>
+            <option value="50">50%</option>
+            <option value="80">80%</option>
+            <option value="100">100%</option>
+          </select>
+        </div>
+
+        <div class="mode-rule-list" id="modeRuleList"></div>
+        <button type="button" class="btn-primary" id="saveModeRuleBtn">Save Mode Rule</button>
+        <button type="button" class="btn-secondary" id="resetModeRuleBtn">Reset Mode to Default</button>
+      </div>
+
       <!-- Search & ON Filter -->
       <div class="filter-toolbar">
         <input type="search" class="search-input" id="pointSearchInput" placeholder="Search point name or type..." />
@@ -1590,13 +1831,13 @@
       <div class="switch-grid" id="switchGrid"></div>
     </section>
 
-    <!-- VIEW 2: FAN BLADE SPEED CONTROL -->
+    <!-- VIEW 2: FAN BLADE SPEED CONTROL + TIMERS + DATE/TIME -->
     <section id="view-fan" class="view">
       <div class="card">
         <div class="card-header">
           <div>
             <h2>Fan Speed Control</h2>
-            <p class="muted">Step 0–5 or 0–100% slider with animated blades</p>
+            <p class="muted">Step 0–5, slider, auto-OFF & date-time schedule</p>
           </div>
           <label class="toggle">
             <input type="checkbox" id="fanPowerToggle" />
@@ -1639,16 +1880,38 @@
           </div>
           <input type="range" id="fanSpeedSlider" min="0" max="100" value="0" />
         </div>
+
+        <div class="device-timer-box">
+          <span id="fanAutoOffStatus">Auto-OFF: None</span>
+          <select class="timer-select" id="fanAutoOffSelect" title="Fan Auto-OFF">
+            <option value="0">Off in: None</option>
+            <option value="1">1m</option>
+            <option value="5">5m</option>
+            <option value="15">15m</option>
+            <option value="30">30m</option>
+            <option value="60">1h</option>
+            <option value="custom">Custom min</option>
+          </select>
+          <input type="number" min="1" max="1440" class="custom-min-input" id="fanAutoOffCustom" placeholder="Min" />
+        </div>
+
+        <div class="device-timer-box">
+          <span id="fanOnAtStatus">Schedule ON: None</span>
+          <div class="delay-controls">
+            <input type="datetime-local" class="dt-input show" id="fanOnDateTimeInput" />
+            <button type="button" class="tiny-icon-btn" id="clearFanOnDtBtn">Clear</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- VIEW 3: ADDRESSABLE RGB ANIMATIONS -->
+    <!-- VIEW 3: ADDRESSABLE RGB ANIMATIONS + TIMERS + DATE/TIME -->
     <section id="view-rgb" class="view">
       <div class="card">
         <div class="card-header">
           <div>
             <h2>Interior RGB Animation</h2>
-            <p class="muted">Live graphical addressable LED strip</p>
+            <p class="muted">Live LED strip, auto-OFF & date-time schedule</p>
           </div>
           <label class="toggle">
             <input type="checkbox" id="rgbPowerToggle" checked />
@@ -1706,6 +1969,28 @@
             <strong id="rgbSpeedVal">65%</strong>
           </div>
           <input type="range" id="rgbSpeedSlider" min="5" max="100" value="65" />
+        </div>
+
+        <div class="device-timer-box">
+          <span id="rgbAutoOffStatus">Auto-OFF: None</span>
+          <select class="timer-select" id="rgbAutoOffSelect" title="RGB Auto-OFF">
+            <option value="0">Off in: None</option>
+            <option value="1">1m</option>
+            <option value="5">5m</option>
+            <option value="15">15m</option>
+            <option value="30">30m</option>
+            <option value="60">1h</option>
+            <option value="custom">Custom min</option>
+          </select>
+          <input type="number" min="1" max="1440" class="custom-min-input" id="rgbAutoOffCustom" placeholder="Min" />
+        </div>
+
+        <div class="device-timer-box">
+          <span id="rgbOnAtStatus">Schedule ON: None</span>
+          <div class="delay-controls">
+            <input type="datetime-local" class="dt-input show" id="rgbOnDateTimeInput" />
+            <button type="button" class="tiny-icon-btn" id="clearRgbOnDtBtn">Clear</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1783,9 +2068,16 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_full_suite_v24";
+    const STORAGE_KEY = "quantix_datetime_schedule_v27";
     const MAX_POINTS_PER_GROUP = 14;
     const MAX_ROOMS = 12;
+    const MODE_KEYS = ["arrival", "movie", "rgb_party", "leave"];
+    const MODE_LABELS = {
+      arrival: "Home In",
+      movie: "Movie",
+      rgb_party: "RGB Glow",
+      leave: "Leave"
+    };
 
     const ICONS = {
       bulb: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.3h6c0-1 .3-1.8 1-2.3A7 7 0 0 0 12 2z" fill="currentColor" fill-opacity="0.18"/></svg>`,
@@ -1856,6 +2148,44 @@
 
     const POINT_TYPES = Object.keys(TYPE_META);
 
+    function getDefaultModeRule(sceneKey) {
+      if (sceneKey === "arrival") {
+        return {
+          pointActionsByType: { light: "on", garden_light: "on", roof_light: "on", fan: "on" },
+          pointOverrides: {},
+          rgb: { power: "keep", mode: "keep", brightness: "keep" }
+        };
+      }
+      if (sceneKey === "movie") {
+        return {
+          pointActionsByType: { light: "off", garden_light: "off", roof_light: "off", rgb: "on", tv: "on", sound_box: "on" },
+          pointOverrides: {},
+          rgb: { power: "on", mode: "breathing", brightness: "25" }
+        };
+      }
+      if (sceneKey === "rgb_party") {
+        return {
+          pointActionsByType: { rgb: "on" },
+          pointOverrides: {},
+          rgb: { power: "on", mode: "rainbow", brightness: "100" }
+        };
+      }
+      return {
+        pointActionsByType: {},
+        pointOverrides: {},
+        rgb: { power: "keep", mode: "keep", brightness: "keep" }
+      };
+    }
+
+    function createDefaultModeRulesMap() {
+      return {
+        arrival: getDefaultModeRule("arrival"),
+        movie: getDefaultModeRule("movie"),
+        rgb_party: getDefaultModeRule("rgb_party"),
+        leave: getDefaultModeRule("leave")
+      };
+    }
+
     function makeDefaultChannels(prefix) {
       const defaults = [
         { label: "Main Light", type: "light" },
@@ -1874,7 +2204,9 @@
         state: false,
         locked: false,
         autoOffMin: 0,
-        offAt: 0
+        offAt: 0,
+        autoOnMin: 0,
+        onAt: 0
       }));
     }
 
@@ -1888,7 +2220,9 @@
         state: Boolean(ch.state),
         locked: Boolean(ch.locked),
         autoOffMin: Number(ch.autoOffMin) || 0,
-        offAt: Number(ch.offAt) || 0
+        offAt: Number(ch.offAt) || 0,
+        autoOnMin: Number(ch.autoOnMin) || 0,
+        onAt: Number(ch.onAt) || 0
       }));
     }
 
@@ -1911,8 +2245,10 @@
         name: cleanName,
         baseUrl: baseUrl || "http://192.168.1.101",
         channels: makeDefaultChannels(cleanPrefix),
-        fan: { power: false, speed: 0, step: 0 },
-        rgb: { power: true, mode: "rainbow", color: "#ff7a00", brightness: 80, speed: 65 }
+        fan: { power: false, speed: 0, step: 0, autoOffMin: 0, offAt: 0, autoOnMin: 0, onAt: 0 },
+        rgb: { power: true, mode: "rainbow", color: "#ff7a00", brightness: 80, speed: 65, autoOffMin: 0, offAt: 0, autoOnMin: 0, onAt: 0 },
+        scheduledAction: null,
+        modeRules: createDefaultModeRulesMap()
       };
     }
 
@@ -1939,6 +2275,29 @@
       ]
     };
 
+    function normalizeModeRules(rawRules) {
+      const base = createDefaultModeRulesMap();
+      if (!rawRules || typeof rawRules !== "object") return base;
+      MODE_KEYS.forEach((k) => {
+        const src = rawRules[k];
+        if (!src || typeof src !== "object") return;
+        base[k] = {
+          pointActionsByType: src.pointActionsByType && typeof src.pointActionsByType === "object"
+            ? { ...src.pointActionsByType }
+            : base[k].pointActionsByType,
+          pointOverrides: src.pointOverrides && typeof src.pointOverrides === "object"
+            ? { ...src.pointOverrides }
+            : {},
+          rgb: {
+            power: src.rgb && ["keep", "on", "off"].includes(src.rgb.power) ? src.rgb.power : base[k].rgb.power,
+            mode: src.rgb && typeof src.rgb.mode === "string" ? src.rgb.mode : base[k].rgb.mode,
+            brightness: src.rgb && typeof src.rgb.brightness === "string" ? src.rgb.brightness : base[k].rgb.brightness
+          }
+        };
+      });
+      return base;
+    }
+
     function loadStore() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1960,15 +2319,25 @@
             fan: {
               power: Boolean(r.fan && r.fan.power),
               speed: Math.max(0, Math.min(100, Number(r.fan && r.fan.speed) || 0)),
-              step: Math.max(0, Math.min(5, Number(r.fan && r.fan.step) || 0))
+              step: Math.max(0, Math.min(5, Number(r.fan && r.fan.step) || 0)),
+              autoOffMin: Number(r.fan && r.fan.autoOffMin) || 0,
+              offAt: Number(r.fan && r.fan.offAt) || 0,
+              autoOnMin: Number(r.fan && r.fan.autoOnMin) || 0,
+              onAt: Number(r.fan && r.fan.onAt) || 0
             },
             rgb: {
               power: r.rgb && typeof r.rgb.power === "boolean" ? r.rgb.power : true,
               mode: (r.rgb && r.rgb.mode) || "rainbow",
               color: (r.rgb && r.rgb.color) || "#ff7a00",
               brightness: Math.max(0, Math.min(100, Number(r.rgb && r.rgb.brightness) ?? 80)),
-              speed: Math.max(5, Math.min(100, Number(r.rgb && r.rgb.speed) ?? 65))
-            }
+              speed: Math.max(5, Math.min(100, Number(r.rgb && r.rgb.speed) ?? 65)),
+              autoOffMin: Number(r.rgb && r.rgb.autoOffMin) || 0,
+              offAt: Number(r.rgb && r.rgb.offAt) || 0,
+              autoOnMin: Number(r.rgb && r.rgb.autoOnMin) || 0,
+              onAt: Number(r.rgb && r.rgb.onAt) || 0
+            },
+            scheduledAction: r.scheduledAction && typeof r.scheduledAction === "object" ? r.scheduledAction : null,
+            modeRules: normalizeModeRules(r.modeRules)
           };
         });
 
@@ -2015,6 +2384,7 @@
         }
         store.rooms.forEach((r, rIdx) => {
           r.name = typeof r.name === "string" && r.name.trim() ? r.name.trim() : `Room ${rIdx + 1}`;
+          r.modeRules = normalizeModeRules(r.modeRules);
           if (r.channels.length > MAX_POINTS_PER_GROUP) {
             r.channels = r.channels.slice(0, MAX_POINTS_PER_GROUP);
           }
@@ -2067,6 +2437,7 @@
 
     function getActiveRoom() {
       const room = store.rooms.find((r) => r.id === store.activeRoomId) || store.rooms[0];
+      room.modeRules = normalizeModeRules(room.modeRules);
       if (room.channels.length > MAX_POINTS_PER_GROUP) {
         room.channels = room.channels.slice(0, MAX_POINTS_PER_GROUP);
       }
@@ -2075,6 +2446,46 @@
 
     function isAdminUser() {
       return store.auth.activeRole === "admin";
+    }
+
+    function formatRemaining(targetMs) {
+      const remSec = Math.max(0, Math.ceil((targetMs - Date.now()) / 1000));
+      const m = Math.floor(remSec / 60);
+      const s = remSec % 60;
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function toDateTimeLocalValue(ms) {
+      if (!ms || ms <= 0) return "";
+      const d = new Date(ms);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function parseDateTimeLocalValue(val) {
+      if (!val || typeof val !== "string") return 0;
+      const ms = new Date(val).getTime();
+      return Number.isFinite(ms) ? ms : 0;
+    }
+
+    function bindTimerSelectWithCustom(selectEl, customInputEl, onMinutesSelected) {
+      selectEl.addEventListener("change", async (e) => {
+        if (e.target.value === "custom") {
+          customInputEl.classList.add("show");
+          customInputEl.focus();
+          return;
+        }
+        customInputEl.classList.remove("show");
+        const mins = Math.max(0, Math.min(1440, Number(e.target.value) || 0));
+        await onMinutesSelected(mins);
+      });
+
+      customInputEl.addEventListener("change", async (e) => {
+        const mins = Math.max(0, Math.min(1440, Number(e.target.value) || 0));
+        if (mins > 0) {
+          await onMinutesSelected(mins);
+        }
+      });
     }
 
     let toastTimer = null;
@@ -2354,9 +2765,18 @@
           roomName: room.name,
           fan: room.fan,
           rgb: room.rgb,
+          scheduledAction: room.scheduledAction,
+          modeRules: room.modeRules,
           activePoints: room.channels
-            .filter((c) => c.state)
-            .map((c) => ({ id: c.id, name: c.name, type: c.type, autoOffMin: c.autoOffMin }))
+            .filter((c) => c.state || c.onAt > 0)
+            .map((c) => ({
+              id: c.id,
+              name: c.name,
+              type: c.type,
+              state: c.state,
+              offAt: c.offAt,
+              onAt: c.onAt
+            }))
         },
         null,
         2
@@ -2462,57 +2882,275 @@
       renderSwitches();
     });
 
-    // Quick Scenes Handler
-    document.getElementById("scenesStrip").addEventListener("click", async (e) => {
-      const btn = e.target.closest(".scene-pill");
-      if (!btn) return;
-      const scene = btn.dataset.scene;
-      const room = getActiveRoom();
+    // Universal Delay / Date-Time Scheduler (Modes, All-ON, All-OFF)
+    const actionDelaySelect = document.getElementById("actionDelaySelect");
+    const actionDelayCustomInput = document.getElementById("actionDelayCustomInput");
+    const actionDelayDateTimeInput = document.getElementById("actionDelayDateTimeInput");
+    const cancelActionDelayBtn = document.getElementById("cancelActionDelayBtn");
+    const actionDelayStatus = document.getElementById("actionDelayStatus");
 
-      if (scene === "arrival") {
-        room.channels.forEach((ch) => {
-          if (ch.type === "light" || ch.type === "garden_light" || ch.type === "roof_light" || ch.type === "fan") {
-            ch.state = true;
-          }
-        });
-        room.fan.power = true;
-        room.fan.step = 3;
-        room.fan.speed = 60;
-        showToast(`Scene: Home In (${room.name})`);
-      } else if (scene === "movie") {
-        room.channels.forEach((ch) => {
+    actionDelaySelect.addEventListener("change", (e) => {
+      actionDelayCustomInput.classList.remove("show");
+      actionDelayDateTimeInput.classList.remove("show");
+      if (e.target.value === "custom") {
+        actionDelayCustomInput.classList.add("show");
+        actionDelayCustomInput.focus();
+      } else if (e.target.value === "datetime") {
+        actionDelayDateTimeInput.classList.add("show");
+        if (!actionDelayDateTimeInput.value) {
+          actionDelayDateTimeInput.value = toDateTimeLocalValue(Date.now() + 5 * 60 * 1000);
+        }
+      }
+      syncActionDelayUI();
+    });
+
+    actionDelayCustomInput.addEventListener("input", syncActionDelayUI);
+    actionDelayDateTimeInput.addEventListener("change", syncActionDelayUI);
+
+    cancelActionDelayBtn.addEventListener("click", async () => {
+      const room = getActiveRoom();
+      room.scheduledAction = null;
+      actionDelaySelect.value = "0";
+      actionDelayCustomInput.value = "";
+      actionDelayCustomInput.classList.remove("show");
+      actionDelayDateTimeInput.classList.remove("show");
+      await StorageBridge.persist("schedule_cancel", { roomId: room.id });
+      refreshAllUI();
+      showToast("Scheduled action cancelled");
+    });
+
+    function getScheduledRunTimestamp() {
+      const mode = actionDelaySelect.value;
+      if (mode === "datetime") {
+        const ms = parseDateTimeLocalValue(actionDelayDateTimeInput.value);
+        return ms > Date.now() ? ms : 0;
+      }
+      let mins = 0;
+      if (mode === "custom") {
+        mins = Math.max(0, Math.min(1440, Number(actionDelayCustomInput.value) || 0));
+      } else {
+        mins = Math.max(0, Math.min(1440, Number(mode) || 0));
+      }
+      return mins > 0 ? Date.now() + mins * 60 * 1000 : 0;
+    }
+
+    function syncActionDelayUI() {
+      const room = getActiveRoom();
+      const now = Date.now();
+      if (room.scheduledAction && room.scheduledAction.runAt > now) {
+        const label = room.scheduledAction.label || room.scheduledAction.kind;
+        actionDelayStatus.textContent = `Queued: ${label} in ${formatRemaining(room.scheduledAction.runAt)}`;
+        cancelActionDelayBtn.style.display = "inline-flex";
+      } else if (actionDelaySelect.value === "datetime") {
+        const dtVal = actionDelayDateTimeInput.value;
+        actionDelayStatus.textContent = dtVal ? `At: ${dtVal.replace("T", " ")}` : "Pick Date & Time:";
+        cancelActionDelayBtn.style.display = "none";
+      } else {
+        const mins = actionDelaySelect.value === "custom"
+          ? Math.max(0, Number(actionDelayCustomInput.value) || 0)
+          : Math.max(0, Number(actionDelaySelect.value) || 0);
+        actionDelayStatus.textContent = mins > 0 ? `Run after: ${mins}m` : "Mode / All-Switch Schedule:";
+        cancelActionDelayBtn.style.display = "none";
+      }
+    }
+
+    // Editable Mode Rule Configurator (Admin & User)
+    const modeEditorBox = document.getElementById("modeEditorBox");
+    const toggleModeEditorBtn = document.getElementById("toggleModeEditorBtn");
+    const modeEditorSelect = document.getElementById("modeEditorSelect");
+    const modeEditorTitle = document.getElementById("modeEditorTitle");
+    const modeRgbPowerSelect = document.getElementById("modeRgbPowerSelect");
+    const modeRgbAnimSelect = document.getElementById("modeRgbAnimSelect");
+    const modeRgbBrightSelect = document.getElementById("modeRgbBrightSelect");
+    const modeRuleList = document.getElementById("modeRuleList");
+
+    function getEffectivePointActionForMode(room, modeKey, ch) {
+      const rule = room.modeRules[modeKey] || getDefaultModeRule(modeKey);
+      const ov = rule.pointOverrides && rule.pointOverrides[ch.name];
+      if (ov && ["on", "off", "keep"].includes(ov)) return ov;
+      const byType = rule.pointActionsByType && rule.pointActionsByType[ch.type];
+      if (byType && ["on", "off", "keep"].includes(byType)) return byType;
+      if (modeKey === "leave") return "off";
+      return "keep";
+    }
+
+    function renderModeRuleEditor() {
+      const room = getActiveRoom();
+      const modeKey = modeEditorSelect.value || "arrival";
+      const rule = room.modeRules[modeKey] || getDefaultModeRule(modeKey);
+      const roleTag = store.auth.activeRole || "user";
+
+      modeEditorTitle.textContent = `${MODE_LABELS[modeKey]} (${roleTag})`;
+      modeRgbPowerSelect.value = rule.rgb.power || "keep";
+      modeRgbAnimSelect.value = rule.rgb.mode || "keep";
+      modeRgbBrightSelect.value = rule.rgb.brightness || "keep";
+
+      modeRuleList.innerHTML = "";
+      room.channels.slice(0, MAX_POINTS_PER_GROUP).forEach((ch) => {
+        const currentAct = getEffectivePointActionForMode(room, modeKey, ch);
+        const row = document.createElement("div");
+        row.className = "mode-rule-row";
+        row.innerHTML = `
+          <span class="mode-rule-pt-name">${ch.name}</span>
+          <select class="rule-action-select" data-pt-name="${ch.name.replace(/"/g, "&quot;")}">
+            <option value="keep" ${currentAct === "keep" ? "selected" : ""}>Keep</option>
+            <option value="on" ${currentAct === "on" ? "selected" : ""}>Turn ON</option>
+            <option value="off" ${currentAct === "off" ? "selected" : ""}>Turn OFF</option>
+          </select>
+        `;
+        modeRuleList.appendChild(row);
+      });
+    }
+
+    toggleModeEditorBtn.addEventListener("click", () => {
+      modeEditorBox.classList.toggle("open");
+      if (modeEditorBox.classList.contains("open")) {
+        renderModeRuleEditor();
+      }
+    });
+
+    modeEditorSelect.addEventListener("change", renderModeRuleEditor);
+
+    document.getElementById("saveModeRuleBtn").addEventListener("click", async () => {
+      const room = getActiveRoom();
+      const modeKey = modeEditorSelect.value;
+      const nextOverrides = {};
+      modeRuleList.querySelectorAll("select[data-pt-name]").forEach((sel) => {
+        const ptName = sel.dataset.ptName;
+        nextOverrides[ptName] = sel.value;
+      });
+
+      room.modeRules[modeKey] = {
+        pointActionsByType: {},
+        pointOverrides: nextOverrides,
+        rgb: {
+          power: modeRgbPowerSelect.value,
+          mode: modeRgbAnimSelect.value,
+          brightness: modeRgbBrightSelect.value
+        }
+      };
+
+      await StorageBridge.persist("mode_rule_save", { roomId: room.id, mode: modeKey });
+      showToast(`Saved "${MODE_LABELS[modeKey]}" rule`);
+    });
+
+    document.getElementById("resetModeRuleBtn").addEventListener("click", async () => {
+      const room = getActiveRoom();
+      const modeKey = modeEditorSelect.value;
+      room.modeRules[modeKey] = getDefaultModeRule(modeKey);
+      await StorageBridge.persist("mode_rule_reset", { roomId: room.id, mode: modeKey });
+      renderModeRuleEditor();
+      showToast(`Reset "${MODE_LABELS[modeKey]}" to default`);
+    });
+
+    function executeModeNow(room, modeKey) {
+      const rule = room.modeRules[modeKey] || getDefaultModeRule(modeKey);
+
+      room.channels.forEach((ch) => {
+        const action = getEffectivePointActionForMode(room, modeKey, ch);
+        if (action === "on") {
+          ch.state = true;
+          ch.onAt = 0;
+          ch.autoOnMin = 0;
+        } else if (action === "off") {
           if (ch.locked) return;
-          if (ch.type === "light" || ch.type === "garden_light" || ch.type === "roof_light") ch.state = false;
-          if (ch.type === "rgb" || ch.type === "tv" || ch.type === "sound_box") ch.state = true;
-        });
-        room.rgb.power = true;
-        room.rgb.mode = "breathing";
-        room.rgb.brightness = 35;
-        showToast(`Scene: Movie (${room.name})`);
-      } else if (scene === "rgb_party") {
-        room.channels.forEach((ch) => {
-          if (ch.type === "rgb") ch.state = true;
-        });
-        room.rgb.power = true;
-        room.rgb.mode = "rainbow";
-        room.rgb.brightness = 95;
-        showToast(`Scene: RGB Glow (${room.name})`);
-      } else if (scene === "leave") {
-        room.channels.forEach((ch) => {
-          if (!ch.locked) {
-            ch.state = false;
-            ch.offAt = 0;
-            ch.autoOffMin = 0;
-          }
-        });
+          ch.state = false;
+          ch.offAt = 0;
+          ch.autoOffMin = 0;
+        }
+      });
+
+      if (modeKey === "arrival") {
+        const anyFanOn = room.channels.some((c) => c.type === "fan" && c.state);
+        if (anyFanOn && (!room.fan.power || room.fan.speed === 0)) {
+          room.fan.power = true;
+          room.fan.step = 3;
+          room.fan.speed = 60;
+        }
+      } else if (modeKey === "leave") {
         room.fan.power = false;
         room.fan.speed = 0;
         room.fan.step = 0;
-        showToast(`Scene: Leave (${room.name})`);
+        room.fan.offAt = 0;
+        room.fan.autoOffMin = 0;
       }
 
+      if (rule.rgb) {
+        if (rule.rgb.power === "on") {
+          room.rgb.power = true;
+          room.rgb.onAt = 0;
+          room.rgb.autoOnMin = 0;
+        }
+        if (rule.rgb.power === "off") {
+          room.rgb.power = false;
+          room.rgb.offAt = 0;
+          room.rgb.autoOffMin = 0;
+        }
+        if (rule.rgb.mode && rule.rgb.mode !== "keep") room.rgb.mode = rule.rgb.mode;
+        if (rule.rgb.brightness && rule.rgb.brightness !== "keep") {
+          room.rgb.brightness = Math.max(0, Math.min(100, Number(rule.rgb.brightness) || 80));
+        }
+      }
+    }
+
+    function executeAllOnNow(room) {
+      room.channels.slice(0, MAX_POINTS_PER_GROUP).forEach((c) => {
+        c.state = true;
+        c.onAt = 0;
+        c.autoOnMin = 0;
+      });
+    }
+
+    function executeAllOffNow(room) {
+      let skippedLocked = 0;
+      room.channels.slice(0, MAX_POINTS_PER_GROUP).forEach((c) => {
+        if (c.locked && c.state) {
+          skippedLocked += 1;
+          return;
+        }
+        c.state = false;
+        c.offAt = 0;
+        c.autoOffMin = 0;
+      });
+      room.fan.power = false;
+      room.fan.speed = 0;
+      room.fan.step = 0;
+      room.fan.offAt = 0;
+      room.fan.autoOffMin = 0;
+      return skippedLocked;
+    }
+
+    // Run Mode Handler (Immediate, Delay, or Date-Time)
+    document.getElementById("scenesStrip").addEventListener("click", async (e) => {
+      const btn = e.target.closest(".scene-pill");
+      if (!btn) return;
+      const modeKey = btn.dataset.scene;
+      const room = getActiveRoom();
+      const runAt = getScheduledRunTimestamp();
+
+      if (actionDelaySelect.value === "datetime" && !runAt) {
+        showToast("Select a future Date & Time");
+        return;
+      }
+
+      if (runAt > Date.now()) {
+        room.scheduledAction = {
+          kind: "mode",
+          modeKey,
+          label: MODE_LABELS[modeKey],
+          runAt
+        };
+        refreshAllUI();
+        await StorageBridge.persist("mode_scheduled", { roomId: room.id, scene: modeKey, runAt });
+        showToast(`${MODE_LABELS[modeKey]} scheduled`);
+        return;
+      }
+
+      room.scheduledAction = null;
+      executeModeNow(room, modeKey);
       refreshAllUI();
-      await StorageBridge.persist("scene_run", { roomId: room.id, scene });
+      await StorageBridge.persist("scene_run", { roomId: room.id, scene: modeKey });
+      showToast(`Mode: ${MODE_LABELS[modeKey]} (${room.name})`);
     });
 
     // Add Point inside Active Group (Admin Only, Max 14)
@@ -2537,14 +3175,17 @@
         state: false,
         locked: false,
         autoOffMin: 0,
-        offAt: 0
+        offAt: 0,
+        autoOnMin: 0,
+        onAt: 0
       });
       await StorageBridge.persist("point_add", { roomId: room.id, name: finalName });
       renderSwitches();
+      if (modeEditorBox.classList.contains("open")) renderModeRuleEditor();
       showToast(`Added "${finalName}" (Local)`);
     });
 
-    // Compact Active Now Grid + Wattage + Dynamic Cards
+    // Compact Active & Scheduled Grid + Wattage + Dynamic Cards
     const switchGrid = document.getElementById("switchGrid");
     const activeCountBadge = document.getElementById("activeCountBadge");
     const activeChipsRow = document.getElementById("activeChipsRow");
@@ -2553,43 +3194,85 @@
     const roomLoadBadge = document.getElementById("roomLoadBadge");
     const livePulseDot = document.getElementById("livePulseDot");
 
-    function formatRemaining(offAt) {
-      const remSec = Math.max(0, Math.ceil((offAt - Date.now()) / 1000));
-      const m = Math.floor(remSec / 60);
-      const s = remSec % 60;
-      return `${m}:${String(s).padStart(2, "0")}`;
-    }
-
     function renderActiveNowPanel(room, pts) {
       activeRoomPill.textContent = room.name;
+      const now = Date.now();
       const onItems = [];
       let totalWatts = 0;
 
       pts.forEach((ch) => {
-        if (!ch.state) return;
         const pType = POINT_TYPES.includes(ch.type) ? ch.type : "light";
         const meta = TYPE_META[pType];
-        totalWatts += meta.watts || 25;
-        const timerTag = ch.offAt > Date.now() ? ` • ${formatRemaining(ch.offAt)}` : ` • ${meta.activeText}`;
-        onItems.push({
-          label: ch.name,
-          badgeText: timerTag.replace(/^ • /, ""),
-          icon: meta.icon,
-          animClass: meta.animClass,
-          color: meta.color,
-          glow: meta.glow
-        });
+        if (ch.state) {
+          totalWatts += meta.watts || 25;
+          const offTag = ch.offAt > now ? `Off ${formatRemaining(ch.offAt)}` : meta.activeText;
+          onItems.push({
+            label: ch.name,
+            badgeText: offTag,
+            icon: meta.icon,
+            animClass: meta.animClass,
+            color: meta.color,
+            glow: meta.glow,
+            scheduled: false
+          });
+        } else if (ch.onAt > now) {
+          onItems.push({
+            label: ch.name,
+            badgeText: `ON ${formatRemaining(ch.onAt)}`,
+            icon: meta.icon,
+            animClass: "",
+            color: "#fbbf24",
+            glow: "rgba(251, 191, 36, 0.35)",
+            scheduled: true
+          });
+        }
       });
 
       if (room.fan.power && room.fan.speed > 0) {
         totalWatts += Math.round((room.fan.speed / 100) * 75);
+        const fanTag = room.fan.offAt > now ? `Off ${formatRemaining(room.fan.offAt)}` : `S${room.fan.step}`;
         onItems.push({
           label: `Fan ${room.fan.speed}%`,
-          badgeText: `S${room.fan.step}`,
+          badgeText: fanTag,
           icon: ICONS.fan,
           animClass: "anim-spin",
           color: "#38bdf8",
-          glow: "rgba(56, 189, 248, 0.45)"
+          glow: "rgba(56, 189, 248, 0.45)",
+          scheduled: false
+        });
+      } else if (room.fan.onAt > now) {
+        onItems.push({
+          label: "Fan",
+          badgeText: `ON ${formatRemaining(room.fan.onAt)}`,
+          icon: ICONS.fan,
+          animClass: "",
+          color: "#fbbf24",
+          glow: "rgba(251, 191, 36, 0.35)",
+          scheduled: true
+        });
+      }
+
+      if (room.rgb.onAt > now && !room.rgb.power) {
+        onItems.push({
+          label: "RGB Strip",
+          badgeText: `ON ${formatRemaining(room.rgb.onAt)}`,
+          icon: ICONS.rgb,
+          animClass: "",
+          color: "#fbbf24",
+          glow: "rgba(251, 191, 36, 0.35)",
+          scheduled: true
+        });
+      }
+
+      if (room.scheduledAction && room.scheduledAction.runAt > now) {
+        onItems.push({
+          label: room.scheduledAction.label || "Action",
+          badgeText: `In ${formatRemaining(room.scheduledAction.runAt)}`,
+          icon: ICONS.bell,
+          animClass: "",
+          color: "#fbbf24",
+          glow: "rgba(251, 191, 36, 0.35)",
+          scheduled: true
         });
       }
 
@@ -2606,7 +3289,7 @@
       activeChipsRow.innerHTML = onItems
         .map(
           (item) => `
-          <div class="live-on-chip ${item.animClass}" style="--chip-color:${item.color};--chip-glow:${item.glow};">
+          <div class="live-on-chip ${item.animClass} ${item.scheduled ? "scheduled" : ""}" style="--chip-color:${item.color};--chip-glow:${item.glow};">
             <span class="live-chip-icon">${item.icon}</span>
             <span class="live-chip-text">${item.label}</span>
             <span class="live-chip-tag">${item.badgeText}</span>
@@ -2622,11 +3305,13 @@
       const totalPts = pts.length;
       const onCount = pts.filter((c) => c.state).length;
       const adminRole = isAdminUser();
+      const now = Date.now();
 
       activeCountBadge.textContent = `${onCount} / ${totalPts} ON`;
       document.getElementById("menuOnBadge").textContent = `${onCount} ON`;
 
       renderActiveNowPanel(room, pts);
+      syncActionDelayUI();
 
       const addBtn = document.getElementById("addPointBtn");
       const canAdd = adminRole && totalPts < MAX_POINTS_PER_GROUP;
@@ -2653,7 +3338,8 @@
         const pType = POINT_TYPES.includes(ch.type) ? ch.type : "light";
         const meta = TYPE_META[pType];
         const isLocked = Boolean(ch.locked);
-        const hasTimer = ch.state && ch.offAt > Date.now();
+        const hasOffTimer = ch.state && ch.offAt > now;
+        const hasOnTimer = !ch.state && ch.onAt > now;
 
         const card = document.createElement("div");
         card.className = `ch-card type-${pType} ${ch.state ? "is-on" : ""}`;
@@ -2664,21 +3350,35 @@
           .map((t) => `<option value="${t}" ${t === pType ? "selected" : ""}>${TYPE_META[t].label}</option>`)
           .join("");
 
-        const timerOptions = [
-          { v: 0, t: "Timer" },
-          { v: 5, t: "5m" },
-          { v: 15, t: "15m" },
-          { v: 30, t: "30m" },
-          { v: 60, t: "1h" }
+        const offTimerOptions = [
+          { v: 0, t: "Off: None" },
+          { v: 1, t: "Off 1m" },
+          { v: 5, t: "Off 5m" },
+          { v: 15, t: "Off 15m" },
+          { v: 30, t: "Off 30m" },
+          { v: 60, t: "Off 1h" }
         ]
           .map((o) => `<option value="${o.v}" ${Number(ch.autoOffMin) === o.v ? "selected" : ""}>${o.t}</option>`)
           .join("");
 
-        const statusLabel = !ch.state
-          ? "OFF"
-          : hasTimer
+        const onTimerOptions = [
+          { v: 0, t: "ON: None" },
+          { v: 1, t: "ON 1m" },
+          { v: 5, t: "ON 5m" },
+          { v: 15, t: "ON 15m" },
+          { v: 30, t: "ON 30m" },
+          { v: 60, t: "ON 1h" }
+        ]
+          .map((o) => `<option value="${o.v}" ${Number(ch.autoOnMin) === o.v ? "selected" : ""}>${o.t}</option>`)
+          .join("");
+
+        const statusLabel = ch.state
+          ? hasOffTimer
             ? `${meta.activeText} ${formatRemaining(ch.offAt)}`
-            : meta.activeText;
+            : meta.activeText
+          : hasOnTimer
+            ? `ON ${formatRemaining(ch.onAt)}`
+            : "OFF";
 
         card.innerHTML = `
           <div class="ch-top">
@@ -2707,21 +3407,32 @@
           <div class="ch-controls-row">
             ${adminRole ? `<select class="type-select" title="Select point type">${typeOptions}</select>` : ""}
             <div class="ch-status-line">
-              <span class="ch-type-short">${meta.label}</span>
-              <select class="timer-select ${hasTimer ? "running" : ""}" title="Auto-off timer">${timerOptions}</select>
+              <select class="timer-select ${hasOffTimer ? "running" : ""}" title="Auto-OFF timer">${offTimerOptions}</select>
+              <select class="timer-select ${hasOnTimer ? "running" : ""}" title="Scheduled ON timer">${onTimerOptions}</select>
               <span class="ch-state">${statusLabel}</span>
             </div>
+            <input type="datetime-local" class="card-dt-input" title="Schedule ON at Date & Time" value="${toDateTimeLocalValue(ch.onAt)}" />
           </div>
         `;
 
         const editBtn = card.querySelector(".edit-name-btn");
         if (editBtn) {
           editBtn.addEventListener("click", async () => {
+            const oldName = ch.name;
             const updated = prompt(`New name for PT-${idx + 1}:`, ch.name);
             if (updated && updated.trim()) {
-              ch.name = updated.trim();
+              const nextName = updated.trim();
+              MODE_KEYS.forEach((mk) => {
+                const ov = room.modeRules[mk]?.pointOverrides;
+                if (ov && Object.prototype.hasOwnProperty.call(ov, oldName)) {
+                  ov[nextName] = ov[oldName];
+                  delete ov[oldName];
+                }
+              });
+              ch.name = nextName;
               await StorageBridge.persist("point_rename", { roomId: room.id, id: idx + 1, name: ch.name });
               renderSwitches();
+              if (modeEditorBox.classList.contains("open")) renderModeRuleEditor();
               showToast(`PT-${idx + 1} renamed`);
             }
           });
@@ -2771,21 +3482,71 @@
           });
         }
 
-        const timerSel = card.querySelector(".timer-select");
-        if (timerSel) {
-          timerSel.addEventListener("change", async (e) => {
+        const timerEls = card.querySelectorAll(".timer-select");
+        const offTimerSel = timerEls[0];
+        const onTimerSel = timerEls[1];
+        const cardDtInput = card.querySelector(".card-dt-input");
+
+        if (offTimerSel) {
+          offTimerSel.addEventListener("change", async (e) => {
             const mins = Number(e.target.value) || 0;
             ch.autoOffMin = mins;
             if (mins > 0) {
               ch.state = true;
+              ch.onAt = 0;
+              ch.autoOnMin = 0;
               ch.offAt = Date.now() + mins * 60 * 1000;
               showToast(`Auto-OFF in ${mins}m`);
             } else {
               ch.offAt = 0;
-              showToast("Timer cleared");
+              showToast("Auto-OFF cleared");
             }
             renderSwitches();
-            await StorageBridge.persist("point_timer", { roomId: room.id, id: idx + 1, autoOffMin: mins });
+            await StorageBridge.persist("point_off_timer", { roomId: room.id, id: idx + 1, autoOffMin: mins });
+          });
+        }
+
+        if (onTimerSel) {
+          onTimerSel.addEventListener("change", async (e) => {
+            const mins = Number(e.target.value) || 0;
+            ch.autoOnMin = mins;
+            if (mins > 0) {
+              ch.state = false;
+              ch.offAt = 0;
+              ch.autoOffMin = 0;
+              ch.onAt = Date.now() + mins * 60 * 1000;
+              showToast(`Scheduled ON in ${mins}m`);
+            } else {
+              ch.onAt = 0;
+              showToast("Scheduled ON cleared");
+            }
+            renderSwitches();
+            await StorageBridge.persist("point_on_timer", { roomId: room.id, id: idx + 1, autoOnMin: mins });
+          });
+        }
+
+        if (cardDtInput) {
+          cardDtInput.addEventListener("change", async (e) => {
+            const targetMs = parseDateTimeLocalValue(e.target.value);
+            if (!targetMs) {
+              ch.onAt = 0;
+              ch.autoOnMin = 0;
+              renderSwitches();
+              await StorageBridge.persist("point_on_dt_clear", { roomId: room.id, id: idx + 1 });
+              return;
+            }
+            if (targetMs <= Date.now()) {
+              showToast("Pick a future Date & Time");
+              return;
+            }
+            ch.state = false;
+            ch.offAt = 0;
+            ch.autoOffMin = 0;
+            ch.autoOnMin = 0;
+            ch.onAt = targetMs;
+            renderSwitches();
+            await StorageBridge.persist("point_on_dt", { roomId: room.id, id: idx + 1, onAt: targetMs });
+            showToast(`Scheduled ON at ${e.target.value.replace("T", " ")}`);
           });
         }
 
@@ -2799,6 +3560,7 @@
             room.channels.splice(idx, 1);
             await StorageBridge.persist("point_delete", { roomId: room.id, index: idx });
             renderSwitches();
+            if (modeEditorBox.classList.contains("open")) renderModeRuleEditor();
             showToast("Point removed");
           });
         }
@@ -2813,8 +3575,12 @@
           if (!ch.state) {
             ch.offAt = 0;
             ch.autoOffMin = 0;
-          } else if (ch.autoOffMin > 0) {
-            ch.offAt = Date.now() + ch.autoOffMin * 60 * 1000;
+          } else {
+            ch.onAt = 0;
+            ch.autoOnMin = 0;
+            if (ch.autoOffMin > 0) {
+              ch.offAt = Date.now() + ch.autoOffMin * 60 * 1000;
+            }
           }
           renderSwitches();
           await StorageBridge.persist("channel_toggle", { roomId: room.id, id: idx + 1, type: ch.type, state: ch.state });
@@ -2824,10 +3590,12 @@
       });
     }
 
-    // Auto-Off Timer Tick Every Second
+    // Master 1-Second Timer & Date-Time Engine
     setInterval(async () => {
       let changed = false;
       const now = Date.now();
+      const events = [];
+
       store.rooms.forEach((room) => {
         room.channels.forEach((ch) => {
           if (ch.state && ch.offAt > 0 && now >= ch.offAt) {
@@ -2835,24 +3603,109 @@
             ch.offAt = 0;
             ch.autoOffMin = 0;
             changed = true;
+            events.push(`${ch.name} OFF`);
+          } else if (!ch.state && ch.onAt > 0 && now >= ch.onAt) {
+            ch.state = true;
+            ch.onAt = 0;
+            ch.autoOnMin = 0;
+            if (ch.autoOffMin > 0) {
+              ch.offAt = now + ch.autoOffMin * 60 * 1000;
+            }
+            changed = true;
+            events.push(`${ch.name} ON`);
           }
         });
+
+        if (room.fan.power && room.fan.offAt > 0 && now >= room.fan.offAt) {
+          room.fan.power = false;
+          room.fan.speed = 0;
+          room.fan.step = 0;
+          room.fan.offAt = 0;
+          room.fan.autoOffMin = 0;
+          changed = true;
+          events.push("Fan OFF");
+        } else if (!room.fan.power && room.fan.onAt > 0 && now >= room.fan.onAt) {
+          room.fan.power = true;
+          room.fan.step = room.fan.step > 0 ? room.fan.step : 3;
+          room.fan.speed = room.fan.speed > 0 ? room.fan.speed : room.fan.step * 20;
+          room.fan.onAt = 0;
+          room.fan.autoOnMin = 0;
+          if (room.fan.autoOffMin > 0) {
+            room.fan.offAt = now + room.fan.autoOffMin * 60 * 1000;
+          }
+          changed = true;
+          events.push("Fan ON");
+        }
+
+        if (room.rgb.power && room.rgb.offAt > 0 && now >= room.rgb.offAt) {
+          room.rgb.power = false;
+          room.rgb.offAt = 0;
+          room.rgb.autoOffMin = 0;
+          changed = true;
+          events.push("RGB OFF");
+        } else if (!room.rgb.power && room.rgb.onAt > 0 && now >= room.rgb.onAt) {
+          room.rgb.power = true;
+          room.rgb.onAt = 0;
+          room.rgb.autoOnMin = 0;
+          if (room.rgb.autoOffMin > 0) {
+            room.rgb.offAt = now + room.rgb.autoOffMin * 60 * 1000;
+          }
+          changed = true;
+          events.push("RGB ON");
+        }
+
+        if (room.scheduledAction && room.scheduledAction.runAt > 0 && now >= room.scheduledAction.runAt) {
+          const act = room.scheduledAction;
+          room.scheduledAction = null;
+          if (act.kind === "mode") {
+            executeModeNow(room, act.modeKey);
+            events.push(`${act.label} run`);
+          } else if (act.kind === "all_on") {
+            executeAllOnNow(room);
+            events.push("All ON run");
+          } else if (act.kind === "all_off") {
+            executeAllOffNow(room);
+            events.push("All OFF run");
+          }
+          changed = true;
+        }
       });
+
       if (changed) {
         StorageBridge.saveLocal();
-        renderSwitches();
-        showToast("Auto-OFF timer completed");
+        if (store.auth.loggedIn) {
+          refreshAllUI();
+          showToast(events[0] || "Schedule executed");
+        }
       } else if (store.auth.loggedIn) {
         const room = getActiveRoom();
-        if (room.channels.some((c) => c.state && c.offAt > now)) {
-          renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
-        }
+        renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+        syncActionDelayUI();
+        syncFanUI();
+        syncRgbUI();
       }
     }, 1000);
 
     document.getElementById("roomAllOnBtn").addEventListener("click", async () => {
       const room = getActiveRoom();
-      room.channels.slice(0, MAX_POINTS_PER_GROUP).forEach((c) => (c.state = true));
+      const runAt = getScheduledRunTimestamp();
+      if (actionDelaySelect.value === "datetime" && !runAt) {
+        showToast("Select a future Date & Time");
+        return;
+      }
+      if (runAt > Date.now()) {
+        room.scheduledAction = {
+          kind: "all_on",
+          label: "All ON",
+          runAt
+        };
+        refreshAllUI();
+        await StorageBridge.persist("all_on_scheduled", { roomId: room.id, runAt });
+        showToast("All ON scheduled");
+        return;
+      }
+      room.scheduledAction = null;
+      executeAllOnNow(room);
       refreshAllUI();
       await StorageBridge.persist("room_all_on", { roomId: room.id });
       showToast(`All ON (${room.name})`);
@@ -2860,33 +3713,44 @@
 
     document.getElementById("allOffBtn").addEventListener("click", async () => {
       const room = getActiveRoom();
-      let skippedLocked = 0;
-      room.channels.slice(0, MAX_POINTS_PER_GROUP).forEach((c) => {
-        if (c.locked && c.state) {
-          skippedLocked += 1;
-          return;
-        }
-        c.state = false;
-        c.offAt = 0;
-        c.autoOffMin = 0;
-      });
-      room.fan.power = false;
-      room.fan.speed = 0;
-      room.fan.step = 0;
+      const runAt = getScheduledRunTimestamp();
+      if (actionDelaySelect.value === "datetime" && !runAt) {
+        showToast("Select a future Date & Time");
+        return;
+      }
+      if (runAt > Date.now()) {
+        room.scheduledAction = {
+          kind: "all_off",
+          label: "All OFF",
+          runAt
+        };
+        refreshAllUI();
+        await StorageBridge.persist("all_off_scheduled", { roomId: room.id, runAt });
+        showToast("All OFF scheduled");
+        return;
+      }
+      room.scheduledAction = null;
+      const skippedLocked = executeAllOffNow(room);
       refreshAllUI();
       await StorageBridge.persist("all_off", { roomId: room.id });
       showToast(skippedLocked ? `All OFF (${skippedLocked} locked kept ON)` : `All OFF (${room.name})`);
     });
 
-    // Fan Controls + Blade Animation
+    // Fan Controls + Blade Animation + Timers + Date-Time
     const fanPowerToggle = document.getElementById("fanPowerToggle");
     const fanSpeedSlider = document.getElementById("fanSpeedSlider");
     const fanStepButtons = document.querySelectorAll(".step-btn");
     const fanBladesGroup = document.getElementById("fanBladesGroup");
+    const fanAutoOffSelect = document.getElementById("fanAutoOffSelect");
+    const fanAutoOffCustom = document.getElementById("fanAutoOffCustom");
+    const fanAutoOffStatus = document.getElementById("fanAutoOffStatus");
+    const fanOnDateTimeInput = document.getElementById("fanOnDateTimeInput");
+    const fanOnAtStatus = document.getElementById("fanOnAtStatus");
 
     function syncFanUI() {
       const room = getActiveRoom();
-      const { power, speed, step } = room.fan;
+      const { power, speed, step, offAt, onAt } = room.fan;
+      const now = Date.now();
       const anyFanPointOn = room.channels
         .slice(0, MAX_POINTS_PER_GROUP)
         .some((c) => (c.type === "fan" || c.type === "air_cooler") && c.state);
@@ -2899,6 +3763,12 @@
       document.getElementById("fanPercentLabel").textContent =
         activeSpeed > 0 ? `${activeSpeed}% Speed • Blades Spinning` : "0% Speed • Blades Stopped";
       document.getElementById("menuFanBadge").textContent = `${activeSpeed}%`;
+
+      fanAutoOffStatus.textContent = power && offAt > now ? `Auto-OFF in ${formatRemaining(offAt)}` : "Auto-OFF: None";
+      fanOnAtStatus.textContent = !power && onAt > now ? `Turns ON in ${formatRemaining(onAt)}` : "Schedule ON: None";
+      if (document.activeElement !== fanOnDateTimeInput) {
+        fanOnDateTimeInput.value = onAt > now ? toDateTimeLocalValue(onAt) : "";
+      }
 
       fanStepButtons.forEach((btn) => {
         btn.classList.toggle("active", Number(btn.dataset.step) === step);
@@ -2913,12 +3783,71 @@
       }
     }
 
+    bindTimerSelectWithCustom(fanAutoOffSelect, fanAutoOffCustom, async (mins) => {
+      const room = getActiveRoom();
+      room.fan.autoOffMin = mins;
+      if (mins > 0) {
+        room.fan.power = true;
+        if (room.fan.speed === 0) {
+          room.fan.step = 3;
+          room.fan.speed = 60;
+        }
+        room.fan.onAt = 0;
+        room.fan.autoOnMin = 0;
+        room.fan.offAt = Date.now() + mins * 60 * 1000;
+        showToast(`Fan Auto-OFF in ${mins}m`);
+      } else {
+        room.fan.offAt = 0;
+        showToast("Fan Auto-OFF cleared");
+      }
+      syncFanUI();
+      renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+      await StorageBridge.persist("fan_off_timer", { roomId: room.id, mins });
+    });
+
+    fanOnDateTimeInput.addEventListener("change", async (e) => {
+      const room = getActiveRoom();
+      const targetMs = parseDateTimeLocalValue(e.target.value);
+      if (!targetMs) return;
+      if (targetMs <= Date.now()) {
+        showToast("Pick a future Date & Time");
+        return;
+      }
+      room.fan.power = false;
+      room.fan.offAt = 0;
+      room.fan.autoOffMin = 0;
+      room.fan.autoOnMin = 0;
+      room.fan.onAt = targetMs;
+      syncFanUI();
+      renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+      await StorageBridge.persist("fan_on_dt", { roomId: room.id, onAt: targetMs });
+      showToast(`Fan scheduled ON at ${e.target.value.replace("T", " ")}`);
+    });
+
+    document.getElementById("clearFanOnDtBtn").addEventListener("click", async () => {
+      const room = getActiveRoom();
+      room.fan.onAt = 0;
+      room.fan.autoOnMin = 0;
+      fanOnDateTimeInput.value = "";
+      syncFanUI();
+      renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+      await StorageBridge.persist("fan_on_dt_clear", { roomId: room.id });
+      showToast("Fan schedule cleared");
+    });
+
     fanPowerToggle.addEventListener("change", async (e) => {
       const room = getActiveRoom();
       room.fan.power = e.target.checked;
-      if (room.fan.power && room.fan.speed === 0) {
-        room.fan.step = 3;
-        room.fan.speed = 60;
+      if (room.fan.power) {
+        room.fan.onAt = 0;
+        room.fan.autoOnMin = 0;
+        if (room.fan.speed === 0) {
+          room.fan.step = 3;
+          room.fan.speed = 60;
+        }
+      } else {
+        room.fan.offAt = 0;
+        room.fan.autoOffMin = 0;
       }
       syncFanUI();
       renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
@@ -2932,6 +3861,10 @@
         room.fan.step = step;
         room.fan.speed = step * 20;
         room.fan.power = step > 0;
+        if (room.fan.power) {
+          room.fan.onAt = 0;
+          room.fan.autoOnMin = 0;
+        }
         syncFanUI();
         renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
         await StorageBridge.persist("fan_update", { roomId: room.id, fan: room.fan });
@@ -2944,12 +3877,16 @@
       room.fan.speed = speed;
       room.fan.step = speed === 0 ? 0 : Math.min(5, Math.ceil(speed / 20));
       room.fan.power = speed > 0;
+      if (room.fan.power) {
+        room.fan.onAt = 0;
+        room.fan.autoOnMin = 0;
+      }
       syncFanUI();
       renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
       await StorageBridge.persist("fan_update", { roomId: room.id, fan: room.fan });
     });
 
-    // RGB Animation Engine
+    // RGB Animation Engine + Timers + Date-Time
     const LED_COUNT = 16;
     const ledStrip = document.getElementById("ledStrip");
     const pixels = [];
@@ -3030,10 +3967,17 @@
     const rgbColorPicker = document.getElementById("rgbColorPicker");
     const rgbBrightSlider = document.getElementById("rgbBrightSlider");
     const rgbSpeedSlider = document.getElementById("rgbSpeedSlider");
+    const rgbAutoOffSelect = document.getElementById("rgbAutoOffSelect");
+    const rgbAutoOffCustom = document.getElementById("rgbAutoOffCustom");
+    const rgbAutoOffStatus = document.getElementById("rgbAutoOffStatus");
+    const rgbOnDateTimeInput = document.getElementById("rgbOnDateTimeInput");
+    const rgbOnAtStatus = document.getElementById("rgbOnAtStatus");
 
     function syncRgbUI() {
       const room = getActiveRoom();
-      const { power, mode, color, brightness, speed } = room.rgb;
+      const { power, mode, color, brightness, speed, offAt, onAt } = room.rgb;
+      const now = Date.now();
+
       rgbPowerToggle.checked = power;
       rgbColorPicker.value = color;
       rgbBrightSlider.value = brightness;
@@ -3045,15 +3989,77 @@
       document.getElementById("rgbSpeedVal").textContent = `${speed}%`;
       document.getElementById("menuRgbBadge").textContent = power ? "ON" : "OFF";
 
+      rgbAutoOffStatus.textContent = power && offAt > now ? `Auto-OFF in ${formatRemaining(offAt)}` : "Auto-OFF: None";
+      rgbOnAtStatus.textContent = !power && onAt > now ? `Turns ON in ${formatRemaining(onAt)}` : "Schedule ON: None";
+      if (document.activeElement !== rgbOnDateTimeInput) {
+        rgbOnDateTimeInput.value = onAt > now ? toDateTimeLocalValue(onAt) : "";
+      }
+
       document.querySelectorAll(".mode-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.mode === mode);
       });
     }
 
+    bindTimerSelectWithCustom(rgbAutoOffSelect, rgbAutoOffCustom, async (mins) => {
+      const room = getActiveRoom();
+      room.rgb.autoOffMin = mins;
+      if (mins > 0) {
+        room.rgb.power = true;
+        room.rgb.onAt = 0;
+        room.rgb.autoOnMin = 0;
+        room.rgb.offAt = Date.now() + mins * 60 * 1000;
+        showToast(`RGB Auto-OFF in ${mins}m`);
+      } else {
+        room.rgb.offAt = 0;
+        showToast("RGB Auto-OFF cleared");
+      }
+      syncRgbUI();
+      renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+      await StorageBridge.persist("rgb_off_timer", { roomId: room.id, mins });
+    });
+
+    rgbOnDateTimeInput.addEventListener("change", async (e) => {
+      const room = getActiveRoom();
+      const targetMs = parseDateTimeLocalValue(e.target.value);
+      if (!targetMs) return;
+      if (targetMs <= Date.now()) {
+        showToast("Pick a future Date & Time");
+        return;
+      }
+      room.rgb.power = false;
+      room.rgb.offAt = 0;
+      room.rgb.autoOffMin = 0;
+      room.rgb.autoOnMin = 0;
+      room.rgb.onAt = targetMs;
+      syncRgbUI();
+      renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+      await StorageBridge.persist("rgb_on_dt", { roomId: room.id, onAt: targetMs });
+      showToast(`RGB scheduled ON at ${e.target.value.replace("T", " ")}`);
+    });
+
+    document.getElementById("clearRgbOnDtBtn").addEventListener("click", async () => {
+      const room = getActiveRoom();
+      room.rgb.onAt = 0;
+      room.rgb.autoOnMin = 0;
+      rgbOnDateTimeInput.value = "";
+      syncRgbUI();
+      renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+      await StorageBridge.persist("rgb_on_dt_clear", { roomId: room.id });
+      showToast("RGB schedule cleared");
+    });
+
     rgbPowerToggle.addEventListener("change", async (e) => {
       const room = getActiveRoom();
       room.rgb.power = e.target.checked;
+      if (room.rgb.power) {
+        room.rgb.onAt = 0;
+        room.rgb.autoOnMin = 0;
+      } else {
+        room.rgb.offAt = 0;
+        room.rgb.autoOffMin = 0;
+      }
       syncRgbUI();
+      renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
       await StorageBridge.persist("rgb_update", { roomId: room.id, rgb: room.rgb });
     });
 
@@ -3103,6 +4109,9 @@
       renderSwitches();
       syncFanUI();
       syncRgbUI();
+      if (modeEditorBox.classList.contains("open")) {
+        renderModeRuleEditor();
+      }
     }
 
     StorageBridge.saveLocal();
