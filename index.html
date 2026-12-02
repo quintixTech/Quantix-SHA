@@ -501,22 +501,22 @@
     .badge {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       color: #cbd5e1;
       white-space: nowrap;
     }
 
-    /* Enhanced Active Now Card (Top SVG Box Removed) */
+    /* Clean Compact Active Now Card (No Top SVG Box, Side-by-Side Grid Chips) */
     .active-hero-card {
-      background: linear-gradient(145deg, rgba(20, 33, 52, 0.97), rgba(10, 17, 28, 0.99));
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: linear-gradient(150deg, rgba(19, 31, 49, 0.97), rgba(10, 16, 27, 0.99));
+      border: 1px solid rgba(56, 189, 248, 0.24);
       border-radius: 18px;
-      padding: 13px 14px;
+      padding: 12px;
       margin-bottom: 14px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
     }
 
     .active-hero-top {
@@ -530,8 +530,8 @@
     .active-hero-title {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.76rem;
+      gap: 7px;
+      font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -557,23 +557,26 @@
       font-size: 0.72rem;
       font-weight: 700;
       color: #cbd5e1;
-      background: rgba(30, 45, 66, 0.85);
+      background: rgba(27, 40, 60, 0.9);
       border: 1px solid rgba(148, 163, 184, 0.16);
       padding: 3px 9px;
       border-radius: 999px;
+      max-width: 145px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .active-chips-row {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      align-items: center;
-      min-height: 34px;
+      align-items: stretch;
     }
 
     .idle-chip {
-      width: 100%;
-      font-size: 0.78rem;
+      grid-column: 1 / -1;
+      font-size: 0.77rem;
       color: var(--muted);
       background: rgba(15, 23, 36, 0.75);
       border: 1px dashed rgba(148, 163, 184, 0.18);
@@ -583,22 +586,39 @@
     }
 
     .live-on-chip {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(24, 37, 56, 0.98), rgba(14, 22, 35, 0.98));
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(24, 37, 56, 0.98), rgba(13, 21, 34, 0.98));
       border: 1px solid var(--chip-color, #38bdf8);
-      box-shadow: 0 0 14px var(--chip-glow, rgba(56, 189, 248, 0.3));
-      font-size: 0.76rem;
+      box-shadow: 0 0 12px var(--chip-glow, rgba(56, 189, 248, 0.25));
+      font-size: 0.73rem;
       font-weight: 700;
       color: #f8fafc;
-      animation: chipAppear 0.22s ease-out;
+      min-width: 0;
+      animation: chipAppear 0.2s ease-out;
+    }
+
+    .live-chip-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .live-chip-tag {
+      opacity: 0.85;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--chip-color, #7dd3fc);
+      flex-shrink: 0;
     }
 
     @keyframes chipAppear {
-      from { opacity: 0; transform: scale(0.92); }
+      from { opacity: 0; transform: scale(0.94); }
       to { opacity: 1; transform: scale(1); }
     }
 
@@ -608,6 +628,7 @@
       display: inline-grid;
       place-items: center;
       color: var(--chip-color, #38bdf8);
+      flex-shrink: 0;
     }
 
     .live-chip-icon svg {
@@ -629,7 +650,7 @@
     }
 
     .live-on-chip.anim-rgb {
-      animation: rgbBorderCycle 2.8s linear infinite, chipAppear 0.22s ease-out;
+      animation: rgbBorderCycle 2.8s linear infinite, chipAppear 0.2s ease-out;
     }
 
     .live-on-chip.anim-rgb .live-chip-icon {
@@ -637,12 +658,12 @@
     }
 
     .live-on-chip.anim-pulse {
-      animation: chipPulseGlow 1.3s ease-in-out infinite, chipAppear 0.22s ease-out;
+      animation: chipPulseGlow 1.3s ease-in-out infinite, chipAppear 0.2s ease-out;
     }
 
     @keyframes chipPulseGlow {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+      50% { transform: scale(1.02); }
     }
 
     /* Switches 2-Column Grid + Type Animations */
@@ -1403,7 +1424,7 @@
   </aside>
 
   <main class="container">
-    <!-- VIEW 1: ENHANCED ACTIVE NOW PANEL + DYNAMIC POINTS -->
+    <!-- VIEW 1: COMPACT ACTIVE NOW GRID + DYNAMIC POINTS -->
     <section id="view-switches" class="view active">
       <div class="active-hero-card">
         <div class="active-hero-top">
@@ -1620,7 +1641,7 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_admin_room_full_v22";
+    const STORAGE_KEY = "quantix_admin_room_full_v23";
     const MAX_POINTS_PER_GROUP = 14;
     const MAX_ROOMS = 12;
 
@@ -2254,7 +2275,7 @@
       showToast(`Added "${finalName}" (Local)`);
     });
 
-    // Enhanced Active Now Panel + Dynamic Cards
+    // Compact Active Now Grid + Dynamic Cards
     const switchGrid = document.getElementById("switchGrid");
     const activeCountBadge = document.getElementById("activeCountBadge");
     const activeChipsRow = document.getElementById("activeChipsRow");
@@ -2281,8 +2302,8 @@
 
       if (room.fan.power && room.fan.speed > 0) {
         onItems.push({
-          label: `Fan Speed ${room.fan.speed}%`,
-          badgeText: `STEP ${room.fan.step}`,
+          label: `Fan ${room.fan.speed}%`,
+          badgeText: `S${room.fan.step}`,
           icon: ICONS.fan,
           animClass: "anim-spin",
           color: "#38bdf8",
@@ -2302,11 +2323,11 @@
       activeChipsRow.innerHTML = onItems
         .map(
           (item) => `
-          <span class="live-on-chip ${item.animClass}" style="--chip-color:${item.color};--chip-glow:${item.glow};">
+          <div class="live-on-chip ${item.animClass}" style="--chip-color:${item.color};--chip-glow:${item.glow};">
             <span class="live-chip-icon">${item.icon}</span>
-            <span>${item.label}</span>
-            <span style="opacity:0.78;font-size:0.68rem;">• ${item.badgeText}</span>
-          </span>
+            <span class="live-chip-text">${item.label}</span>
+            <span class="live-chip-tag">${item.badgeText}</span>
+          </div>
         `
         )
         .join("");
