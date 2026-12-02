@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Role Locked Points</title>
+  <title>Quantix Smart Home — Sleek & User Friendly</title>
   <style>
     :root {
-      --bg: #0b1017;
-      --surface: #131b26;
-      --surface-2: #1a2534;
-      --surface-3: #223044;
-      --text: #f1f5f9;
+      --bg: #080d14;
+      --surface: #101824;
+      --surface-2: #172232;
+      --surface-3: #1e2d42;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-2: #22d3ee;
+      --accent-soft: rgba(56, 189, 248, 0.15);
       --danger: #ef4444;
       --success: #22c55e;
       --warn: #f59e0b;
-      --border: rgba(255, 255, 255, 0.08);
-      --radius: 14px;
+      --border: rgba(148, 163, 184, 0.14);
+      --radius: 16px;
     }
 
     * {
@@ -29,9 +30,10 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background: radial-gradient(circle at 50% -10%, #132238 0%, var(--bg) 58%);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
       overscroll-behavior-y: contain;
     }
 
@@ -40,7 +42,7 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: radial-gradient(circle at top, #152234 0%, #0b1017 70%);
+      background: radial-gradient(circle at top, #16263d 0%, #080d14 72%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -53,41 +55,42 @@
 
     .login-card {
       width: 100%;
-      max-width: 370px;
-      background: var(--surface);
+      max-width: 376px;
+      background: linear-gradient(180deg, rgba(20, 31, 47, 0.96), rgba(13, 20, 31, 0.98));
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
     .login-brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .login-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--accent-soft);
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(34, 211, 238, 0.1));
       border: 1px solid rgba(56, 189, 248, 0.45);
       color: #7dd3fc;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
     }
 
     .login-brand h1 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
+      letter-spacing: -0.01em;
     }
 
     .login-brand p {
-      margin: 2px 0 0;
+      margin: 3px 0 0;
       font-size: 0.78rem;
       color: var(--muted);
     }
@@ -96,8 +99,8 @@
       background: rgba(239, 68, 68, 0.15);
       border: 1px solid rgba(239, 68, 68, 0.4);
       color: #fca5a5;
-      padding: 8px 10px;
-      border-radius: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
       font-size: 0.8rem;
       margin-bottom: 12px;
       display: none;
@@ -108,8 +111,8 @@
     }
 
     .login-hint {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -126,12 +129,13 @@
     }
 
     .link-btn {
-      background: transparent;
-      border: none;
-      color: var(--accent);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #7dd3fc;
       font-weight: 700;
-      font-size: 0.76rem;
-      padding: 2px 4px;
+      font-size: 0.74rem;
+      padding: 4px 8px;
     }
 
     /* Topbar */
@@ -144,8 +148,8 @@
       align-items: center;
       gap: 10px;
       padding: 12px 14px;
-      background: rgba(11, 16, 23, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(8, 13, 20, 0.86);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -159,11 +163,11 @@
     .menu-btn {
       width: 42px;
       height: 42px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -171,7 +175,9 @@
 
     .brand-title {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -181,9 +187,12 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: var(--muted);
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .dot {
@@ -194,58 +203,65 @@
       flex-shrink: 0;
     }
 
-    .dot.local { background: var(--accent); box-shadow: 0 0 7px var(--accent); }
-    .dot.live { background: var(--success); box-shadow: 0 0 7px var(--success); }
+    .dot.local { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .dot.live { background: var(--success); box-shadow: 0 0 8px var(--success); }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
+      background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      padding: 0 12px;
+      border: 1px solid rgba(239, 68, 68, 0.36);
+      padding: 0 13px;
       height: 40px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       flex-shrink: 0;
     }
 
-    /* Active Group (Room) Bar */
+    /* Room Quick Switch Bar */
     .room-bar {
       display: flex;
       align-items: center;
       gap: 8px;
       padding: 8px 14px;
-      background: var(--surface);
+      background: rgba(16, 24, 36, 0.9);
       border-bottom: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+    }
+
+    .room-bar-label {
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .room-select {
       flex: 1;
       height: 36px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       padding: 0 10px;
-      font-weight: 600;
+      font-weight: 700;
       min-width: 0;
     }
 
     .icon-action-btn {
       height: 36px;
-      padding: 0 10px;
-      border-radius: 9px;
+      padding: 0 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-weight: 700;
       font-size: 0.78rem;
       flex-shrink: 0;
+      align-items: center;
+      gap: 4px;
     }
 
     .icon-action-btn.accent {
-      background: var(--accent-soft);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(34, 211, 238, 0.12));
       border-color: rgba(56, 189, 248, 0.45);
       color: #7dd3fc;
     }
@@ -254,7 +270,8 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(3px);
       z-index: 50;
       display: none;
     }
@@ -268,7 +285,7 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: min(310px, 84vw);
+      width: min(312px, 84vw);
       background: var(--surface);
       border-right: 1px solid var(--border);
       z-index: 60;
@@ -289,7 +306,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 8px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -301,7 +318,7 @@
     .close-btn {
       width: 36px;
       height: 36px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
@@ -310,7 +327,7 @@
 
     .collapse-group {
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       background: var(--surface-2);
       overflow: hidden;
     }
@@ -325,7 +342,7 @@
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       text-align: left;
     }
 
@@ -353,12 +370,12 @@
       width: 100%;
       min-height: 42px;
       padding: 8px 12px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid transparent;
       background: var(--surface);
       color: var(--text);
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -373,8 +390,8 @@
 
     .room-pill-btn {
       width: 100%;
-      padding: 9px 10px;
-      border-radius: 9px;
+      padding: 9px 11px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -394,18 +411,20 @@
       margin-top: auto;
       width: 100%;
       height: 42px;
-      border-radius: 10px;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 11px;
+      border: 1px solid rgba(239, 68, 68, 0.38);
       background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     /* Main Content */
     .container {
       padding: 14px;
-      padding-bottom: 42px;
+      padding-bottom: 46px;
+      max-width: 680px;
+      margin: 0 auto;
     }
 
     .view {
@@ -428,6 +447,7 @@
     .section-head h2 {
       margin: 0;
       font-size: 1rem;
+      font-weight: 800;
     }
 
     .head-actions {
@@ -440,28 +460,126 @@
     .badge {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 600;
       color: #cbd5e1;
       white-space: nowrap;
     }
 
-    /* Graphical Live Stage */
+    /* Top Live Status Panel with Animated Active Points */
     .scene-card {
-      background: linear-gradient(145deg, #131d2b, #0e1520);
+      background: linear-gradient(155deg, rgba(19, 31, 48, 0.96), rgba(10, 16, 26, 0.98));
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px;
+      border-radius: 18px;
+      padding: 12px;
       margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     .scene-svg {
       width: 100%;
-      height: 132px;
+      height: 116px;
       display: block;
-      border-radius: 10px;
-      background: #080d14;
+      border-radius: 12px;
+      background: #070c13;
+      border: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .active-panel-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 36, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .active-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .active-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      min-height: 28px;
+    }
+
+    .idle-chip {
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 4px 2px;
+    }
+
+    .live-on-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(23, 34, 50, 0.95);
+      border: 1px solid var(--chip-color, #38bdf8);
+      box-shadow: 0 0 10px var(--chip-glow, rgba(56, 189, 248, 0.28));
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #f8fafc;
+      animation: chipAppear 0.22s ease-out;
+    }
+
+    @keyframes chipAppear {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .live-chip-icon {
+      width: 15px;
+      height: 15px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--chip-color, #38bdf8);
+    }
+
+    .live-chip-icon svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .live-on-chip.anim-spin .live-chip-icon {
+      animation: miniSpin 0.75s linear infinite;
+    }
+
+    .live-on-chip.anim-glow .live-chip-icon {
+      animation: bulbPop 1s ease-in-out infinite alternate;
+    }
+
+    .live-on-chip.anim-ring .live-chip-icon {
+      animation: bellIconSwing 0.35s ease-in-out infinite alternate;
+    }
+
+    .live-on-chip.anim-rgb {
+      animation: rgbBorderCycle 2.8s linear infinite, chipAppear 0.22s ease-out;
+    }
+
+    .live-on-chip.anim-rgb .live-chip-icon {
+      animation: rgbIconRainbow 1.8s linear infinite;
+    }
+
+    .live-on-chip.anim-pulse {
+      animation: chipPulseGlow 1.3s ease-in-out infinite, chipAppear 0.22s ease-out;
+    }
+
+    @keyframes chipPulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
     }
 
     /* Switches 2-Column Grid + Type Animations */
@@ -472,18 +590,19 @@
     }
 
     .ch-card {
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(19, 29, 44, 0.96), rgba(14, 21, 33, 0.98));
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      min-height: 136px;
+      min-height: 128px;
       min-width: 0;
       position: relative;
       overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
     .ch-card.type-light.is-on,
@@ -624,11 +743,11 @@
     }
 
     .type-icon-box {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       display: inline-grid;
       place-items: center;
-      border-radius: 8px;
+      border-radius: 9px;
       background: var(--surface-2);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--icon-color, #38bdf8);
@@ -734,12 +853,12 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      margin-top: 4px;
+      margin-top: 5px;
       min-width: 0;
     }
 
     .ch-name {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       line-height: 1.25;
       overflow-wrap: normal;
@@ -762,25 +881,20 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 5px;
+      gap: 6px;
       min-width: 0;
     }
 
     .type-select {
       width: 100%;
-      height: 28px;
-      border-radius: 7px;
+      height: 29px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 0 6px;
-    }
-
-    .type-select:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
+      padding: 0 7px;
     }
 
     .ch-status-line {
@@ -792,7 +906,7 @@
     }
 
     .ch-type-short {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -800,7 +914,7 @@
     }
 
     .ch-state {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 800;
       color: var(--muted);
       white-space: nowrap;
@@ -815,8 +929,8 @@
     .toggle {
       position: relative;
       display: inline-block;
-      width: 42px;
-      height: 24px;
+      width: 44px;
+      height: 25px;
       flex-shrink: 0;
     }
 
@@ -837,8 +951,8 @@
     .slider-round::before {
       content: "";
       position: absolute;
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       left: 3px;
       bottom: 3px;
       background: #fff;
@@ -847,19 +961,19 @@
     }
 
     .toggle input:checked + .slider-round {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
     }
 
     .toggle input:checked + .slider-round::before {
-      transform: translateX(18px);
+      transform: translateX(19px);
     }
 
     /* Cards & Fan Graphical Blades */
     .card {
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(19, 29, 44, 0.96), rgba(14, 21, 33, 0.98));
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
+      border-radius: 18px;
+      padding: 16px;
       margin-bottom: 12px;
     }
 
@@ -888,7 +1002,7 @@
       gap: 16px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 12px;
       margin-bottom: 14px;
     }
@@ -1069,10 +1183,10 @@
       width: 100%;
       height: 42px;
       padding: 0 16px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: none;
-      background: var(--accent);
-      color: #061018;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #051018;
       font-weight: 800;
       font-size: 0.88rem;
     }
@@ -1082,7 +1196,7 @@
       height: 40px;
       margin-top: 8px;
       padding: 0 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
@@ -1163,9 +1277,9 @@
     <button class="btn-danger" id="allOffBtn" type="button">All Off</button>
   </header>
 
-  <!-- Room Switcher Only (Add/Edit ESP Locked) -->
+  <!-- Room Switcher -->
   <div class="room-bar">
-    <span>Room:</span>
+    <span class="room-bar-label">Room:</span>
     <select class="room-select" id="topRoomSelect"></select>
   </div>
 
@@ -1223,35 +1337,46 @@
   </aside>
 
   <main class="container">
-    <!-- VIEW 1: DYNAMIC POINTS (MAX 14 / GROUP, ADMIN ONLY ADD/DELETE/RENAME/TYPE) + LIVE TOP BANNER FAN -->
+    <!-- VIEW 1: DYNAMIC POINTS + TOP PANEL WITH ANIMATED ACTIVE POINTS -->
     <section id="view-switches" class="view active">
       <div class="scene-card">
-        <svg class="scene-svg" viewBox="0 0 360 132" id="roomGraphic">
-          <rect x="6" y="6" width="348" height="120" rx="10" fill="#0f1724" stroke="#233248" />
+        <svg class="scene-svg" viewBox="0 0 360 116" id="roomGraphic">
+          <rect x="4" y="4" width="352" height="108" rx="11" fill="#0c1420" stroke="#1e2d42" />
 
           <!-- Lights Indicator -->
-          <circle id="gfxLampGlow" cx="62" cy="40" r="22" fill="#fbbf24" opacity="0.08" />
-          <circle id="gfxLampCore" cx="62" cy="40" r="9.5" fill="#475569" />
-          <text x="62" y="74" fill="#94a3b8" font-size="10" text-anchor="middle">Lights</text>
+          <circle id="gfxLampGlow" cx="56" cy="36" r="21" fill="#fbbf24" opacity="0.06" />
+          <circle id="gfxLampCore" cx="56" cy="36" r="9" fill="#475569" />
+          <text x="56" y="67" fill="#94a3b8" font-size="9.5" font-weight="600" text-anchor="middle">Lights</text>
 
-          <!-- Live Animated Fan Blades in Top Banner -->
-          <g id="gfxFanGroup" transform="translate(180, 40) rotate(0)">
-            <path d="M0 0 C-7 -15, -5 -26, 2 -26 C7 -26, 6 -13, 0 0 Z" fill="#38bdf8" />
-            <path d="M0 0 C15 -7, 26 -5, 26 2 C26 7, 13 6, 0 0 Z" fill="#0ea5e9" />
-            <path d="M0 0 C7 15, 5 26, -2 26 C-7 26, -6 13, 0 0 Z" fill="#38bdf8" />
-            <path d="M0 0 C-15 7, -26 5, -26 -2 C-26 -7, -13 -6, 0 0 Z" fill="#0ea5e9" />
-            <circle cx="0" cy="0" r="5" fill="#0f172a" stroke="#7dd3fc" stroke-width="2" />
+          <!-- Live Animated Fan Blades in Top Panel -->
+          <g id="gfxFanGroup" transform="translate(180, 36) rotate(0)">
+            <path d="M0 0 C-6.5 -14, -4.5 -24, 2 -24 C6.5 -24, 5.5 -12, 0 0 Z" fill="#38bdf8" />
+            <path d="M0 0 C14 -6.5, 24 -4.5, 24 2 C24 6.5, 12 5.5, 0 0 Z" fill="#0ea5e9" />
+            <path d="M0 0 C6.5 14, 4.5 24, -2 24 C-6.5 24, -5.5 12, 0 0 Z" fill="#38bdf8" />
+            <path d="M0 0 C-14 6.5, -24 4.5, -24 -2 C-24 -6.5, -12 -5.5, 0 0 Z" fill="#0ea5e9" />
+            <circle cx="0" cy="0" r="4.5" fill="#0c1420" stroke="#7dd3fc" stroke-width="2" />
           </g>
-          <text x="180" y="74" fill="#38bdf8" font-size="10" font-weight="700" text-anchor="middle" id="gfxFanText">Fan 0%</text>
+          <text x="180" y="67" fill="#38bdf8" font-size="9.5" font-weight="700" text-anchor="middle" id="gfxFanText">Fan OFF</text>
 
-          <!-- RGB Bar & Active Appliance -->
-          <rect id="gfxRgbBar" x="242" y="32" width="98" height="15" rx="7.5" fill="#1e293b" />
-          <text x="291" y="74" fill="#94a3b8" font-size="9.5" text-anchor="middle" id="gfxAppStateText">Appliances</text>
+          <!-- RGB Live Bar -->
+          <rect id="gfxRgbBar" x="246" y="28" width="96" height="14" rx="7" fill="#1e293b" />
+          <text x="294" y="67" fill="#94a3b8" font-size="9.5" font-weight="600" text-anchor="middle" id="gfxRgbLabel">RGB Strip</text>
 
           <!-- Footer Row -->
-          <text x="18" y="108" fill="#cbd5e1" font-size="10.5" font-weight="700" id="gfxRoomLabel">Room: Living Room</text>
-          <text x="342" y="108" fill="#38bdf8" font-size="10.5" font-weight="700" text-anchor="end" id="gfxActiveLabel">0 / 14 ON</text>
+          <text x="16" y="96" fill="#e2e8f0" font-size="10" font-weight="700" id="gfxRoomLabel">Room: Living Room</text>
+          <text x="344" y="96" fill="#38bdf8" font-size="10" font-weight="800" text-anchor="end" id="gfxActiveLabel">0 / 14 ON</text>
         </svg>
+
+        <!-- Animated List of Currently ON Points -->
+        <div class="active-panel-box">
+          <div class="active-panel-head">
+            <span>ACTIVE ON NOW</span>
+            <span id="activeChipsCount">0 Active</span>
+          </div>
+          <div class="active-chips-row" id="activeChipsRow">
+            <span class="idle-chip">All points are currently OFF</span>
+          </div>
+        </div>
       </div>
 
       <div class="section-head">
@@ -1455,7 +1580,7 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_admin_user_no_user_type_v19";
+    const STORAGE_KEY = "quantix_sleek_user_locked_v20";
     const MAX_POINTS_PER_GROUP = 14;
 
     const ICONS = {
@@ -1492,37 +1617,37 @@
     };
 
     const TYPE_META = {
-      light: { label: "Light", icon: ICONS.bulb, activeText: "LIT", color: "#facc15", glow: "rgba(250, 204, 21, 0.5)" },
-      garden_light: { label: "Garden Light", icon: ICONS.garden, activeText: "LIT", color: "#4ade80", glow: "rgba(74, 222, 128, 0.5)" },
-      roof_light: { label: "Roof Light", icon: ICONS.roof, activeText: "LIT", color: "#fbbf24", glow: "rgba(251, 191, 36, 0.5)" },
-      fan: { label: "Fan", icon: ICONS.fan, activeText: "SPIN", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.5)" },
-      air_cooler: { label: "Air Cooler", icon: ICONS.cooler, activeText: "COOL", color: "#22d3ee", glow: "rgba(34, 211, 238, 0.5)" },
-      water_pump: { label: "Water Pump", icon: ICONS.pump, activeText: "PUMP ON", color: "#0ea5e9", glow: "rgba(14, 165, 233, 0.55)" },
-      water_filter: { label: "Water Filter", icon: ICONS.filter, activeText: "RUN", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.5)" },
-      rgb: { label: "RGB", icon: ICONS.rgb, activeText: "GLOW", color: "#f472b6", glow: "rgba(244, 114, 182, 0.55)" },
-      socket: { label: "Socket", icon: ICONS.socket, activeText: "ON", color: "#34d399", glow: "rgba(52, 211, 153, 0.45)" },
-      charger: { label: "Charger", icon: ICONS.charger, activeText: "CHG", color: "#a3e635", glow: "rgba(163, 230, 53, 0.5)" },
-      settop_box: { label: "Settop Box", icon: ICONS.settop, activeText: "LIVE", color: "#60a5fa", glow: "rgba(96, 165, 250, 0.5)" },
-      washer: { label: "Washing Machine", icon: ICONS.washer, activeText: "WASH", color: "#2dd4bf", glow: "rgba(45, 212, 191, 0.5)" },
-      mixer_grinder: { label: "Mixer Grinder", icon: ICONS.mixer, activeText: "GRIND", color: "#fb7185", glow: "rgba(251, 113, 133, 0.5)" },
-      dishwasher: { label: "Dishwasher", icon: ICONS.dishwasher, activeText: "WASH", color: "#14b8a6", glow: "rgba(20, 184, 166, 0.5)" },
-      induction: { label: "Induction Oven", icon: ICONS.induction, activeText: "HEAT", color: "#f97316", glow: "rgba(249, 115, 22, 0.55)" },
-      microoven: { label: "Microoven", icon: ICONS.oven, activeText: "HEAT", color: "#fb923c", glow: "rgba(251, 146, 60, 0.55)" },
-      otg: { label: "OTG", icon: ICONS.oven, activeText: "BAKE", color: "#f59e0b", glow: "rgba(245, 158, 11, 0.55)" },
-      toaster: { label: "Toaster", icon: ICONS.toaster, activeText: "TOAST", color: "#eab308", glow: "rgba(234, 179, 8, 0.5)" },
-      egg_boiler: { label: "Egg Boiler", icon: ICONS.boiler, activeText: "BOIL", color: "#fde047", glow: "rgba(253, 224, 71, 0.5)" },
-      electric_cooker: { label: "Electric Cooker", icon: ICONS.cooker, activeText: "COOK", color: "#f97316", glow: "rgba(249, 115, 22, 0.5)" },
-      room_heater: { label: "Room Heater", icon: ICONS.heater, activeText: "HEAT", color: "#ef4444", glow: "rgba(239, 68, 68, 0.55)" },
-      air_fryer: { label: "Air Fryer", icon: ICONS.airfryer, activeText: "FRY", color: "#fb923c", glow: "rgba(251, 146, 60, 0.5)" },
-      griller: { label: "Griller", icon: ICONS.griller, activeText: "GRILL", color: "#f43f5e", glow: "rgba(244, 63, 94, 0.55)" },
-      bell: { label: "Calling Bell", icon: ICONS.bell, activeText: "RING", color: "#fbbf24", glow: "rgba(251, 191, 36, 0.55)" },
-      sound_box: { label: "Sound Box", icon: ICONS.speaker, activeText: "AUDIO", color: "#c084fc", glow: "rgba(192, 132, 252, 0.5)" },
-      laptop: { label: "Laptop", icon: ICONS.laptop, activeText: "ON", color: "#818cf8", glow: "rgba(129, 140, 248, 0.5)" },
-      computer: { label: "Computer", icon: ICONS.computer, activeText: "ON", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.5)" },
-      tv: { label: "TV", icon: ICONS.tv, activeText: "ON", color: "#a78bfa", glow: "rgba(167, 139, 250, 0.5)" },
-      ac: { label: "AC", icon: ICONS.ac, activeText: "COOL", color: "#7dd3fc", glow: "rgba(125, 211, 252, 0.5)" },
-      geyser: { label: "Geyser", icon: ICONS.geyser, activeText: "HEAT", color: "#fb7185", glow: "rgba(251, 113, 133, 0.5)" },
-      curtain: { label: "Curtain", icon: ICONS.curtain, activeText: "MOVE", color: "#e879f9", glow: "rgba(232, 121, 249, 0.5)" }
+      light: { label: "Light", icon: ICONS.bulb, activeText: "LIT", animClass: "anim-glow", color: "#facc15", glow: "rgba(250, 204, 21, 0.45)" },
+      garden_light: { label: "Garden Light", icon: ICONS.garden, activeText: "LIT", animClass: "anim-glow", color: "#4ade80", glow: "rgba(74, 222, 128, 0.45)" },
+      roof_light: { label: "Roof Light", icon: ICONS.roof, activeText: "LIT", animClass: "anim-glow", color: "#fbbf24", glow: "rgba(251, 191, 36, 0.45)" },
+      fan: { label: "Fan", icon: ICONS.fan, activeText: "SPIN", animClass: "anim-spin", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)" },
+      air_cooler: { label: "Air Cooler", icon: ICONS.cooler, activeText: "COOL", animClass: "anim-spin", color: "#22d3ee", glow: "rgba(34, 211, 238, 0.45)" },
+      water_pump: { label: "Water Pump", icon: ICONS.pump, activeText: "PUMP ON", animClass: "anim-spin", color: "#0ea5e9", glow: "rgba(14, 165, 233, 0.5)" },
+      water_filter: { label: "Water Filter", icon: ICONS.filter, activeText: "RUN", animClass: "anim-pulse", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)" },
+      rgb: { label: "RGB", icon: ICONS.rgb, activeText: "GLOW", animClass: "anim-rgb", color: "#f472b6", glow: "rgba(244, 114, 182, 0.5)" },
+      socket: { label: "Socket", icon: ICONS.socket, activeText: "ON", animClass: "anim-pulse", color: "#34d399", glow: "rgba(52, 211, 153, 0.42)" },
+      charger: { label: "Charger", icon: ICONS.charger, activeText: "CHG", animClass: "anim-pulse", color: "#a3e635", glow: "rgba(163, 230, 53, 0.45)" },
+      settop_box: { label: "Settop Box", icon: ICONS.settop, activeText: "LIVE", animClass: "anim-pulse", color: "#60a5fa", glow: "rgba(96, 165, 250, 0.45)" },
+      washer: { label: "Washing Machine", icon: ICONS.washer, activeText: "WASH", animClass: "anim-spin", color: "#2dd4bf", glow: "rgba(45, 212, 191, 0.45)" },
+      mixer_grinder: { label: "Mixer Grinder", icon: ICONS.mixer, activeText: "GRIND", animClass: "anim-spin", color: "#fb7185", glow: "rgba(251, 113, 133, 0.45)" },
+      dishwasher: { label: "Dishwasher", icon: ICONS.dishwasher, activeText: "WASH", animClass: "anim-pulse", color: "#14b8a6", glow: "rgba(20, 184, 166, 0.45)" },
+      induction: { label: "Induction Oven", icon: ICONS.induction, activeText: "HEAT", animClass: "anim-glow", color: "#f97316", glow: "rgba(249, 115, 22, 0.5)" },
+      microoven: { label: "Microoven", icon: ICONS.oven, activeText: "HEAT", animClass: "anim-glow", color: "#fb923c", glow: "rgba(251, 146, 60, 0.5)" },
+      otg: { label: "OTG", icon: ICONS.oven, activeText: "BAKE", animClass: "anim-glow", color: "#f59e0b", glow: "rgba(245, 158, 11, 0.5)" },
+      toaster: { label: "Toaster", icon: ICONS.toaster, activeText: "TOAST", animClass: "anim-glow", color: "#eab308", glow: "rgba(234, 179, 8, 0.45)" },
+      egg_boiler: { label: "Egg Boiler", icon: ICONS.boiler, activeText: "BOIL", animClass: "anim-glow", color: "#fde047", glow: "rgba(253, 224, 71, 0.45)" },
+      electric_cooker: { label: "Electric Cooker", icon: ICONS.cooker, activeText: "COOK", animClass: "anim-glow", color: "#f97316", glow: "rgba(249, 115, 22, 0.45)" },
+      room_heater: { label: "Room Heater", icon: ICONS.heater, activeText: "HEAT", animClass: "anim-glow", color: "#ef4444", glow: "rgba(239, 68, 68, 0.5)" },
+      air_fryer: { label: "Air Fryer", icon: ICONS.airfryer, activeText: "FRY", animClass: "anim-glow", color: "#fb923c", glow: "rgba(251, 146, 60, 0.45)" },
+      griller: { label: "Griller", icon: ICONS.griller, activeText: "GRILL", animClass: "anim-glow", color: "#f43f5e", glow: "rgba(244, 63, 94, 0.5)" },
+      bell: { label: "Calling Bell", icon: ICONS.bell, activeText: "RING", animClass: "anim-ring", color: "#fbbf24", glow: "rgba(251, 191, 36, 0.5)" },
+      sound_box: { label: "Sound Box", icon: ICONS.speaker, activeText: "AUDIO", animClass: "anim-pulse", color: "#c084fc", glow: "rgba(192, 132, 252, 0.45)" },
+      laptop: { label: "Laptop", icon: ICONS.laptop, activeText: "ON", animClass: "anim-pulse", color: "#818cf8", glow: "rgba(129, 140, 248, 0.45)" },
+      computer: { label: "Computer", icon: ICONS.computer, activeText: "ON", animClass: "anim-pulse", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)" },
+      tv: { label: "TV", icon: ICONS.tv, activeText: "ON", animClass: "anim-pulse", color: "#a78bfa", glow: "rgba(167, 139, 250, 0.45)" },
+      ac: { label: "AC", icon: ICONS.ac, activeText: "COOL", animClass: "anim-pulse", color: "#7dd3fc", glow: "rgba(125, 211, 252, 0.45)" },
+      geyser: { label: "Geyser", icon: ICONS.geyser, activeText: "HEAT", animClass: "anim-glow", color: "#fb7185", glow: "rgba(251, 113, 133, 0.45)" },
+      curtain: { label: "Curtain", icon: ICONS.curtain, activeText: "MOVE", animClass: "anim-pulse", color: "#e879f9", glow: "rgba(232, 121, 249, 0.45)" }
     };
 
     const POINT_TYPES = Object.keys(TYPE_META);
@@ -1959,9 +2084,59 @@
       showToast(`Added "${finalName}" (Local)`);
     });
 
-    // Dynamic Points Grid (User cannot add, delete, rename, or change point type)
+    // Render Top Panel Animated Active Points + Dynamic Cards
     const switchGrid = document.getElementById("switchGrid");
     const activeCountBadge = document.getElementById("activeCountBadge");
+    const activeChipsRow = document.getElementById("activeChipsRow");
+    const activeChipsCount = document.getElementById("activeChipsCount");
+
+    function renderActiveTopPanel(room, pts) {
+      const onItems = [];
+      pts.forEach((ch, idx) => {
+        if (!ch.state) return;
+        const pType = POINT_TYPES.includes(ch.type) ? ch.type : "light";
+        const meta = TYPE_META[pType];
+        onItems.push({
+          label: ch.name,
+          badgeText: meta.activeText,
+          icon: meta.icon,
+          animClass: meta.animClass,
+          color: meta.color,
+          glow: meta.glow,
+          key: `pt-${idx}`
+        });
+      });
+
+      if (room.fan.power && room.fan.speed > 0) {
+        onItems.push({
+          label: `Fan Speed ${room.fan.speed}%`,
+          badgeText: `STEP ${room.fan.step}`,
+          icon: ICONS.fan,
+          animClass: "anim-spin",
+          color: "#38bdf8",
+          glow: "rgba(56, 189, 248, 0.45)",
+          key: "fan-ctrl"
+        });
+      }
+
+      activeChipsCount.textContent = `${onItems.length} Active`;
+      if (!onItems.length) {
+        activeChipsRow.innerHTML = `<span class="idle-chip">All points are currently OFF</span>`;
+        return;
+      }
+
+      activeChipsRow.innerHTML = onItems
+        .map(
+          (item) => `
+          <span class="live-on-chip ${item.animClass}" style="--chip-color:${item.color};--chip-glow:${item.glow};">
+            <span class="live-chip-icon">${item.icon}</span>
+            <span>${item.label}</span>
+            <span style="opacity:0.75;font-size:0.68rem;">• ${item.badgeText}</span>
+          </span>
+        `
+        )
+        .join("");
+    }
 
     function renderSwitches() {
       const room = getActiveRoom();
@@ -1974,21 +2149,18 @@
       const anyRgbOn = pts.some((c) => c.type === "rgb" && c.state);
       const anyLightOn = pts.some((c) => (c.type === "light" || c.type === "garden_light" || c.type === "roof_light") && c.state);
 
-      activeCountBadge.textContent = `${onCount} / ${totalPts} ON (Max ${MAX_POINTS_PER_GROUP})`;
+      activeCountBadge.textContent = `${onCount} / ${totalPts} ON`;
       document.getElementById("menuOnBadge").textContent = `${onCount} ON`;
       document.getElementById("gfxActiveLabel").textContent = `${onCount} / ${totalPts} ON`;
       document.getElementById("gfxRoomLabel").textContent = `Room: ${room.name}`;
-      document.getElementById("gfxLampGlow").style.opacity = anyLightOn ? "0.6" : "0.06";
+      document.getElementById("gfxLampGlow").style.opacity = anyLightOn ? "0.62" : "0.06";
       document.getElementById("gfxLampCore").setAttribute("fill", anyLightOn ? "#fde047" : "#475569");
-
-      const lastActiveAppliance = onPts.length ? TYPE_META[onPts[onPts.length - 1].type] : null;
-      document.getElementById("gfxAppStateText").textContent = lastActiveAppliance
-        ? `${lastActiveAppliance.label} • ${lastActiveAppliance.activeText}`
-        : "Appliances";
 
       if (!room.rgb.power) {
         document.getElementById("gfxRgbBar").setAttribute("fill", anyRgbOn ? "#ec4899" : "#1e293b");
       }
+
+      renderActiveTopPanel(room, pts);
 
       const addBtn = document.getElementById("addPointBtn");
       const canAdd = adminRole && totalPts < MAX_POINTS_PER_GROUP;
@@ -2030,7 +2202,7 @@
             </div>
           </div>
           <div class="ch-controls-row">
-            <select class="type-select" title="${adminRole ? "Select point type" : "Point type locked (Admin only)"}" ${adminRole ? "" : "disabled"}>${typeOptions}</select>
+            <select class="type-select" title="Select point type" style="display:${adminRole ? "block" : "none"}">${typeOptions}</select>
             <div class="ch-status-line">
               <span class="ch-type-short">${meta.label}</span>
               <span class="ch-state">${ch.state ? meta.activeText : "OFF"}</span>
@@ -2140,6 +2312,7 @@
         room.fan.speed = 60;
       }
       syncFanUI();
+      renderActiveTopPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
       await StorageBridge.persist("fan_update", { roomId: room.id, fan: room.fan });
     });
 
@@ -2151,6 +2324,7 @@
         room.fan.speed = step * 20;
         room.fan.power = step > 0;
         syncFanUI();
+        renderActiveTopPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
         await StorageBridge.persist("fan_update", { roomId: room.id, fan: room.fan });
       });
     });
@@ -2162,10 +2336,11 @@
       room.fan.step = speed === 0 ? 0 : Math.min(5, Math.ceil(speed / 20));
       room.fan.power = speed > 0;
       syncFanUI();
+      renderActiveTopPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
       await StorageBridge.persist("fan_update", { roomId: room.id, fan: room.fan });
     });
 
-    // RGB & Banner Fan Animation Engine
+    // RGB & Top Panel Fan Animation Engine
     const LED_COUNT = 16;
     const ledStrip = document.getElementById("ledStrip");
     const pixels = [];
@@ -2214,7 +2389,7 @@
       if (fanActive) {
         bannerFanAngle = (bannerFanAngle + 2.5 + fanSpeedNorm * 16) % 360;
       }
-      gfxFanGroup.setAttribute("transform", `translate(180, 40) rotate(${bannerFanAngle})`);
+      gfxFanGroup.setAttribute("transform", `translate(180, 36) rotate(${bannerFanAngle})`);
 
       let midColor = { r: 30, g: 41, b: 59 };
       for (let i = 0; i < LED_COUNT; i++) {
