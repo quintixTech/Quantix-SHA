@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Admin Full Room Control</title>
+  <title>Quantix Smart Home — Active Now & Room Control</title>
   <style>
     :root {
       --bg: #080d14;
@@ -509,67 +509,89 @@
       white-space: nowrap;
     }
 
-    /* Top Live Status Panel with Animated Active Points */
-    .scene-card {
-      background: linear-gradient(155deg, rgba(19, 31, 48, 0.96), rgba(10, 16, 26, 0.98));
-      border: 1px solid var(--border);
+    /* Enhanced Active Now Card (Top SVG Box Removed) */
+    .active-hero-card {
+      background: linear-gradient(145deg, rgba(20, 33, 52, 0.97), rgba(10, 17, 28, 0.99));
+      border: 1px solid rgba(56, 189, 248, 0.22);
       border-radius: 18px;
-      padding: 12px;
+      padding: 13px 14px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
     }
 
-    .scene-svg {
-      width: 100%;
-      height: 116px;
-      display: block;
-      border-radius: 12px;
-      background: #070c13;
-      border: 1px solid rgba(148, 163, 184, 0.08);
-    }
-
-    .active-panel-box {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(15, 23, 36, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.1);
-    }
-
-    .active-panel-head {
+    .active-hero-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .active-hero-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .live-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+      animation: liveBeacon 1.6s infinite;
+    }
+
+    @keyframes liveBeacon {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .active-room-pill {
       font-size: 0.72rem;
-      color: var(--muted);
       font-weight: 700;
-      margin-bottom: 8px;
+      color: #cbd5e1;
+      background: rgba(30, 45, 66, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
     .active-chips-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       align-items: center;
-      min-height: 28px;
+      min-height: 34px;
     }
 
     .idle-chip {
-      font-size: 0.75rem;
+      width: 100%;
+      font-size: 0.78rem;
       color: var(--muted);
-      padding: 4px 2px;
+      background: rgba(15, 23, 36, 0.75);
+      border: 1px dashed rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 9px 12px;
+      text-align: center;
     }
 
     .live-on-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
+      gap: 7px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(23, 34, 50, 0.95);
+      background: linear-gradient(135deg, rgba(24, 37, 56, 0.98), rgba(14, 22, 35, 0.98));
       border: 1px solid var(--chip-color, #38bdf8);
-      box-shadow: 0 0 10px var(--chip-glow, rgba(56, 189, 248, 0.28));
-      font-size: 0.74rem;
+      box-shadow: 0 0 14px var(--chip-glow, rgba(56, 189, 248, 0.3));
+      font-size: 0.76rem;
       font-weight: 700;
       color: #f8fafc;
       animation: chipAppear 0.22s ease-out;
@@ -581,16 +603,16 @@
     }
 
     .live-chip-icon {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       display: inline-grid;
       place-items: center;
       color: var(--chip-color, #38bdf8);
     }
 
     .live-chip-icon svg {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       display: block;
     }
 
@@ -639,7 +661,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
-      min-height: 128px;
+      min-height: 118px;
       min-width: 0;
       position: relative;
       overflow: hidden;
@@ -1381,45 +1403,19 @@
   </aside>
 
   <main class="container">
-    <!-- VIEW 1: DYNAMIC POINTS + TOP PANEL WITH ANIMATED ACTIVE POINTS -->
+    <!-- VIEW 1: ENHANCED ACTIVE NOW PANEL + DYNAMIC POINTS -->
     <section id="view-switches" class="view active">
-      <div class="scene-card">
-        <svg class="scene-svg" viewBox="0 0 360 116" id="roomGraphic">
-          <rect x="4" y="4" width="352" height="108" rx="11" fill="#0c1420" stroke="#1e2d42" />
-
-          <!-- Lights Indicator -->
-          <circle id="gfxLampGlow" cx="56" cy="36" r="21" fill="#fbbf24" opacity="0.06" />
-          <circle id="gfxLampCore" cx="56" cy="36" r="9" fill="#475569" />
-          <text x="56" y="67" fill="#94a3b8" font-size="9.5" font-weight="600" text-anchor="middle">Lights</text>
-
-          <!-- Live Animated Fan Blades in Top Panel -->
-          <g id="gfxFanGroup" transform="translate(180, 36) rotate(0)">
-            <path d="M0 0 C-6.5 -14, -4.5 -24, 2 -24 C6.5 -24, 5.5 -12, 0 0 Z" fill="#38bdf8" />
-            <path d="M0 0 C14 -6.5, 24 -4.5, 24 2 C24 6.5, 12 5.5, 0 0 Z" fill="#0ea5e9" />
-            <path d="M0 0 C6.5 14, 4.5 24, -2 24 C-6.5 24, -5.5 12, 0 0 Z" fill="#38bdf8" />
-            <path d="M0 0 C-14 6.5, -24 4.5, -24 -2 C-24 -6.5, -12 -5.5, 0 0 Z" fill="#0ea5e9" />
-            <circle cx="0" cy="0" r="4.5" fill="#0c1420" stroke="#7dd3fc" stroke-width="2" />
-          </g>
-          <text x="180" y="67" fill="#38bdf8" font-size="9.5" font-weight="700" text-anchor="middle" id="gfxFanText">Fan OFF</text>
-
-          <!-- RGB Live Bar -->
-          <rect id="gfxRgbBar" x="246" y="28" width="96" height="14" rx="7" fill="#1e293b" />
-          <text x="294" y="67" fill="#94a3b8" font-size="9.5" font-weight="600" text-anchor="middle" id="gfxRgbLabel">RGB Strip</text>
-
-          <!-- Footer Row -->
-          <text x="16" y="96" fill="#e2e8f0" font-size="10" font-weight="700" id="gfxRoomLabel">Room: Living Room</text>
-          <text x="344" y="96" fill="#38bdf8" font-size="10" font-weight="800" text-anchor="end" id="gfxActiveLabel">0 / 14 ON</text>
-        </svg>
-
-        <!-- Animated List of Currently ON Points -->
-        <div class="active-panel-box">
-          <div class="active-panel-head">
-            <span>ACTIVE ON NOW</span>
-            <span id="activeChipsCount">0 Active</span>
+      <div class="active-hero-card">
+        <div class="active-hero-top">
+          <div class="active-hero-title">
+            <span class="live-pulse-dot" id="livePulseDot"></span>
+            <span>Active Now</span>
+            <span class="badge" id="activeChipsCount">0 Active</span>
           </div>
-          <div class="active-chips-row" id="activeChipsRow">
-            <span class="idle-chip">All points are currently OFF</span>
-          </div>
+          <span class="active-room-pill" id="activeRoomPill">Living Room</span>
+        </div>
+        <div class="active-chips-row" id="activeChipsRow">
+          <span class="idle-chip">All points are currently OFF</span>
         </div>
       </div>
 
@@ -1624,7 +1620,7 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_admin_room_full_v21";
+    const STORAGE_KEY = "quantix_admin_room_full_v22";
     const MAX_POINTS_PER_GROUP = 14;
     const MAX_ROOMS = 12;
 
@@ -2258,15 +2254,18 @@
       showToast(`Added "${finalName}" (Local)`);
     });
 
-    // Render Top Panel Animated Active Points + Dynamic Cards
+    // Enhanced Active Now Panel + Dynamic Cards
     const switchGrid = document.getElementById("switchGrid");
     const activeCountBadge = document.getElementById("activeCountBadge");
     const activeChipsRow = document.getElementById("activeChipsRow");
     const activeChipsCount = document.getElementById("activeChipsCount");
+    const activeRoomPill = document.getElementById("activeRoomPill");
+    const livePulseDot = document.getElementById("livePulseDot");
 
-    function renderActiveTopPanel(room, pts) {
+    function renderActiveNowPanel(room, pts) {
+      activeRoomPill.textContent = room.name;
       const onItems = [];
-      pts.forEach((ch, idx) => {
+      pts.forEach((ch) => {
         if (!ch.state) return;
         const pType = POINT_TYPES.includes(ch.type) ? ch.type : "light";
         const meta = TYPE_META[pType];
@@ -2276,8 +2275,7 @@
           icon: meta.icon,
           animClass: meta.animClass,
           color: meta.color,
-          glow: meta.glow,
-          key: `pt-${idx}`
+          glow: meta.glow
         });
       });
 
@@ -2288,12 +2286,14 @@
           icon: ICONS.fan,
           animClass: "anim-spin",
           color: "#38bdf8",
-          glow: "rgba(56, 189, 248, 0.45)",
-          key: "fan-ctrl"
+          glow: "rgba(56, 189, 248, 0.45)"
         });
       }
 
       activeChipsCount.textContent = `${onItems.length} Active`;
+      livePulseDot.style.background = onItems.length > 0 ? "#22c55e" : "#64748b";
+      livePulseDot.style.animationPlayState = onItems.length > 0 ? "running" : "paused";
+
       if (!onItems.length) {
         activeChipsRow.innerHTML = `<span class="idle-chip">All points are currently OFF</span>`;
         return;
@@ -2305,7 +2305,7 @@
           <span class="live-on-chip ${item.animClass}" style="--chip-color:${item.color};--chip-glow:${item.glow};">
             <span class="live-chip-icon">${item.icon}</span>
             <span>${item.label}</span>
-            <span style="opacity:0.75;font-size:0.68rem;">• ${item.badgeText}</span>
+            <span style="opacity:0.78;font-size:0.68rem;">• ${item.badgeText}</span>
           </span>
         `
         )
@@ -2316,25 +2316,13 @@
       const room = getActiveRoom();
       const pts = room.channels.slice(0, MAX_POINTS_PER_GROUP);
       const totalPts = pts.length;
-      const onPts = pts.filter((c) => c.state);
-      const onCount = onPts.length;
+      const onCount = pts.filter((c) => c.state).length;
       const adminRole = isAdminUser();
-
-      const anyRgbOn = pts.some((c) => c.type === "rgb" && c.state);
-      const anyLightOn = pts.some((c) => (c.type === "light" || c.type === "garden_light" || c.type === "roof_light") && c.state);
 
       activeCountBadge.textContent = `${onCount} / ${totalPts} ON`;
       document.getElementById("menuOnBadge").textContent = `${onCount} ON`;
-      document.getElementById("gfxActiveLabel").textContent = `${onCount} / ${totalPts} ON`;
-      document.getElementById("gfxRoomLabel").textContent = `Room: ${room.name}`;
-      document.getElementById("gfxLampGlow").style.opacity = anyLightOn ? "0.62" : "0.06";
-      document.getElementById("gfxLampCore").setAttribute("fill", anyLightOn ? "#fde047" : "#475569");
 
-      if (!room.rgb.power) {
-        document.getElementById("gfxRgbBar").setAttribute("fill", anyRgbOn ? "#ec4899" : "#1e293b");
-      }
-
-      renderActiveTopPanel(room, pts);
+      renderActiveNowPanel(room, pts);
 
       const addBtn = document.getElementById("addPointBtn");
       const canAdd = adminRole && totalPts < MAX_POINTS_PER_GROUP;
@@ -2376,7 +2364,7 @@
             </div>
           </div>
           <div class="ch-controls-row">
-            <select class="type-select" title="Select point type" style="display:${adminRole ? "block" : "none"}">${typeOptions}</select>
+            ${adminRole ? `<select class="type-select" title="Select point type">${typeOptions}</select>` : ""}
             <div class="ch-status-line">
               <span class="ch-type-short">${meta.label}</span>
               <span class="ch-state">${ch.state ? meta.activeText : "OFF"}</span>
@@ -2384,42 +2372,51 @@
           </div>
         `;
 
-        card.querySelector(".edit-name-btn").addEventListener("click", async () => {
-          if (!isAdminUser()) {
-            showToast("User cannot rename points (Admin only)");
-            return;
-          }
-          const updated = prompt(`New name for PT-${idx + 1}:`, ch.name);
-          if (updated && updated.trim()) {
-            ch.name = updated.trim();
-            await StorageBridge.persist("point_rename", { roomId: room.id, id: idx + 1, name: ch.name });
+        const editBtn = card.querySelector(".edit-name-btn");
+        if (editBtn) {
+          editBtn.addEventListener("click", async () => {
+            if (!isAdminUser()) {
+              showToast("User cannot rename points (Admin only)");
+              return;
+            }
+            const updated = prompt(`New name for PT-${idx + 1}:`, ch.name);
+            if (updated && updated.trim()) {
+              ch.name = updated.trim();
+              await StorageBridge.persist("point_rename", { roomId: room.id, id: idx + 1, name: ch.name });
+              renderSwitches();
+              showToast(`PT-${idx + 1} renamed`);
+            }
+          });
+        }
+
+        const typeSel = card.querySelector(".type-select");
+        if (typeSel) {
+          typeSel.addEventListener("change", async (e) => {
+            if (!isAdminUser()) {
+              e.target.value = ch.type;
+              showToast("User cannot change point type (Admin only)");
+              return;
+            }
+            ch.type = e.target.value;
+            await StorageBridge.persist("point_type", { roomId: room.id, id: idx + 1, type: ch.type });
             renderSwitches();
-            showToast(`PT-${idx + 1} renamed`);
-          }
-        });
+            showToast(`Type set to ${TYPE_META[ch.type].label}`);
+          });
+        }
 
-        card.querySelector(".type-select").addEventListener("change", async (e) => {
-          if (!isAdminUser()) {
-            e.target.value = ch.type;
-            showToast("User cannot change point type (Admin only)");
-            return;
-          }
-          ch.type = e.target.value;
-          await StorageBridge.persist("point_type", { roomId: room.id, id: idx + 1, type: ch.type });
-          renderSwitches();
-          showToast(`Type set to ${TYPE_META[ch.type].label}`);
-        });
-
-        card.querySelector(".del-pt-btn").addEventListener("click", async () => {
-          if (!isAdminUser()) {
-            showToast("User cannot delete points (Admin only)");
-            return;
-          }
-          room.channels.splice(idx, 1);
-          await StorageBridge.persist("point_delete", { roomId: room.id, index: idx });
-          renderSwitches();
-          showToast("Point removed");
-        });
+        const delBtn = card.querySelector(".del-pt-btn");
+        if (delBtn) {
+          delBtn.addEventListener("click", async () => {
+            if (!isAdminUser()) {
+              showToast("User cannot delete points (Admin only)");
+              return;
+            }
+            room.channels.splice(idx, 1);
+            await StorageBridge.persist("point_delete", { roomId: room.id, index: idx });
+            renderSwitches();
+            showToast("Point removed");
+          });
+        }
 
         card.querySelector("input[type='checkbox']").addEventListener("change", async (e) => {
           ch.state = e.target.checked;
@@ -2463,7 +2460,6 @@
       document.getElementById("fanPercentLabel").textContent =
         activeSpeed > 0 ? `${activeSpeed}% Speed • Blades Spinning` : "0% Speed • Blades Stopped";
       document.getElementById("menuFanBadge").textContent = `${activeSpeed}%`;
-      document.getElementById("gfxFanText").textContent = activeSpeed > 0 ? `Fan ${activeSpeed}%` : "Fan OFF";
 
       fanStepButtons.forEach((btn) => {
         btn.classList.toggle("active", Number(btn.dataset.step) === step);
@@ -2486,7 +2482,7 @@
         room.fan.speed = 60;
       }
       syncFanUI();
-      renderActiveTopPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+      renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
       await StorageBridge.persist("fan_update", { roomId: room.id, fan: room.fan });
     });
 
@@ -2498,7 +2494,7 @@
         room.fan.speed = step * 20;
         room.fan.power = step > 0;
         syncFanUI();
-        renderActiveTopPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+        renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
         await StorageBridge.persist("fan_update", { roomId: room.id, fan: room.fan });
       });
     });
@@ -2510,11 +2506,11 @@
       room.fan.step = speed === 0 ? 0 : Math.min(5, Math.ceil(speed / 20));
       room.fan.power = speed > 0;
       syncFanUI();
-      renderActiveTopPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+      renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
       await StorageBridge.persist("fan_update", { roomId: room.id, fan: room.fan });
     });
 
-    // RGB & Top Panel Fan Animation Engine
+    // RGB Animation Engine
     const LED_COUNT = 16;
     const ledStrip = document.getElementById("ledStrip");
     const pixels = [];
@@ -2542,30 +2538,18 @@
     }
 
     let phase = 0;
-    let bannerFanAngle = 0;
-    const gfxFanGroup = document.getElementById("gfxFanGroup");
-    const gfxRgbBar = document.getElementById("gfxRgbBar");
 
     function animateGraphics() {
       const room = getActiveRoom();
       const { power, mode, color, brightness, speed } = room.rgb;
       const pts = room.channels.slice(0, MAX_POINTS_PER_GROUP);
       const anyRgbPointOn = pts.some((c) => c.type === "rgb" && c.state);
-      const anyFanPointOn = pts.some((c) => (c.type === "fan" || c.type === "air_cooler") && c.state);
       const effectiveRgbOn = power || anyRgbPointOn;
       const effectiveBright = power ? brightness / 100 : anyRgbPointOn ? 0.85 : 0;
 
       const base = hexToRgb(color);
       phase += (speed / 100) * 0.08;
 
-      const fanActive = (room.fan.power && room.fan.speed > 0) || anyFanPointOn;
-      const fanSpeedNorm = room.fan.power && room.fan.speed > 0 ? room.fan.speed / 100 : anyFanPointOn ? 0.65 : 0;
-      if (fanActive) {
-        bannerFanAngle = (bannerFanAngle + 2.5 + fanSpeedNorm * 16) % 360;
-      }
-      gfxFanGroup.setAttribute("transform", `translate(180, 36) rotate(${bannerFanAngle})`);
-
-      let midColor = { r: 30, g: 41, b: 59 };
       for (let i = 0; i < LED_COUNT; i++) {
         let c = { r: 0, g: 0, b: 0 };
         if (!effectiveRgbOn || effectiveBright === 0) {
@@ -2598,13 +2582,7 @@
         pixels[i].style.background = cssColor;
         pixels[i].style.boxShadow =
           c.r + c.g + c.b > 20 ? `0 0 8px rgba(${c.r}, ${c.g}, ${c.b}, 0.65)` : "none";
-        if (i === 8) midColor = c;
       }
-
-      gfxRgbBar.setAttribute(
-        "fill",
-        effectiveRgbOn && effectiveBright > 0 ? `rgb(${midColor.r}, ${midColor.g}, ${midColor.b})` : "#1e293b"
-      );
 
       requestAnimationFrame(animateGraphics);
     }
