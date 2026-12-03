@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quantix Smart Home — Date & Time Scheduling</title>
+  <title>Quantix Smart Home — Live Point Countdowns</title>
   <style>
     :root {
       --bg: #080d14;
@@ -139,7 +139,7 @@
       padding: 4px 8px;
     }
 
-    /* Topbar — Overlap Safe */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -908,7 +908,7 @@
       min-width: 0;
     }
 
-    /* Switches Grid + Type Animations (Overlap Safe) */
+    /* Switches Grid + Type Animations */
     .switch-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -924,7 +924,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      min-height: 148px;
+      min-height: 152px;
       min-width: 0;
       position: relative;
       overflow: hidden;
@@ -1201,7 +1201,6 @@
       flex-shrink: 0;
     }
 
-    /* Name + Edit + Lock Row — Zero Overlap */
     .ch-name-row {
       display: flex;
       align-items: center;
@@ -1225,6 +1224,48 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Live Point Countdown Banner inside Card */
+    .pt-countdown-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .pt-countdown-pill.off-mode {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .pt-countdown-pill.on-mode {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .pt-countdown-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pt-countdown-clear {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
       flex-shrink: 0;
     }
 
@@ -1342,7 +1383,6 @@
       transform: translateX(19px);
     }
 
-    /* Single-column cards on narrow phones so nothing ever crunches */
     @media (max-width: 500px) {
       .switch-grid {
         grid-template-columns: 1fr;
@@ -2507,6 +2547,31 @@
       return `${m}:${String(s).padStart(2, "0")}`;
     }
 
+    function formatDurationDetailed(targetMs) {
+      const remSec = Math.max(0, Math.ceil((targetMs - Date.now()) / 1000));
+      const days = Math.floor(remSec / 86400);
+      const hrs = Math.floor((remSec % 86400) / 3600);
+      const mins = Math.floor((remSec % 3600) / 60);
+      const secs = remSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+
+      if (days > 0) return `${days}d ${hrs}h ${mins}m ${pad(secs)}s`;
+      if (hrs > 0) return `${hrs}h ${mins}m ${pad(secs)}s`;
+      if (mins > 0) return `${mins}m ${pad(secs)}s`;
+      return `${secs}s`;
+    }
+
+    function formatTargetClock(targetMs) {
+      const d = new Date(targetMs);
+      const now = new Date();
+      const timeStr = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      if (d.toDateString() === now.toDateString()) {
+        return timeStr;
+      }
+      const dateStr = d.toLocaleDateString([], { day: "2-digit", month: "short" });
+      return `${dateStr}, ${timeStr}`;
+    }
+
     function toDateTimeLocalValue(ms) {
       if (!ms || ms <= 0) return "";
       const d = new Date(ms);
@@ -2991,7 +3056,7 @@
       const now = Date.now();
       if (room.scheduledAction && room.scheduledAction.runAt > now) {
         const label = room.scheduledAction.label || room.scheduledAction.kind;
-        actionDelayStatus.textContent = `Queued: ${label} in ${formatRemaining(room.scheduledAction.runAt)}`;
+        actionDelayStatus.textContent = `Queued: ${label} in ${formatDurationDetailed(room.scheduledAction.runAt)}`;
         cancelActionDelayBtn.style.display = "inline-flex";
       } else if (actionDelaySelect.value === "datetime") {
         const dtVal = actionDelayDateTimeInput.value;
@@ -3257,7 +3322,7 @@
         const meta = TYPE_META[pType];
         if (ch.state) {
           totalWatts += meta.watts || 25;
-          const offTag = ch.offAt > now ? `Off ${formatRemaining(ch.offAt)}` : meta.activeText;
+          const offTag = ch.offAt > now ? `Off in ${formatDurationDetailed(ch.offAt)}` : meta.activeText;
           onItems.push({
             label: ch.name,
             badgeText: offTag,
@@ -3270,7 +3335,7 @@
         } else if (ch.onAt > now) {
           onItems.push({
             label: ch.name,
-            badgeText: `ON ${formatRemaining(ch.onAt)}`,
+            badgeText: `ON in ${formatDurationDetailed(ch.onAt)}`,
             icon: meta.icon,
             animClass: "",
             color: "#fbbf24",
@@ -3282,7 +3347,7 @@
 
       if (room.fan.power && room.fan.speed > 0) {
         totalWatts += Math.round((room.fan.speed / 100) * 75);
-        const fanTag = room.fan.offAt > now ? `Off ${formatRemaining(room.fan.offAt)}` : `S${room.fan.step}`;
+        const fanTag = room.fan.offAt > now ? `Off in ${formatDurationDetailed(room.fan.offAt)}` : `S${room.fan.step}`;
         onItems.push({
           label: `Fan ${room.fan.speed}%`,
           badgeText: fanTag,
@@ -3295,7 +3360,7 @@
       } else if (room.fan.onAt > now) {
         onItems.push({
           label: "Fan",
-          badgeText: `ON ${formatRemaining(room.fan.onAt)}`,
+          badgeText: `ON in ${formatDurationDetailed(room.fan.onAt)}`,
           icon: ICONS.fan,
           animClass: "",
           color: "#fbbf24",
@@ -3307,7 +3372,7 @@
       if (room.rgb.onAt > now && !room.rgb.power) {
         onItems.push({
           label: "RGB Strip",
-          badgeText: `ON ${formatRemaining(room.rgb.onAt)}`,
+          badgeText: `ON in ${formatDurationDetailed(room.rgb.onAt)}`,
           icon: ICONS.rgb,
           animClass: "",
           color: "#fbbf24",
@@ -3319,7 +3384,7 @@
       if (room.scheduledAction && room.scheduledAction.runAt > now) {
         onItems.push({
           label: room.scheduledAction.label || "Action",
-          badgeText: `In ${formatRemaining(room.scheduledAction.runAt)}`,
+          badgeText: `In ${formatDurationDetailed(room.scheduledAction.runAt)}`,
           icon: ICONS.bell,
           animClass: "",
           color: "#fbbf24",
@@ -3349,6 +3414,53 @@
         `
         )
         .join("");
+    }
+
+    function getPointCountdownText(ch, now) {
+      if (ch.state && ch.offAt > now) {
+        return `⏱ Auto-OFF in ${formatDurationDetailed(ch.offAt)} (${formatTargetClock(ch.offAt)})`;
+      }
+      if (!ch.state && ch.onAt > now) {
+        return `⏰ Turns ON in ${formatDurationDetailed(ch.onAt)} (${formatTargetClock(ch.onAt)})`;
+      }
+      return "";
+    }
+
+    function updatePointLiveCountdowns() {
+      const room = getActiveRoom();
+      const now = Date.now();
+      switchGrid.querySelectorAll(".ch-card[data-pt-id]").forEach((card) => {
+        const ptId = Number(card.dataset.ptId);
+        const ch = room.channels.find((c) => c.id === ptId);
+        if (!ch) return;
+
+        const pType = POINT_TYPES.includes(ch.type) ? ch.type : "light";
+        const meta = TYPE_META[pType];
+        const stateEl = card.querySelector(".ch-state");
+        const pillEl = card.querySelector(".pt-countdown-pill");
+        const textEl = card.querySelector(".pt-countdown-text");
+
+        if (stateEl) {
+          stateEl.textContent = ch.state
+            ? ch.offAt > now
+              ? `OFF in ${formatRemaining(ch.offAt)}`
+              : meta.activeText
+            : ch.onAt > now
+              ? `ON in ${formatRemaining(ch.onAt)}`
+              : "OFF";
+        }
+
+        const msg = getPointCountdownText(ch, now);
+        if (pillEl && textEl) {
+          if (msg) {
+            pillEl.style.display = "flex";
+            pillEl.className = `pt-countdown-pill ${ch.state ? "off-mode" : "on-mode"}`;
+            textEl.textContent = msg;
+          } else {
+            pillEl.style.display = "none";
+          }
+        }
+      });
     }
 
     function renderSwitches() {
@@ -3392,9 +3504,11 @@
         const isLocked = Boolean(ch.locked);
         const hasOffTimer = ch.state && ch.offAt > now;
         const hasOnTimer = !ch.state && ch.onAt > now;
+        const countdownMsg = getPointCountdownText(ch, now);
 
         const card = document.createElement("div");
         card.className = `ch-card type-${pType} ${ch.state ? "is-on" : ""}`;
+        card.dataset.ptId = String(ch.id);
         card.style.setProperty("--icon-color", meta.color);
         card.style.setProperty("--icon-glow", meta.glow);
 
@@ -3426,10 +3540,10 @@
 
         const statusLabel = ch.state
           ? hasOffTimer
-            ? `${meta.activeText} ${formatRemaining(ch.offAt)}`
+            ? `OFF in ${formatRemaining(ch.offAt)}`
             : meta.activeText
           : hasOnTimer
-            ? `ON ${formatRemaining(ch.onAt)}`
+            ? `ON in ${formatRemaining(ch.onAt)}`
             : "OFF";
 
         card.innerHTML = `
@@ -3468,6 +3582,10 @@
               }
             </div>
           </div>
+          <div class="pt-countdown-pill ${ch.state ? "off-mode" : "on-mode"}" style="display:${countdownMsg ? "flex" : "none"};">
+            <span class="pt-countdown-text">${countdownMsg}</span>
+            <button type="button" class="pt-countdown-clear" title="Clear timer">Clear</button>
+          </div>
           <div class="ch-controls-row">
             ${adminRole ? `<select class="type-select" title="Select point type">${typeOptions}</select>` : ""}
             <div class="ch-status-line">
@@ -3478,6 +3596,19 @@
             <input type="datetime-local" class="card-dt-input" title="Schedule ON at Date & Time" value="${toDateTimeLocalValue(ch.onAt)}" />
           </div>
         `;
+
+        const clearTimerBtn = card.querySelector(".pt-countdown-clear");
+        if (clearTimerBtn) {
+          clearTimerBtn.addEventListener("click", async () => {
+            ch.offAt = 0;
+            ch.autoOffMin = 0;
+            ch.onAt = 0;
+            ch.autoOnMin = 0;
+            renderSwitches();
+            await StorageBridge.persist("point_timer_clear", { roomId: room.id, id: idx + 1 });
+            showToast(`Timer cleared for "${ch.name}"`);
+          });
+        }
 
         const editBtn = card.querySelector(".edit-name-btn");
         if (editBtn) {
@@ -3579,7 +3710,7 @@
               ch.offAt = 0;
               ch.autoOffMin = 0;
               ch.onAt = Date.now() + mins * 60 * 1000;
-              showToast(`Scheduled ON in ${mins}m`);
+              showToast(`Turns ON in ${mins}m`);
             } else {
               ch.onAt = 0;
               showToast("Scheduled ON cleared");
@@ -3610,7 +3741,7 @@
             ch.onAt = targetMs;
             renderSwitches();
             await StorageBridge.persist("point_on_dt", { roomId: room.id, id: idx + 1, onAt: targetMs });
-            showToast(`Scheduled ON at ${e.target.value.replace("T", " ")}`);
+            showToast(`Turns ON in ${formatDurationDetailed(targetMs)}`);
           });
         }
 
@@ -3744,6 +3875,7 @@
       } else if (store.auth.loggedIn) {
         const room = getActiveRoom();
         renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
+        updatePointLiveCountdowns();
         syncActionDelayUI();
         syncFanUI();
         syncRgbUI();
@@ -3828,8 +3960,8 @@
         activeSpeed > 0 ? `${activeSpeed}% Speed • Blades Spinning` : "0% Speed • Blades Stopped";
       document.getElementById("menuFanBadge").textContent = `${activeSpeed}%`;
 
-      fanAutoOffStatus.textContent = power && offAt > now ? `Auto-OFF in ${formatRemaining(offAt)}` : "Auto-OFF: None";
-      fanOnAtStatus.textContent = !power && onAt > now ? `Turns ON in ${formatRemaining(onAt)}` : "Schedule ON: None";
+      fanAutoOffStatus.textContent = power && offAt > now ? `Auto-OFF in ${formatDurationDetailed(offAt)}` : "Auto-OFF: None";
+      fanOnAtStatus.textContent = !power && onAt > now ? `Turns ON in ${formatDurationDetailed(onAt)}` : "Schedule ON: None";
       if (document.activeElement !== fanOnDateTimeInput) {
         fanOnDateTimeInput.value = onAt > now ? toDateTimeLocalValue(onAt) : "";
       }
@@ -3885,7 +4017,7 @@
       syncFanUI();
       renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
       await StorageBridge.persist("fan_on_dt", { roomId: room.id, onAt: targetMs });
-      showToast(`Fan scheduled ON at ${e.target.value.replace("T", " ")}`);
+      showToast(`Fan turns ON in ${formatDurationDetailed(targetMs)}`);
     });
 
     document.getElementById("clearFanOnDtBtn").addEventListener("click", async () => {
@@ -4053,8 +4185,8 @@
       document.getElementById("rgbSpeedVal").textContent = `${speed}%`;
       document.getElementById("menuRgbBadge").textContent = power ? "ON" : "OFF";
 
-      rgbAutoOffStatus.textContent = power && offAt > now ? `Auto-OFF in ${formatRemaining(offAt)}` : "Auto-OFF: None";
-      rgbOnAtStatus.textContent = !power && onAt > now ? `Turns ON in ${formatRemaining(onAt)}` : "Schedule ON: None";
+      rgbAutoOffStatus.textContent = power && offAt > now ? `Auto-OFF in ${formatDurationDetailed(offAt)}` : "Auto-OFF: None";
+      rgbOnAtStatus.textContent = !power && onAt > now ? `Turns ON in ${formatDurationDetailed(onAt)}` : "Schedule ON: None";
       if (document.activeElement !== rgbOnDateTimeInput) {
         rgbOnDateTimeInput.value = onAt > now ? toDateTimeLocalValue(onAt) : "";
       }
@@ -4098,7 +4230,7 @@
       syncRgbUI();
       renderActiveNowPanel(room, room.channels.slice(0, MAX_POINTS_PER_GROUP));
       await StorageBridge.persist("rgb_on_dt", { roomId: room.id, onAt: targetMs });
-      showToast(`RGB scheduled ON at ${e.target.value.replace("T", " ")}`);
+      showToast(`RGB turns ON in ${formatDurationDetailed(targetMs)}`);
     });
 
     document.getElementById("clearRgbOnDtBtn").addEventListener("click", async () => {
