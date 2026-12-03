@@ -799,6 +799,30 @@
       display: inline-block;
     }
 
+    .card-custom-min {
+      width: 64px;
+      height: 25px;
+      border-radius: 7px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .card-custom-min.show {
+      display: inline-block;
+    }
+
+    .card-timer-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
     .dt-input {
       height: 28px;
       border-radius: 8px;
@@ -1990,16 +2014,18 @@
 
         <div class="device-timer-box">
           <span id="fanAutoOffStatus">Auto-OFF: None</span>
-          <select class="timer-select" id="fanAutoOffSelect" title="Fan Auto-OFF">
-            <option value="0">Off in: None</option>
-            <option value="1">1m</option>
-            <option value="5">5m</option>
-            <option value="15">15m</option>
-            <option value="30">30m</option>
-            <option value="60">1h</option>
-            <option value="custom">Custom min</option>
-          </select>
-          <input type="number" min="1" max="1440" class="custom-min-input" id="fanAutoOffCustom" placeholder="Min" />
+          <div class="delay-controls">
+            <select class="timer-select" id="fanAutoOffSelect" title="Fan Auto-OFF">
+              <option value="0">Off in: None</option>
+              <option value="1">1m</option>
+              <option value="5">5m</option>
+              <option value="15">15m</option>
+              <option value="30">30m</option>
+              <option value="60">1h</option>
+              <option value="custom">Custom min</option>
+            </select>
+            <input type="number" min="1" max="1440" class="custom-min-input" id="fanAutoOffCustom" placeholder="Min" />
+          </div>
         </div>
 
         <div class="device-timer-box">
@@ -2080,16 +2106,18 @@
 
         <div class="device-timer-box">
           <span id="rgbAutoOffStatus">Auto-OFF: None</span>
-          <select class="timer-select" id="rgbAutoOffSelect" title="RGB Auto-OFF">
-            <option value="0">Off in: None</option>
-            <option value="1">1m</option>
-            <option value="5">5m</option>
-            <option value="15">15m</option>
-            <option value="30">30m</option>
-            <option value="60">1h</option>
-            <option value="custom">Custom min</option>
-          </select>
-          <input type="number" min="1" max="1440" class="custom-min-input" id="rgbAutoOffCustom" placeholder="Min" />
+          <div class="delay-controls">
+            <select class="timer-select" id="rgbAutoOffSelect" title="RGB Auto-OFF">
+              <option value="0">Off in: None</option>
+              <option value="1">1m</option>
+              <option value="5">5m</option>
+              <option value="15">15m</option>
+              <option value="30">30m</option>
+              <option value="60">1h</option>
+              <option value="custom">Custom min</option>
+            </select>
+            <input type="number" min="1" max="1440" class="custom-min-input" id="rgbAutoOffCustom" placeholder="Min" />
+          </div>
         </div>
 
         <div class="device-timer-box">
@@ -2175,9 +2203,10 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_scroll_fix_v29";
+    const STORAGE_KEY = "quantix_custom_timers_v30";
     const MAX_POINTS_PER_GROUP = 14;
     const MAX_ROOMS = 12;
+    const PRESET_MINS = [1, 5, 15, 30, 60];
     const MODE_KEYS = ["arrival", "movie", "rgb_party", "leave"];
     const MODE_LABELS = {
       arrival: "Home In",
@@ -2600,10 +2629,16 @@
       return Number.isFinite(ms) ? ms : 0;
     }
 
+    function isCustomPresetMin(mins) {
+      const n = Number(mins) || 0;
+      return n > 0 && !PRESET_MINS.includes(n);
+    }
+
     function bindTimerSelectWithCustom(selectEl, customInputEl, onMinutesSelected) {
       selectEl.addEventListener("change", async (e) => {
         if (e.target.value === "custom") {
           customInputEl.classList.add("show");
+          if (!customInputEl.value) customInputEl.value = "10";
           customInputEl.focus();
           return;
         }
@@ -2916,7 +2951,9 @@
               name: c.name,
               type: c.type,
               state: c.state,
+              autoOffMin: c.autoOffMin,
               offAt: c.offAt,
+              autoOnMin: c.autoOnMin,
               onAt: c.onAt
             }))
         },
@@ -3036,6 +3073,7 @@
       actionDelayDateTimeInput.classList.remove("show");
       if (e.target.value === "custom") {
         actionDelayCustomInput.classList.add("show");
+        if (!actionDelayCustomInput.value) actionDelayCustomInput.value = "10";
         actionDelayCustomInput.focus();
       } else if (e.target.value === "datetime") {
         actionDelayDateTimeInput.classList.add("show");
@@ -3488,6 +3526,22 @@
       });
     }
 
+    function buildPointTimerSelectHtml(mins, kind) {
+      const isCustom = isCustomPresetMin(mins);
+      const noneLabel = kind === "off" ? "Off: None" : "ON: None";
+      const prefix = kind === "off" ? "Off" : "ON";
+      const opts = [
+        `<option value="0" ${!isCustom && Number(mins) === 0 ? "selected" : ""}>${noneLabel}</option>`,
+        ...PRESET_MINS.map((m) => {
+          const label = m === 60 ? `${prefix} 1h` : `${prefix} ${m}m`;
+          const sel = !isCustom && Number(mins) === m ? "selected" : "";
+          return `<option value="${m}" ${sel}>${label}</option>`;
+        }),
+        `<option value="custom" ${isCustom ? "selected" : ""}>Custom</option>`
+      ];
+      return opts.join("");
+    }
+
     function renderSwitches() {
       const room = getActiveRoom();
       const pts = room.channels.slice(0, MAX_POINTS_PER_GROUP);
@@ -3530,6 +3584,8 @@
         const hasOffTimer = ch.state && ch.offAt > now;
         const hasOnTimer = !ch.state && ch.onAt > now;
         const countdownMsg = getPointCountdownText(ch, now);
+        const offCustom = isCustomPresetMin(ch.autoOffMin);
+        const onCustom = isCustomPresetMin(ch.autoOnMin);
 
         const card = document.createElement("div");
         card.className = `ch-card type-${pType} ${ch.state ? "is-on" : ""}`;
@@ -3539,28 +3595,6 @@
 
         const typeOptions = POINT_TYPES
           .map((t) => `<option value="${t}" ${t === pType ? "selected" : ""}>${TYPE_META[t].label}</option>`)
-          .join("");
-
-        const offTimerOptions = [
-          { v: 0, t: "Off: None" },
-          { v: 1, t: "Off 1m" },
-          { v: 5, t: "Off 5m" },
-          { v: 15, t: "Off 15m" },
-          { v: 30, t: "Off 30m" },
-          { v: 60, t: "Off 1h" }
-        ]
-          .map((o) => `<option value="${o.v}" ${Number(ch.autoOffMin) === o.v ? "selected" : ""}>${o.t}</option>`)
-          .join("");
-
-        const onTimerOptions = [
-          { v: 0, t: "ON: None" },
-          { v: 1, t: "ON 1m" },
-          { v: 5, t: "ON 5m" },
-          { v: 15, t: "ON 15m" },
-          { v: 30, t: "ON 30m" },
-          { v: 60, t: "ON 1h" }
-        ]
-          .map((o) => `<option value="${o.v}" ${Number(ch.autoOnMin) === o.v ? "selected" : ""}>${o.t}</option>`)
           .join("");
 
         const statusLabel = ch.state
@@ -3614,8 +3648,14 @@
           <div class="ch-controls-row">
             ${adminRole ? `<select class="type-select" title="Select point type">${typeOptions}</select>` : ""}
             <div class="ch-status-line">
-              <select class="timer-select ${hasOffTimer ? "running" : ""}" title="Auto-OFF timer">${offTimerOptions}</select>
-              <select class="timer-select ${hasOnTimer ? "running" : ""}" title="Scheduled ON timer">${onTimerOptions}</select>
+              <div class="card-timer-row">
+                <select class="timer-select off-timer-sel ${hasOffTimer ? "running" : ""}" title="Auto-OFF timer">${buildPointTimerSelectHtml(ch.autoOffMin, "off")}</select>
+                <input type="number" min="1" max="1440" class="card-custom-min off-custom-inp ${offCustom ? "show" : ""}" value="${offCustom ? ch.autoOffMin : ""}" placeholder="Min" title="Custom Off minutes" />
+              </div>
+              <div class="card-timer-row">
+                <select class="timer-select on-timer-sel ${hasOnTimer ? "running" : ""}" title="Scheduled ON timer">${buildPointTimerSelectHtml(ch.autoOnMin, "on")}</select>
+                <input type="number" min="1" max="1440" class="card-custom-min on-custom-inp ${onCustom ? "show" : ""}" value="${onCustom ? ch.autoOnMin : ""}" placeholder="Min" title="Custom ON minutes" />
+              </div>
               <span class="ch-state">${statusLabel}</span>
             </div>
             <input type="datetime-local" class="card-dt-input" title="Schedule ON at Date & Time" value="${toDateTimeLocalValue(ch.onAt)}" />
@@ -3702,46 +3742,83 @@
           });
         }
 
-        const timerEls = card.querySelectorAll(".timer-select");
-        const offTimerSel = timerEls[0];
-        const onTimerSel = timerEls[1];
+        const offTimerSel = card.querySelector(".off-timer-sel");
+        const offCustomInp = card.querySelector(".off-custom-inp");
+        const onTimerSel = card.querySelector(".on-timer-sel");
+        const onCustomInp = card.querySelector(".on-custom-inp");
         const cardDtInput = card.querySelector(".card-dt-input");
 
-        if (offTimerSel) {
+        async function applyPointOffMinutes(mins) {
+          const cleanMins = Math.max(0, Math.min(1440, Number(mins) || 0));
+          ch.autoOffMin = cleanMins;
+          if (cleanMins > 0) {
+            ch.state = true;
+            ch.onAt = 0;
+            ch.autoOnMin = 0;
+            ch.offAt = Date.now() + cleanMins * 60 * 1000;
+            showToast(`Auto-OFF in ${cleanMins}m`);
+          } else {
+            ch.offAt = 0;
+            showToast("Auto-OFF cleared");
+          }
+          renderSwitches();
+          await StorageBridge.persist("point_off_timer", { roomId: room.id, id: idx + 1, autoOffMin: cleanMins });
+        }
+
+        async function applyPointOnMinutes(mins) {
+          const cleanMins = Math.max(0, Math.min(1440, Number(mins) || 0));
+          ch.autoOnMin = cleanMins;
+          if (cleanMins > 0) {
+            ch.state = false;
+            ch.offAt = 0;
+            ch.autoOffMin = 0;
+            ch.onAt = Date.now() + cleanMins * 60 * 1000;
+            showToast(`Turns ON in ${cleanMins}m`);
+          } else {
+            ch.onAt = 0;
+            showToast("Scheduled ON cleared");
+          }
+          renderSwitches();
+          await StorageBridge.persist("point_on_timer", { roomId: room.id, id: idx + 1, autoOnMin: cleanMins });
+        }
+
+        if (offTimerSel && offCustomInp) {
           offTimerSel.addEventListener("change", async (e) => {
-            const mins = Number(e.target.value) || 0;
-            ch.autoOffMin = mins;
-            if (mins > 0) {
-              ch.state = true;
-              ch.onAt = 0;
-              ch.autoOnMin = 0;
-              ch.offAt = Date.now() + mins * 60 * 1000;
-              showToast(`Auto-OFF in ${mins}m`);
-            } else {
-              ch.offAt = 0;
-              showToast("Auto-OFF cleared");
+            if (e.target.value === "custom") {
+              offCustomInp.classList.add("show");
+              if (!offCustomInp.value) offCustomInp.value = "10";
+              offCustomInp.focus();
+              return;
             }
-            renderSwitches();
-            await StorageBridge.persist("point_off_timer", { roomId: room.id, id: idx + 1, autoOffMin: mins });
+            offCustomInp.classList.remove("show");
+            await applyPointOffMinutes(Number(e.target.value) || 0);
+          });
+
+          offCustomInp.addEventListener("change", async (e) => {
+            const mins = Math.max(0, Math.min(1440, Number(e.target.value) || 0));
+            if (mins > 0) {
+              await applyPointOffMinutes(mins);
+            }
           });
         }
 
-        if (onTimerSel) {
+        if (onTimerSel && onCustomInp) {
           onTimerSel.addEventListener("change", async (e) => {
-            const mins = Number(e.target.value) || 0;
-            ch.autoOnMin = mins;
-            if (mins > 0) {
-              ch.state = false;
-              ch.offAt = 0;
-              ch.autoOffMin = 0;
-              ch.onAt = Date.now() + mins * 60 * 1000;
-              showToast(`Turns ON in ${mins}m`);
-            } else {
-              ch.onAt = 0;
-              showToast("Scheduled ON cleared");
+            if (e.target.value === "custom") {
+              onCustomInp.classList.add("show");
+              if (!onCustomInp.value) onCustomInp.value = "10";
+              onCustomInp.focus();
+              return;
             }
-            renderSwitches();
-            await StorageBridge.persist("point_on_timer", { roomId: room.id, id: idx + 1, autoOnMin: mins });
+            onCustomInp.classList.remove("show");
+            await applyPointOnMinutes(Number(e.target.value) || 0);
+          });
+
+          onCustomInp.addEventListener("change", async (e) => {
+            const mins = Math.max(0, Math.min(1440, Number(e.target.value) || 0));
+            if (mins > 0) {
+              await applyPointOnMinutes(mins);
+            }
           });
         }
 
@@ -3970,7 +4047,7 @@
 
     function syncFanUI() {
       const room = getActiveRoom();
-      const { power, speed, step, offAt, onAt } = room.fan;
+      const { power, speed, step, autoOffMin, offAt, onAt } = room.fan;
       const now = Date.now();
       const anyFanPointOn = room.channels
         .slice(0, MAX_POINTS_PER_GROUP)
@@ -3984,6 +4061,17 @@
       document.getElementById("fanPercentLabel").textContent =
         activeSpeed > 0 ? `${activeSpeed}% Speed • Blades Spinning` : "0% Speed • Blades Stopped";
       document.getElementById("menuFanBadge").textContent = `${activeSpeed}%`;
+
+      if (document.activeElement !== fanAutoOffSelect && document.activeElement !== fanAutoOffCustom) {
+        if (isCustomPresetMin(autoOffMin)) {
+          fanAutoOffSelect.value = "custom";
+          fanAutoOffCustom.classList.add("show");
+          fanAutoOffCustom.value = autoOffMin;
+        } else {
+          fanAutoOffSelect.value = String(autoOffMin || 0);
+          fanAutoOffCustom.classList.remove("show");
+        }
+      }
 
       fanAutoOffStatus.textContent = power && offAt > now ? `Auto-OFF in ${formatDurationDetailed(offAt)}` : "Auto-OFF: None";
       fanOnAtStatus.textContent = !power && onAt > now ? `Turns ON in ${formatDurationDetailed(onAt)}` : "Schedule ON: None";
@@ -4196,7 +4284,7 @@
 
     function syncRgbUI() {
       const room = getActiveRoom();
-      const { power, mode, color, brightness, speed, offAt, onAt } = room.rgb;
+      const { power, mode, color, brightness, speed, autoOffMin, offAt, onAt } = room.rgb;
       const now = Date.now();
 
       rgbPowerToggle.checked = power;
@@ -4209,6 +4297,17 @@
       document.getElementById("rgbBrightVal").textContent = `${brightness}%`;
       document.getElementById("rgbSpeedVal").textContent = `${speed}%`;
       document.getElementById("menuRgbBadge").textContent = power ? "ON" : "OFF";
+
+      if (document.activeElement !== rgbAutoOffSelect && document.activeElement !== rgbAutoOffCustom) {
+        if (isCustomPresetMin(autoOffMin)) {
+          rgbAutoOffSelect.value = "custom";
+          rgbAutoOffCustom.classList.add("show");
+          rgbAutoOffCustom.value = autoOffMin;
+        } else {
+          rgbAutoOffSelect.value = String(autoOffMin || 0);
+          rgbAutoOffCustom.classList.remove("show");
+        }
+      }
 
       rgbAutoOffStatus.textContent = power && offAt > now ? `Auto-OFF in ${formatDurationDetailed(offAt)}` : "Auto-OFF: None";
       rgbOnAtStatus.textContent = !power && onAt > now ? `Turns ON in ${formatDurationDetailed(onAt)}` : "Schedule ON: None";
