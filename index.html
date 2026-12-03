@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quantix Smart Home — Live Point Countdowns</title>
   <style>
     :root {
@@ -27,21 +27,31 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       margin: 0;
       padding: 0;
+      height: auto;
+      overflow-x: clip;
+      overflow-y: visible;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      height: auto;
       background: radial-gradient(circle at 50% -10%, #132238 0%, var(--bg) 58%);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      min-height: 100dvh;
       overflow-x: clip;
-      overflow-y: auto;
-      touch-action: pan-y;
-      -webkit-overflow-scrolling: touch;
+      overflow-y: visible;
+      touch-action: manipulation;
     }
 
     body.modal-open {
       overflow: hidden;
+      height: 100vh;
     }
 
     /* Login Overlay Screen */
@@ -157,8 +167,7 @@
       flex-wrap: wrap;
       gap: 8px;
       padding: 10px 14px;
-      background: rgba(8, 13, 20, 0.92);
-      backdrop-filter: blur(14px);
+      background: rgba(8, 13, 20, 0.96);
       border-bottom: 1px solid var(--border);
     }
 
@@ -323,7 +332,6 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(3px);
       z-index: 50;
       display: none;
     }
@@ -346,7 +354,6 @@
       display: flex;
       flex-direction: column;
       overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
       padding: 14px;
       gap: 10px;
     }
@@ -507,7 +514,7 @@
     /* Main Content */
     .container {
       padding: 12px;
-      padding-bottom: 96px;
+      padding-bottom: 120px;
       max-width: 720px;
       margin: 0 auto;
     }
@@ -1532,7 +1539,6 @@
       width: 100%;
       height: 36px;
       accent-color: var(--accent);
-      touch-action: pan-y;
     }
 
     /* RGB Graphical Strip */
@@ -1916,7 +1922,7 @@
         <button type="button" class="btn-secondary" id="resetModeRuleBtn">Reset Mode to Default</button>
       </div>
 
-      <!-- Search & ON Filter -->
+      <!-- Search & Filter -->
       <div class="filter-toolbar">
         <input type="search" class="search-input" id="pointSearchInput" placeholder="Search point name or type..." />
         <button type="button" class="icon-action-btn" id="onOnlyFilterBtn">ON Only</button>
@@ -2169,7 +2175,7 @@
   <div class="toast" id="toast">Saved</div>
 
   <script>
-    const STORAGE_KEY = "quantix_scroll_fix_v28";
+    const STORAGE_KEY = "quantix_scroll_fix_v29";
     const MAX_POINTS_PER_GROUP = 14;
     const MAX_ROOMS = 12;
     const MODE_KEYS = ["arrival", "movie", "rgb_party", "leave"];
